@@ -9,8 +9,10 @@ firmware/rahasia.toml
 
 # Hasil build
 .venv/
+.alat/
 __pycache__/
 firmware/target/
+/t/
 firmware/.embuild/
 *.aux
 *.log.tmp

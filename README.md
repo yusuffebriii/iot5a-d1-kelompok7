@@ -40,11 +40,23 @@ Siapkan model untuk papan (lipatan `day-4-afternoon` ditahan):
 Uji skrip dengan data sintetis: `python tests/uji_alur.py` dan
 `.venv\Scripts\python tests\uji_latih.py`
 
+Build firmware (PowerShell, dari folder proyek; build pertama sekitar 20 menit):
+
+1. `. .\tools\aktifkan_alat.ps1`
+2. `cd firmware`
+3. `cargo build --release`
+
+Hasil build ada di folder `t/`. Jalur proyek harus pendek karena ESP-IDF di Windows menolak
+jalur hasil build yang lebih dari 88 karakter.
+
 Kompilasi laporan: [BELUM ADA]
 
 ## 3. Versi alat
 
-Python dan pustakanya: `hasil/lingkungan.txt` dan `requirements.txt`. Versi lain: [ISI]
+Python dan pustakanya: `hasil/lingkungan.txt` dan `requirements.txt`.
+Firmware: Rust Xtensa 1.100.0.0, ESP-IDF 5.5.5, espup 0.19.0, espflash 4.7.0, ldproxy 0.3.2.
+Alat ini dipasang di `.alat/` dan `firmware/.embuild/`, tidak ikut Git. Linker laptop berasal dari
+Visual Studio Build Tools 2022. Versi gnuplot dan LaTeX: [ISI]
 
 `src/konfigurasi.yaml` ditulis dengan sintaks JSON, yang juga YAML sah, agar terbaca
 tanpa pustaka tambahan.

@@ -1,0 +1,21 @@
+[build]
+target = "xtensa-esp32s3-espidf"
+# ESP-IDF di Windows menolak jalur hasil build yang lebih dari 88 karakter,
+# jadi hasil build ditaruh di folder t pada akar proyek.
+target-dir = "../t"
+
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU = "esp32s3"
+ESP_IDF_VERSION = "v5.5.5"
+# ESP-IDF dan alatnya dipasang di firmware/.embuild, bukan di folder pengguna.
+ESP_IDF_TOOLS_INSTALL_DIR = "workspace"
+# Wajib diisi karena target-dir dipindahkan.
+CARGO_WORKSPACE_DIR = { value = "", relative = true }
