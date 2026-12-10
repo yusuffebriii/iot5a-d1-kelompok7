@@ -1,0 +1,44 @@
+{
+  "kelas": "5A",
+  "kelompok": 7,
+  "tugas": "P1",
+  "seed": 20262027,
+  "dataset": {
+    "kode": "D1",
+    "nama": "Gas sensor array under flow modulation",
+    "tautan": "https://archive.ics.uci.edu/dataset/308/gas+sensor+array+under+flow+modulation",
+    "doi": "10.24432/C5BG7G",
+    "lisensi": "CC BY 4.0",
+    "donatur": "Andrey Ziyatdinov, Jordi Fonollosa",
+    "berkas_fitur": "features.csv",
+    "berkas_mentah": "rawdata.csv.gz",
+    "metadata_laman": {
+      "diperiksa_pada": "2026-12-10",
+      "jumlah_sampel": 58,
+      "jumlah_fitur": 432,
+      "jumlah_sensor": 16,
+      "titik_per_deret": 7500,
+      "kelas": {
+        "air": 8,
+        "eth-0.1": 6,
+        "eth-0.3": 4,
+        "eth-1": 5,
+        "ace-0.1": 6,
+        "ace-0.3": 6,
+        "ace-1": 3,
+        "ace-0.1-eth-0.1": 4,
+        "ace-0.1-eth-0.3": 5,
+        "ace-0.3-eth-0.1": 5,
+        "ace-0.1-eth-1": 3,
+        "ace-1-eth-0.1": 3
+      },
+      "batch": {
+        "day-1-morning": 19,
+        "day-2-morning": 10,
+        "day-2-afternoon": 10,
+        "day-3-morning": 11,
+        "day-4-afternoon": 8
+      }
+    }
+  }
+}

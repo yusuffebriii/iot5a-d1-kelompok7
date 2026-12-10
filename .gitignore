@@ -1,0 +1,16 @@
+# Data asli: diunduh ulang dari UCI, dibuktikan lewat data/checksums.sha256
+data/mentah/
+
+# Rahasia: tidak pernah di-commit
+.env
+*.pem
+*.key
+firmware/rahasia.toml
+
+# Hasil build
+.venv/
+__pycache__/
+firmware/target/
+firmware/.embuild/
+*.aux
+*.log.tmp

@@ -1,0 +1,4 @@
+# Akhir baris tetap LF agar hash SHA-256 sama di semua komputer.
+* text=auto eol=lf
+*.pdf binary
+*.bin binary
