@@ -3,6 +3,20 @@
   "kelompok": 7,
   "tugas": "P1",
   "seed": 20262027,
+  "anggaran_papan": {
+    "bobot_maks_byte": 32768,
+    "penyangga_maks_byte": 8192,
+    "waktu_inferensi_maks_ms": 10,
+    "status": "[PERLU VERIFIKASI] ditetapkan sebelum pelatihan, belum dicocokkan dengan lembar data papan"
+  },
+  "pelatihan": {
+    "max_iter": 5000,
+    "aturan_pemilihan": "Model utama dipakai hanya bila rerata Macro-F1 lingkar luar lebih tinggi dan unggul di sedikitnya 4 dari 5 batch; selain itu pakai regresi logistik.",
+    "model": {
+      "regresi_logistik": {"C": [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]},
+      "mlp_kecil": {"alpha": [10.0, 1.0, 0.1, 0.01], "neuron": [8, 16]}
+    }
+  },
   "dataset": {
     "kode": "D1",
     "nama": "Gas sensor array under flow modulation",
