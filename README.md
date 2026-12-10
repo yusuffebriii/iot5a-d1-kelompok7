@@ -19,13 +19,20 @@ Jalankan dari folder proyek, setelah berkas D1 ada di `data/mentah/`:
 
 Periksa hash: `python tools/buat_checksums.py --periksa`
 
-Uji skrip dengan data sintetis: `python tests/uji_alur.py`
+Latih dan nilai model (sekitar 5 menit):
+
+1. `python -m venv .venv`
+2. `.venv\Scripts\python -m pip install -r requirements.txt`
+3. `.venv\Scripts\python src\latih.py`
+
+Uji skrip dengan data sintetis: `python tests/uji_alur.py` dan
+`.venv\Scripts\python tests\uji_latih.py`
 
 Kompilasi laporan: [BELUM ADA]
 
 ## 3. Versi alat
 
-Python 3.13. Skrip saat ini hanya memakai pustaka standar. Versi lain: [ISI]
+Python dan pustakanya: `hasil/lingkungan.txt` dan `requirements.txt`. Versi lain: [ISI]
 
 `src/konfigurasi.yaml` ditulis dengan sintaks JSON, yang juga YAML sah, agar terbaca
 tanpa pustaka tambahan.
@@ -34,16 +41,22 @@ tanpa pustaka tambahan.
 
 | Tabel/gambar di laporan | Berkas sumber |
 |---|---|
-| [ISI] | [ISI] |
+| Skor per batch | `hasil/skor_per_lipatan.csv` |
+| Rerata dan simpangan baku | `hasil/metrik_P1.json`, kunci `model.*.ringkasan` |
+| Matriks kerancuan | `hasil/matriks_kerancuan.csv` |
+| Prediksi tiap sampel | `hasil/prediksi_uji.csv` |
 
 ## 5. Butir yang belum selesai
 
-Pelatihan model, ekspor bobot, firmware, telemetri MQTT, OTA, mode replay dan live,
+Model final untuk papan, ekspor bobot, firmware, telemetri MQTT, OTA, mode replay dan live,
 uji integrasi, dan laporan LaTeX.
 
 ## 6. Pernyataan [PERLU VERIFIKASI]
 
 Penetapan P1 untuk kelompok 7: tidak tertulis di panduan, menunggu dosen.
+
+Anggaran papan di `src/konfigurasi.yaml`: ditetapkan sebelum pelatihan, belum dicocokkan
+dengan lembar data papan.
 
 ## 7. Kredensial
 

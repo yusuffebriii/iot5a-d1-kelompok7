@@ -1,0 +1,1344 @@
+{
+  "tugas": "P1",
+  "protokol": "groupkfold-batch",
+  "seed": 20262027,
+  "sha256_manifes": "eeb05affb3beea0a46d5c0fef262de7e283b3153977552680497b53682fd57c1",
+  "sha256_fitur": "2bb992aded17f698e84dc34c86dfdb17e7bdbae64ae7ef60d8c3eb47e494f7a7",
+  "kelas": [
+    "ace-0.1",
+    "ace-0.1-eth-0.1",
+    "ace-0.1-eth-0.3",
+    "ace-0.1-eth-1",
+    "ace-0.3",
+    "ace-0.3-eth-0.1",
+    "ace-1",
+    "ace-1-eth-0.1",
+    "air",
+    "eth-0.1",
+    "eth-0.3",
+    "eth-1"
+  ],
+  "model": {
+    "tebak_mayoritas": {
+      "ringkasan": {
+        "macro_f1": {
+          "rerata": 0.01589225589225589,
+          "simpangan_baku": 0.01644911236235331
+        },
+        "balanced_accuracy": {
+          "rerata": 0.060404040404040404,
+          "simpangan_baku": 0.055603285281982905
+        },
+        "akurasi": {
+          "rerata": 0.08976076555023924,
+          "simpangan_baku": 0.09070589227212579
+        }
+      },
+      "gabungan_58_prediksi_uji": {
+        "macro_f1": 0.017857142857142856,
+        "balanced_accuracy": 0.0625,
+        "akurasi": 0.10344827586206896,
+        "kelas_hadir": 12,
+        "per_kelas": {
+          "ace-0.1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 6
+          },
+          "ace-0.1-eth-0.1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 4
+          },
+          "ace-0.1-eth-0.3": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 5
+          },
+          "ace-0.1-eth-1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 3
+          },
+          "ace-0.3": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 6
+          },
+          "ace-0.3-eth-0.1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 5
+          },
+          "ace-1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 3
+          },
+          "ace-1-eth-0.1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 3
+          },
+          "air": {
+            "presisi": 0.125,
+            "recall": 0.75,
+            "f1": 0.21428571428571427,
+            "jumlah": 8
+          },
+          "eth-0.1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 6
+          },
+          "eth-0.3": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 4
+          },
+          "eth-1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 5
+          }
+        }
+      },
+      "catatan_pelatihan": {
+        "pelatihan": 0,
+        "tidak_konvergen": 0
+      },
+      "lipatan": [
+        {
+          "lipatan": 1,
+          "batch_uji": "day-1-morning",
+          "macro_f1": 0.02727272727272727,
+          "balanced_accuracy": 0.1,
+          "akurasi": 0.15789473684210525,
+          "kelas_hadir": 10,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 3
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "ace-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 0.15789473684210525,
+              "recall": 1.0,
+              "f1": 0.2727272727272727,
+              "jumlah": 3
+            },
+            "eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            }
+          }
+        },
+        {
+          "lipatan": 2,
+          "batch_uji": "day-2-afternoon",
+          "macro_f1": 0.037037037037037035,
+          "balanced_accuracy": 0.1111111111111111,
+          "akurasi": 0.2,
+          "kelas_hadir": 9,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 0.2,
+              "recall": 1.0,
+              "f1": 0.3333333333333333,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 3,
+          "batch_uji": "day-2-morning",
+          "macro_f1": 0.0,
+          "balanced_accuracy": 0.0,
+          "akurasi": 0.0,
+          "kelas_hadir": 9,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 4,
+          "batch_uji": "day-3-morning",
+          "macro_f1": 0.01515151515151515,
+          "balanced_accuracy": 0.09090909090909091,
+          "akurasi": 0.09090909090909091,
+          "kelas_hadir": 11,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 0.09090909090909091,
+              "recall": 1.0,
+              "f1": 0.16666666666666666,
+              "jumlah": 1
+            },
+            "eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 5,
+          "batch_uji": "day-4-afternoon",
+          "macro_f1": 0.0,
+          "balanced_accuracy": 0.0,
+          "akurasi": 0.0,
+          "kelas_hadir": 6,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "ace-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            }
+          }
+        }
+      ]
+    },
+    "regresi_logistik": {
+      "ringkasan": {
+        "macro_f1": {
+          "rerata": 0.7323232323232324,
+          "simpangan_baku": 0.17415497406980557
+        },
+        "balanced_accuracy": {
+          "rerata": 0.7790909090909091,
+          "simpangan_baku": 0.13657746049040734
+        },
+        "akurasi": {
+          "rerata": 0.7780382775119616,
+          "simpangan_baku": 0.14479025468640977
+        }
+      },
+      "gabungan_58_prediksi_uji": {
+        "macro_f1": 0.746018796018796,
+        "balanced_accuracy": 0.7458333333333335,
+        "akurasi": 0.7931034482758621,
+        "kelas_hadir": 12,
+        "per_kelas": {
+          "ace-0.1": {
+            "presisi": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "jumlah": 6
+          },
+          "ace-0.1-eth-0.1": {
+            "presisi": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "jumlah": 4
+          },
+          "ace-0.1-eth-0.3": {
+            "presisi": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "jumlah": 5
+          },
+          "ace-0.1-eth-1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 3
+          },
+          "ace-0.3": {
+            "presisi": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "jumlah": 6
+          },
+          "ace-0.3-eth-0.1": {
+            "presisi": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888,
+            "jumlah": 5
+          },
+          "ace-1": {
+            "presisi": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "jumlah": 3
+          },
+          "ace-1-eth-0.1": {
+            "presisi": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "jumlah": 3
+          },
+          "air": {
+            "presisi": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "jumlah": 8
+          },
+          "eth-0.1": {
+            "presisi": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "jumlah": 6
+          },
+          "eth-0.3": {
+            "presisi": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "jumlah": 4
+          },
+          "eth-1": {
+            "presisi": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454,
+            "jumlah": 5
+          }
+        }
+      },
+      "catatan_pelatihan": {
+        "pelatihan": 125,
+        "tidak_konvergen": 0
+      },
+      "lipatan": [
+        {
+          "lipatan": 1,
+          "batch_uji": "day-1-morning",
+          "hiperparameter": {
+            "C": 1.0
+          },
+          "macro_f1_dalam": 0.688131313131313,
+          "perkiraan_byte": 8688,
+          "macro_f1": 0.8333333333333333,
+          "balanced_accuracy": 0.85,
+          "akurasi": 0.8947368421052632,
+          "kelas_hadir": 10,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 3
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "ace-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 3
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-1": {
+              "presisi": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "jumlah": 2
+            }
+          }
+        },
+        {
+          "lipatan": 2,
+          "batch_uji": "day-2-afternoon",
+          "hiperparameter": {
+            "C": 1.0
+          },
+          "macro_f1_dalam": 0.7147727272727272,
+          "perkiraan_byte": 8688,
+          "macro_f1": 0.7037037037037037,
+          "balanced_accuracy": 0.7777777777777778,
+          "akurasi": 0.8,
+          "kelas_hadir": 9,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 3,
+          "batch_uji": "day-2-morning",
+          "hiperparameter": {
+            "C": 0.1
+          },
+          "macro_f1_dalam": 0.5783814333814333,
+          "perkiraan_byte": 8688,
+          "macro_f1": 0.8518518518518517,
+          "balanced_accuracy": 0.8888888888888888,
+          "akurasi": 0.9,
+          "kelas_hadir": 9,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 4,
+          "batch_uji": "day-3-morning",
+          "hiperparameter": {
+            "C": 0.1
+          },
+          "macro_f1_dalam": 0.6548148148148147,
+          "perkiraan_byte": 8688,
+          "macro_f1": 0.4393939393939394,
+          "balanced_accuracy": 0.5454545454545454,
+          "akurasi": 0.5454545454545454,
+          "kelas_hadir": 11,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 0.3333333333333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1-eth-0.1": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-0.1": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "eth-0.3": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 5,
+          "batch_uji": "day-4-afternoon",
+          "hiperparameter": {
+            "C": 10.0
+          },
+          "macro_f1_dalam": 0.7059343434343435,
+          "perkiraan_byte": 8688,
+          "macro_f1": 0.8333333333333334,
+          "balanced_accuracy": 0.8333333333333334,
+          "akurasi": 0.75,
+          "kelas_hadir": 6,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "ace-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            }
+          }
+        }
+      ]
+    },
+    "mlp_kecil": {
+      "ringkasan": {
+        "macro_f1": {
+          "rerata": 0.8183501683501684,
+          "simpangan_baku": 0.14610913159145916
+        },
+        "balanced_accuracy": {
+          "rerata": 0.832929292929293,
+          "simpangan_baku": 0.15937580711347668
+        },
+        "akurasi": {
+          "rerata": 0.8091866028708135,
+          "simpangan_baku": 0.19714701224742212
+        }
+      },
+      "gabungan_58_prediksi_uji": {
+        "macro_f1": 0.7636456136456137,
+        "balanced_accuracy": 0.7763888888888889,
+        "akurasi": 0.8103448275862069,
+        "kelas_hadir": 12,
+        "per_kelas": {
+          "ace-0.1": {
+            "presisi": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1": 0.7692307692307693,
+            "jumlah": 6
+          },
+          "ace-0.1-eth-0.1": {
+            "presisi": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "jumlah": 4
+          },
+          "ace-0.1-eth-0.3": {
+            "presisi": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "jumlah": 5
+          },
+          "ace-0.1-eth-1": {
+            "presisi": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "jumlah": 3
+          },
+          "ace-0.3": {
+            "presisi": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727273,
+            "jumlah": 6
+          },
+          "ace-0.3-eth-0.1": {
+            "presisi": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "jumlah": 5
+          },
+          "ace-1": {
+            "presisi": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "jumlah": 3
+          },
+          "ace-1-eth-0.1": {
+            "presisi": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "jumlah": 3
+          },
+          "air": {
+            "presisi": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "jumlah": 8
+          },
+          "eth-0.1": {
+            "presisi": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "jumlah": 6
+          },
+          "eth-0.3": {
+            "presisi": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "jumlah": 4
+          },
+          "eth-1": {
+            "presisi": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454,
+            "jumlah": 5
+          }
+        }
+      },
+      "catatan_pelatihan": {
+        "pelatihan": 165,
+        "tidak_konvergen": 0
+      },
+      "lipatan": [
+        {
+          "lipatan": 1,
+          "batch_uji": "day-1-morning",
+          "hiperparameter": {
+            "alpha": 1.0,
+            "neuron": 8
+          },
+          "macro_f1_dalam": 0.877104377104377,
+          "perkiraan_byte": 7088,
+          "macro_f1": 0.75,
+          "balanced_accuracy": 0.7833333333333333,
+          "akurasi": 0.7368421052631579,
+          "kelas_hadir": 10,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 2
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "jumlah": 3
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "ace-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 3
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.3": {
+              "presisi": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "jumlah": 2
+            },
+            "eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            }
+          }
+        },
+        {
+          "lipatan": 2,
+          "batch_uji": "day-2-afternoon",
+          "hiperparameter": {
+            "alpha": 0.1,
+            "neuron": 16
+          },
+          "macro_f1_dalam": 0.8516414141414141,
+          "perkiraan_byte": 10672,
+          "macro_f1": 0.8518518518518519,
+          "balanced_accuracy": 0.8888888888888888,
+          "akurasi": 0.9,
+          "kelas_hadir": 9,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 3,
+          "batch_uji": "day-2-morning",
+          "hiperparameter": {
+            "alpha": 0.1,
+            "neuron": 16
+          },
+          "macro_f1_dalam": 0.7279124579124578,
+          "perkiraan_byte": 10672,
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "akurasi": 1.0,
+          "kelas_hadir": 9,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 4,
+          "batch_uji": "day-3-morning",
+          "hiperparameter": {
+            "alpha": 0.1,
+            "neuron": 16
+          },
+          "macro_f1_dalam": 0.7214814814814815,
+          "perkiraan_byte": 10672,
+          "macro_f1": 0.8787878787878788,
+          "balanced_accuracy": 0.9090909090909091,
+          "akurasi": 0.9090909090909091,
+          "kelas_hadir": 11,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.3": {
+              "presisi": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "jumlah": 1
+            },
+            "ace-0.3-eth-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "air": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "eth-1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            }
+          }
+        },
+        {
+          "lipatan": 5,
+          "batch_uji": "day-4-afternoon",
+          "hiperparameter": {
+            "alpha": 1.0,
+            "neuron": 8
+          },
+          "macro_f1_dalam": 0.8682659932659933,
+          "perkiraan_byte": 7088,
+          "macro_f1": 0.611111111111111,
+          "balanced_accuracy": 0.5833333333333334,
+          "akurasi": 0.5,
+          "kelas_hadir": 6,
+          "per_kelas": {
+            "ace-0.1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-0.1-eth-1": {
+              "presisi": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "jumlah": 2
+            },
+            "ace-0.3": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            },
+            "ace-1-eth-0.1": {
+              "presisi": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "jumlah": 2
+            },
+            "eth-0.1": {
+              "presisi": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "jumlah": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}
