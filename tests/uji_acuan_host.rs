@@ -6,6 +6,7 @@
 #![no_std]
 
 use core::arch::asm;
+use core::ffi::c_void;
 
 #[allow(dead_code)]
 #[path = "../firmware/src/inferensi.rs"]
@@ -43,14 +44,14 @@ fn panik(_: &core::panic::PanicInfo) -> ! {
 pub static _fltused: i32 = 0;
 
 #[no_mangle]
-pub unsafe extern "C" fn memcpy(tujuan: *mut u8, asal: *const u8, n: usize) -> *mut u8 {
+pub unsafe extern "C" fn memcpy(tujuan: *mut c_void, asal: *const c_void, n: usize) -> *mut c_void {
     asm!("rep movsb", inout("rcx") n => _, inout("rdi") tujuan => _, inout("rsi") asal => _,
          options(nostack, preserves_flags));
     tujuan
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn memset(tujuan: *mut u8, nilai: i32, n: usize) -> *mut u8 {
+pub unsafe extern "C" fn memset(tujuan: *mut c_void, nilai: i32, n: usize) -> *mut c_void {
     asm!("rep stosb", inout("rcx") n => _, inout("rdi") tujuan => _, in("al") nilai as u8,
          options(nostack, preserves_flags));
     tujuan

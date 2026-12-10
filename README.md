@@ -25,6 +25,13 @@ Latih dan nilai model (sekitar 5 menit):
 2. `.venv\Scripts\python -m pip install -r requirements.txt`
 3. `.venv\Scripts\python src\latih.py`
 
+Siapkan model untuk papan (lipatan `day-4-afternoon` ditahan):
+
+1. `.venv\Scripts\python tools\latih_final.py`
+2. `.venv\Scripts\python tools\ekspor_bobot.py`
+3. `.venv\Scripts\python tools\buat_vektor_acuan.py`
+4. `.venv\Scripts\python tests\uji_acuan_host.py` (uji kode Rust di laptop, **bukan** di ESP32-S3)
+
 Uji skrip dengan data sintetis: `python tests/uji_alur.py` dan
 `.venv\Scripts\python tests\uji_latih.py`
 
@@ -45,10 +52,12 @@ tanpa pustaka tambahan.
 | Rerata dan simpangan baku | `hasil/metrik_P1.json`, kunci `model.*.ringkasan` |
 | Matriks kerancuan | `hasil/matriks_kerancuan.csv` |
 | Prediksi tiap sampel | `hasil/prediksi_uji.csv` |
+| Vektor acuan: 58 asli, 42 sintetis | `hasil/vektor_acuan.csv` |
+| Selisih Rust di laptop terhadap Python | `hasil/uji_acuan_host_ringkasan.json` |
 
 ## 5. Butir yang belum selesai
 
-Model final untuk papan, ekspor bobot, firmware, telemetri MQTT, OTA, mode replay dan live,
+Uji 100 vektor dan waktu inferensi di ESP32-S3, firmware, telemetri MQTT, OTA, mode replay dan live,
 uji integrasi, dan laporan LaTeX.
 
 ## 6. Pernyataan [PERLU VERIFIKASI]
@@ -57,6 +66,8 @@ Penetapan P1 untuk kelompok 7: tidak tertulis di panduan, menunggu dosen.
 
 Anggaran papan di `src/konfigurasi.yaml`: ditetapkan sebelum pelatihan, belum dicocokkan
 dengan lembar data papan.
+
+Pemakaian 42 vektor sintetis untuk mencapai 100 vektor acuan: menunggu dosen.
 
 ## 7. Kredensial
 
