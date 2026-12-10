@@ -9,6 +9,18 @@
     "waktu_inferensi_maks_ms": 10,
     "status": "[PERLU VERIFIKASI] ditetapkan sebelum pelatihan, belum dicocokkan dengan lembar data papan"
   },
+  "model_papan": {
+    "model": "regresi_logistik",
+    "batch_ditahan": "day-4-afternoon",
+    "alasan": "Batch terakhir menurut waktu, dipilih karena urutan waktu dan bukan karena skornya. Hiperparameter memakai hasil lingkar dalam lipatan yang sama.",
+    "jumlah_vektor": 100,
+    "ambang": {
+      "selisih_peluang_maks_papan_vs_python_f32": 0.05,
+      "selisih_peluang_maks_papan_vs_simulasi_int8": 0.001,
+      "beda_label_maks_pada_sampel_asli": 0,
+      "catatan": "Ditetapkan sebelum pengujian. Peluang = softmax atas skor. Beda label pada vektor sintetis dilaporkan, tidak diberi ambang."
+    }
+  },
   "pelatihan": {
     "max_iter": 5000,
     "aturan_pemilihan": "Model utama dipakai hanya bila rerata Macro-F1 lingkar luar lebih tinggi dan unggul di sedikitnya 4 dari 5 batch; selain itu pakai regresi logistik.",
