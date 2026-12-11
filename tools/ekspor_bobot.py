@@ -34,9 +34,14 @@ def utama():
     q, s = kuantisasi(m["bobot"])
     n_kelas, n_fitur = q.shape
     byte = q.size + 4 * (1 + n_kelas + 2 * n_fitur)
-    maks = muat.baca_konfigurasi()["anggaran_papan"]["bobot_maks_byte"]
+    penyangga_byte = 4 * (n_fitur + n_kelas)
+    anggaran = muat.baca_konfigurasi()["anggaran_papan"]
+    maks = anggaran["bobot_maks_byte"]
+    maks_penyangga = anggaran["penyangga_maks_byte"]
     if byte > maks:
-        sys.exit(f"BERHENTI: {byte} byte melampaui anggaran {maks}.")
+        sys.exit(f"BERHENTI: {byte} byte melampaui anggaran bobot {maks}.")
+    if penyangga_byte > maks_penyangga:
+        sys.exit(f"BERHENTI: {penyangga_byte} byte melampaui anggaran penyangga {maks_penyangga}.")
     nama = ", ".join(f'"{k}"' for k in m["kelas"])
     isi = f"""// DIBANGKITKAN OLEH tools/ekspor_bobot.py -- JANGAN DIEDIT MANUAL.
 // sumber_model : hasil/model_P1.json
@@ -65,7 +70,13 @@ pub static BOBOT_Q: [[i8; JUMLAH_FITUR]; JUMLAH_KELAS] = [
     p = muat.AKAR / "firmware/src/model.rs"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(isi, encoding="utf-8", newline="\n")
-    print(f"model.rs: {byte} byte dari anggaran {maks}, sha256 {muat.sha256(p)}")
+    h_rs = muat.sha256(p)
+    (muat.AKAR / "hasil/model_rs.sha256").write_text(
+        f"{h_rs}  firmware/src/model.rs\n{h}  hasil/model_P1.json\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"model.rs: bobot {byte}/{maks} byte, penyangga {penyangga_byte}/{maks_penyangga} byte, sha256 {h_rs}")
 
 
 if __name__ == "__main__":

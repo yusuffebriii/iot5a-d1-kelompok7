@@ -1,0 +1,28 @@
+{
+  "kode_uji": "T-VAL-04",
+  "diuji_pada": "2026-12-11T17:53:15Z",
+  "seed": 20262027,
+  "berkas": {
+    "metrik_P1.json": {
+      "sha256_jalan_1": "236a85807dcea3d7eaf878534f9f3e3f24dd7c645e78002dd86d7df923716d84",
+      "sha256_jalan_2": "236a85807dcea3d7eaf878534f9f3e3f24dd7c645e78002dd86d7df923716d84",
+      "identik": true
+    },
+    "skor_per_lipatan.csv": {
+      "sha256_jalan_1": "c7ca0ee9f6d9729a43e7e41fdb991f69a40c6f235f4811dd7dfc5ea7ded2ddd9",
+      "sha256_jalan_2": "c7ca0ee9f6d9729a43e7e41fdb991f69a40c6f235f4811dd7dfc5ea7ded2ddd9",
+      "identik": true
+    },
+    "matriks_kerancuan.csv": {
+      "sha256_jalan_1": "1da7fd0ea12c2bc42627cd79f58b3de07e31b1e2cf2a01c55ed16ea3835c8d43",
+      "sha256_jalan_2": "1da7fd0ea12c2bc42627cd79f58b3de07e31b1e2cf2a01c55ed16ea3835c8d43",
+      "identik": true
+    },
+    "prediksi_uji.csv": {
+      "sha256_jalan_1": "fee1ec74eaae0aab96139f34fba091ae42b484e1dd96fe8e589821f185176826",
+      "sha256_jalan_2": "fee1ec74eaae0aab96139f34fba091ae42b484e1dd96fe8e589821f185176826",
+      "identik": true
+    }
+  },
+  "status": "LULUS"
+}

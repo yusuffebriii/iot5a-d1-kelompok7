@@ -1,0 +1,33 @@
+{
+  "berkas": "waktu_inferensi.csv",
+  "meta_papan": {
+    "model_id": "P1-v1",
+    "model_sha256": "ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f",
+    "jumlah_fitur": 432,
+    "jumlah_kelas": 12,
+    "jumlah_vektor": 100,
+    "jumlah_pengulangan": 1000,
+    "cpu_freq_mhz": 160,
+    "cache_status": "panas",
+    "waktu_pertama_dingin_us": 1443,
+    "penyangga_kerja_byte": 1776,
+    "heap_awal_byte": 378108,
+    "heap_akhir_byte": 372812
+  },
+  "jumlah_pengulangan": 1000,
+  "min_us": 772.0,
+  "median_us": 778.0,
+  "rerata_us": 807.374,
+  "p95_us": 994.05,
+  "p99_us": 1044.0,
+  "maks_us": 1057.0,
+  "median_ms": 0.778,
+  "p95_ms": 0.99405,
+  "maks_ms": 1.057,
+  "anggaran_waktu_maks_ms": 10,
+  "anggaran_penyangga_maks_byte": 8192,
+  "lulus_anggaran_waktu": true,
+  "lulus_anggaran_penyangga": true,
+  "firmware_biner": "simpul-p1-m4.bin",
+  "firmware_sha256": "6aa79b29b3d36834f56031cc70e570a0ed96ce3cf43f17b2c822f896d022831f"
+}

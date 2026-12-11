@@ -40,11 +40,13 @@ Siapkan model untuk papan (lipatan `day-4-afternoon` ditahan):
 Uji skrip dengan data sintetis: `python tests/uji_alur.py` dan
 `.venv\Scripts\python tests\uji_latih.py`
 
-Build firmware (PowerShell, dari folder proyek; build pertama sekitar 20 menit):
+Build dan uji M4 di papan ESP32-S3 (PowerShell, dari folder proyek):
 
-1. `. .\tools\aktifkan_alat.ps1`
-2. `cd firmware`
-3. `cargo build --release`
+1. Aktifkan alat di `.alat/` (`tools/aktifkan_alat.ps1`), lalu di `firmware/` jalankan `cargo build --release`
+2. Simpan biner & hash: `espflash save-image --chip esp32s3 --flash-size 16mb t/xtensa-esp32s3-espidf/release/simpul-p1 t/simpul-p1-m4.bin`
+3. Flash ke papan: `espflash flash --port COM4 --non-interactive --flash-size 16mb t/xtensa-esp32s3-espidf/release/simpul-p1`
+4. Urai rekaman serial & verifikasi: `.venv\Scripts\python tools\tangkap_serial_m4.py --log hasil\serial_m4_mentah.log --biner t\simpul-p1-m4.bin`
+5. Uji reproduktibilitas dua jalan (`T-VAL-04`): `.venv\Scripts\python tools\uji_reproduktibilitas.py`
 
 Hasil build ada di folder `t/`. Jalur proyek harus pendek karena ESP-IDF di Windows menolak
 jalur hasil build yang lebih dari 88 karakter.
@@ -71,16 +73,22 @@ tanpa pustaka tambahan.
 | Prediksi tiap sampel | `hasil/prediksi_uji.csv` |
 | Vektor acuan: 58 asli, 42 sintetis | `hasil/vektor_acuan.csv` |
 | Selisih Rust di laptop terhadap Python | `hasil/uji_acuan_host_ringkasan.json` |
+| Selisih Rust di ESP32-S3 terhadap Python (100 vektor) | `hasil/uji_acuan_papan.csv`, `hasil/uji_acuan_papan_ringkasan.json` |
+| Sebaran waktu inferensi ESP32-S3 (1000 pengulangan) | `hasil/waktu_inferensi.csv`, `hasil/waktu_inferensi_ringkasan.json` |
+| Hash berkas bobot dan biner firmware M4 | `hasil/model_rs.sha256`, `hasil/firmware_m4.sha256` |
+| Bukti reproduktibilitas dua jalan (`T-VAL-04`) | `hasil/uji_reproduktibilitas.json` |
 
 ## 5. Butir yang belum selesai
 
-Uji 100 vektor dan waktu inferensi di ESP32-S3, firmware, telemetri MQTT, OTA, mode replay dan live,
-uji integrasi, dan laporan LaTeX.
+Kontrak MQTT/OTA v1.0 dan penerbit tiruan (M2), modul firmware jaringan/telemetri/akuisisi/OTA,
+telemetri MQTT, mode replay dan live, OTA 2 slot + rollback (M6), uji integrasi (I1–I6), dan
+laporan akhir LaTeX + grafik gnuplot (M8).
 
 ## 6. Pernyataan [PERLU VERIFIKASI]
 
-Anggaran papan di `src/konfigurasi.yaml`: ditetapkan sebelum pelatihan, belum dicocokkan
-dengan lembar data papan.
+Anggaran papan di `src/konfigurasi.yaml`: ditetapkan sebelum pelatihan, papan fisik yang dipakai
+teridentifikasi sebagai `ESP32-S3 (revision v0.2)` dengan Flash `16MB` (`espflash board-info`),
+namun nomor revisi dan tanggal unduh lembar data resmi Espressif masih perlu dicatat di laporan.
 
 ## 7. Kredensial
 

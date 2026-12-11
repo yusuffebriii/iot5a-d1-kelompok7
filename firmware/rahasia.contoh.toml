@@ -1,0 +1,12 @@
+# Salin berkas ini menjadi firmware/rahasia.toml (masuk .gitignore) sebelum build MQTT/Wi-Fi.
+# JANGAN PERNAH mengisi nilai rahasia pada berkas contoh ini.
+
+wifi_ssid = ""
+wifi_password = ""
+mqtt_host = ""
+mqtt_port = 1883
+mqtt_tls = false
+mqtt_username = ""
+mqtt_password = ""
+tenant = ""
+device_id = ""

@@ -1,0 +1,22 @@
+{
+  "berkas": "uji_acuan_papan.csv",
+  "vs_python_f32": {
+    "selisih_peluang_maks": 0.02172638389523074,
+    "selisih_peluang_rerata": 0.0001830520963765882,
+    "selisih_skor_maks": 0.12409857066839436,
+    "beda_label_asli": 0,
+    "beda_label_sintetis": 0
+  },
+  "vs_simulasi_int8": {
+    "selisih_peluang_maks": 0.0,
+    "selisih_skor_maks": 0.0,
+    "beda_label": 0
+  },
+  "ambang": {
+    "selisih_peluang_maks_papan_vs_python_f32": 0.05,
+    "selisih_peluang_maks_papan_vs_simulasi_int8": 0.001,
+    "beda_label_maks_pada_sampel_asli": 0,
+    "catatan": "Ditetapkan sebelum pengujian. Peluang = softmax atas skor. Beda label pada vektor sintetis dilaporkan, tidak diberi ambang."
+  },
+  "status": "LULUS"
+}
