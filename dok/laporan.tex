@@ -1,0 +1,582 @@
+% =====================================================================
+%  Laporan Progres Penugasan Teknologi IoT -- Kelas 5A, Kelompok 7 (P1)
+%  Satu berkas: daftar pustaka ditulis otomatis ke referensi.bib (lihat
+%  filecontents di bawah). Kompilasi: pdfLaTeX -> BibTeX -> pdfLaTeX x2
+%  (Overleaf melakukannya otomatis).
+%
+%  Gambar: unggah gbr/skor_per_lipatan.pdf dan gbr/waktu_inferensi.pdf
+%  (hasil gnuplot dari dok/gnuplot/*.gp). Selama belum diunggah, yang
+%  tampil adalah kotak penanda, bukan gambar palsu.
+%
+%  Semua isian [ISI] wajib diganti. Jangan menghapus [PERLU VERIFIKASI]
+%  sebelum butirnya benar-benar diverifikasi.
+% =====================================================================
+\begin{filecontents*}[overwrite]{referensi.bib}
+@misc{uci_d1,
+  author       = {Ziyatdinov, Andrey and Fonollosa, Jordi},
+  title        = {Gas Sensor Array Under Flow Modulation},
+  howpublished = {UCI Machine Learning Repository},
+  year         = {2014},
+  doi          = {10.24432/C5BG7G},
+  note         = {Lisensi CC BY 4.0, diakses 2026-12-10}
+}
+@article{ziyatdinov2015,
+  author  = {Ziyatdinov, Andrey and Fonollosa, Jordi and Fern{\'a}ndez, Luis and Guti{\'e}rrez-G{\'a}lvez, Agust{\'\i}n and Marco, Santiago and Perera, Alexandre},
+  title   = {Bioinspired Early Detection through Gas Flow Modulation in Chemo-Sensory Systems},
+  journal = {Sensors and Actuators B: Chemical},
+  volume  = {206},
+  pages   = {538--547},
+  year    = {2015}
+}
+@article{sklearn,
+  author  = {Pedregosa, Fabian and others},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+@misc{espidf,
+  author       = {{Espressif Systems}},
+  title        = {{ESP-IDF} Programming Guide v5.5: Over The Air Updates (OTA) dan Partition Tables},
+  howpublished = {\url{https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/}},
+  note         = {Diakses 2026-12-11}
+}
+@misc{espidfsvc,
+  author       = {{esp-rs}},
+  title        = {esp-idf-svc 0.54: Type-Safe {R}ust Wrappers for {ESP-IDF} Services},
+  howpublished = {\url{https://github.com/esp-rs/esp-idf-svc}},
+  note         = {Diakses 2026-12-11}
+}
+@misc{mqtt311,
+  author       = {{OASIS}},
+  title        = {{MQTT} Version 3.1.1},
+  howpublished = {OASIS Standard},
+  year         = {2014},
+  note         = {\url{https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html}}
+}
+@misc{gnuplot,
+  author       = {{gnuplot development team}},
+  title        = {gnuplot Documentation},
+  howpublished = {\url{http://www.gnuplot.info/documentation.html}},
+  note         = {Diakses 2026-12-12}
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{mathptmx}\usepackage[scaled=0.90]{helvet}\usepackage{courier}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,longtable,array}
+\usepackage[table]{xcolor}\usepackage{caption}\usepackage{enumitem}
+\usepackage{listings}\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Teknologi IoT -- 5A Kelompok 7}
+\fancyhead[R]{\small Laporan Progres P1}
+\fancyfoot[C]{\thepage}
+
+% ---------- Penanda ----------
+\newcommand{\isi}[1]{\textcolor{red}{\textbf{[ISI: #1]}}}
+\newcommand{\pv}{\textbf{[PERLU VERIFIKASI]}}
+\newcommand{\berkas}[1]{\texttt{\detokenize{#1}}}
+
+% =====================================================================
+%  NILAI. Setiap angka hasil di laporan diambil dari makro di bawah.
+%  Komentar di kanan = berkas sumbernya (folder hasil/ di repositori).
+% =====================================================================
+% --- Data (data/kartu_data_D1.md, hasil/manifes_uji.json)
+\newcommand{\nSampel}{58}
+\newcommand{\nFitur}{432}
+\newcommand{\nSensor}{16}
+\newcommand{\nKelas}{12}
+\newcommand{\nBatch}{5}
+\newcommand{\shaManifes}{eeb05aff\ldots 2fd57c1}  % hasil/metrik_P1.json: sha256_manifes
+\newcommand{\shaFitur}{2bb992ad\ldots 94f7a7}    % data/kartu_data_D1.md
+\newcommand{\seed}{20262027}                      % src/konfigurasi.yaml
+% --- Validasi silang (hasil/metrik_P1.json, ringkasan lingkar luar)
+\newcommand{\fMaj}{0{,}016 $\pm$ 0{,}016}
+\newcommand{\fLR}{0{,}732 $\pm$ 0{,}174}
+\newcommand{\fMLP}{0{,}818 $\pm$ 0{,}146}
+\newcommand{\baMaj}{0{,}060 $\pm$ 0{,}056}
+\newcommand{\baLR}{0{,}779 $\pm$ 0{,}137}
+\newcommand{\baMLP}{0{,}833 $\pm$ 0{,}159}
+\newcommand{\akMaj}{0{,}090 $\pm$ 0{,}091}
+\newcommand{\akLR}{0{,}778 $\pm$ 0{,}145}
+\newcommand{\akMLP}{0{,}809 $\pm$ 0{,}197}
+% --- Model papan (hasil/model_P1.json, firmware/src/model.rs)
+\newcommand{\modelC}{10}
+\newcommand{\nLatihPapan}{50}
+\newcommand{\ukuranBobot}{8\,692}
+\newcommand{\anggaranBobot}{32\,768}
+\newcommand{\penyangga}{1\,776}
+\newcommand{\anggaranPenyangga}{8\,192}
+% --- Kesetaraan papan vs Python (hasil/uji_acuan_papan_ringkasan.json)
+\newcommand{\selisihMaks}{0{,}0217}
+\newcommand{\selisihRerata}{0{,}00018}
+\newcommand{\ambangSelisih}{0{,}05}
+\newcommand{\selisihInt}{0{,}0}
+% --- Waktu inferensi (hasil/waktu_inferensi_ringkasan.json)
+\newcommand{\nUlang}{1\,000}
+\newcommand{\cpuMhz}{160}
+\newcommand{\tMin}{772}
+\newcommand{\tMed}{778}
+\newcommand{\tRerata}{807{,}4}
+\newcommand{\tPsembilanlima}{993{,}1}
+\newcommand{\tPsembilansembilan}{1\,043}
+\newcommand{\tMaks}{1\,057}
+\newcommand{\tDingin}{1\,449}
+\newcommand{\anggaranWaktu}{10}
+\newcommand{\shaFwMempat}{dbeb3c4e\ldots 229b43af0}  % hasil/firmware_m4.sha256
+% --- Replay (hasil/replay_ringkasan.json)
+\newcommand{\nReplay}{8}
+\newcommand{\benarReplay}{6}
+\newcommand{\selisihReplay}{0{,}0051}
+
+% ---------- Gambar gnuplot: kotak penanda bila PDF belum ada ----------
+\newcommand{\gambar}[1]{%
+  \IfFileExists{#1}{\includegraphics[width=0.8\textwidth]{#1}}{%
+    \fbox{\parbox[c][5cm][c]{0.75\textwidth}{\centering\small
+      Gambar belum dibangkitkan.\\ Jalankan gnuplot lalu unggah \berkas{#1}.}}}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------- SAMPUL --------------------------------
+\begin{titlepage}
+\centering
+{\large\textbf{LAPORAN PROGRES}}\\[0.3em]
+{\large\textbf{PENUGASAN TEKNOLOGI IoT}}\\[1.5em]
+{\Large\textbf{Klasifikasi 12 Kelas Campuran Gas pada ESP32-S3\\[0.3em]
+dengan Inferensi Rust, Telemetri MQTT, dan OTA}}\\[0.8em]
+{\large Tugas P1 -- Himpunan Data D1 (UCI)}\\[2.5em]
+
+\IfFileExists{logo-its.png}{\includegraphics[width=4.5cm]{logo-its.png}}%
+  {\fbox{\parbox[c][4.5cm][c]{4.5cm}{\centering\small Unggah\\ \berkas{logo-its.png}}}}\\[2.5em]
+
+{\large Disusun oleh:}\\[0.5em]
+\textbf{Kelas 5A -- Kelompok 7}\\[0.5em]
+\begin{tabular}{ll}
+\isi{Nama Anggota 1} & NRP \isi{NRP} \\
+\isi{Nama Anggota 2} & NRP \isi{NRP} \\
+\isi{Nama Anggota 3} & NRP \isi{NRP} \\
+\end{tabular}\\[2em]
+
+{\large Dosen Pengampu:}\\[0.3em]
+Ahmad Radhy, S.Si., M.Si.\\[3em]
+
+\textbf{DEPARTEMEN TEKNIK INSTRUMENTASI}\\
+\textbf{INSTITUT TEKNOLOGI SEPULUH NOPEMBER}\\
+\textbf{SURABAYA}\\
+\textbf{2026}
+\end{titlepage}
+
+% ---------------------------- DAFTAR -------------------------------
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{Ringkasan}
+Kelompok 7 kelas 5A mengerjakan tugas P1: mengklasifikasi \nKelas{} kelas campuran aseton--etanol dari
+himpunan data UCI \emph{Gas Sensor Array Under Flow Modulation} (D1)~\cite{uci_d1,ziyatdinov2015}.
+Model dilatih di Python, diekspor ke Rust, lalu dijalankan pada papan ESP32-S3.
+
+\textbf{Yang sudah berhasil} (bukti di Bagian~\ref{sec:bukti}):
+\begin{itemize}[nosep]
+  \item Data D1 diverifikasi dengan SHA-256 dan dicocokkan dengan laman UCI (22 besaran, 0 selisih).
+  \item Validasi silang bersarang per batch: regresi logistik Macro-F1 \fLR{}, jauh di atas tebak mayoritas (\fMaj).
+  \item Model papan \ukuranBobot{} byte berjalan di ESP32-S3: 0 beda label terhadap Python pada sampel asli,
+        median waktu inferensi \tMed{}~\textmu s.
+  \item Mode \emph{replay} dan penyusun pesan telemetri sesuai draf kontrak MQTT.
+  \item Partisi dua slot (A/B) dan \emph{rollback} bootloader teruji di papan.
+\end{itemize}
+
+\textbf{Yang belum}: pengiriman MQTT ke broker kelas 5C, klien OTA dan uji T-OTA, mode \emph{live}
+dengan sensor gas, serta pembekuan kontrak bersama 5C (Bagian~\ref{sec:keterbatasan}).
+
+% =====================================================================
+\section{Pendahuluan}
+\subsection{Latar belakang}
+Sistem dibagi dua kelas. Kelas 5A membangun sisi tepi: data, pelatihan, firmware Rust di ESP32-S3,
+telemetri MQTT~\cite{mqtt311}, dan klien OTA. Kelas 5C membangun platform: broker, penyimpanan,
+dasbor, server OTA, dan laporan otomatis. Kedua kelas terikat dua kontrak teknis (MQTT dan OTA).
+
+\subsection{Tujuan}
+\begin{enumerate}[nosep]
+  \item Melatih model klasifikasi \nKelas{} kelas yang dievaluasi tanpa kebocoran antarbatch.
+  \item Menjalankan model yang sama di ESP32-S3 dengan hasil setara Python dan waktu inferensi di bawah
+        anggaran \anggaranWaktu{}~ms.
+  \item Mengirim hasil inferensi ke platform 5C sesuai kontrak dan mendukung pembaruan OTA dengan rollback.
+\end{enumerate}
+
+\subsection{Batasan}
+Angka akurasi dalam laporan ini berasal dari data arsip UCI. Angka itu \textbf{bukan} akurasi
+mengenali gas sungguhan di laboratorium.
+
+% =====================================================================
+\section{Data dan Pembagiannya}
+\subsection{Kartu data}
+
+\begin{table}[htbp]
+\centering
+\caption[Identitas himpunan data D1]{Identitas himpunan data D1. Sumber: \berkas{data/kartu_data_D1.md}.}
+\label{tab:kartu}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Butir & Isi \\
+\midrule
+Nama & Gas Sensor Array Under Flow Modulation~\cite{uci_d1} \\
+DOI / lisensi & 10.24432/C5BG7G / CC BY 4.0 \\
+Jumlah sampel & \nSampel{} (satu baris per sampel di \berkas{features.csv}) \\
+Jumlah fitur & \nFitur{} (\nSensor{} sensor; turunan $(R-R_0)/R_0$) \\
+Jumlah kelas & \nKelas{} (udara, aseton, etanol, dan campurannya) \\
+Batch & \nBatch{} batch hari pengukuran \\
+Mutu & 0 nilai hilang, 0 \texttt{exp} ganda, 0 baris dibuang \\
+SHA-256 \berkas{features.csv} & \texttt{\shaFitur} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kolom \berkas{ace_conc}, \berkas{eth_conc}, \berkas{gas}, dan \berkas{col} tidak dipakai sebagai masukan
+karena membocorkan label.
+
+\begin{table}[htbp]
+\centering
+\caption[Distribusi kelas dan batch D1]{Distribusi kelas dan batch D1. Sumber: \berkas{data/kartu_data_D1.md}.}
+\label{tab:distribusi}
+\begin{tabular}{lr@{\hspace{3em}}lr}
+\toprule
+Kelas & Jumlah & Batch & Jumlah \\
+\midrule
+air & 8 & day-1-morning & 19 \\
+ace-0.1 & 6 & day-2-morning & 10 \\
+ace-0.3 & 6 & day-2-afternoon & 10 \\
+ace-1 & 3 & day-3-morning & 11 \\
+eth-0.1 & 6 & day-4-afternoon & 8 \\
+eth-0.3 & 4 & & \\
+eth-1 & 5 & & \\
+ace-0.1-eth-0.1 & 4 & & \\
+ace-0.1-eth-0.3 & 5 & & \\
+ace-0.1-eth-1 & 3 & & \\
+ace-0.3-eth-0.1 & 5 & & \\
+ace-1-eth-0.1 & 3 & & \\
+\midrule
+Total & 58 & Total & 58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protokol pembagian}
+Satuan pembagian adalah \textbf{batch}. Sampel dalam satu batch diukur pada hari yang sama, sehingga
+berbagi kondisi sensor (\emph{drift}). Pembagian acak akan membocorkan kondisi itu ke data uji dan
+membuat skor terlalu optimistis. Karena itu dipakai \emph{GroupKFold} per batch: setiap lipatan menguji
+satu batch utuh dan melatih dengan empat batch lainnya.
+
+Manifes uji dibekukan dan di-\emph{commit} ke Git \textbf{sebelum} skrip pelatihan ditulis
+(\berkas{hasil/manifes_uji.json}, SHA-256 \texttt{\shaManifes}). Urutan \emph{commit} ini dapat
+diperiksa dengan \texttt{git log}.
+
+% =====================================================================
+\section{Metode}
+\subsection{Pra-pemrosesan dan model}
+Fitur distandardisasi (\emph{StandardScaler}). Penskala berada di dalam \emph{pipeline}, sehingga
+rerata dan simpangan baku hanya dihitung dari data latih setiap lipatan. Tiga model dibandingkan
+dengan scikit-learn~\cite{sklearn}:
+
+\begin{table}[htbp]
+\centering
+\caption[Model dan ruang penyetelan]{Model dan ruang penyetelan. Sumber: \berkas{src/konfigurasi.yaml}.}
+\label{tab:model}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Model & Ruang penyetelan \\
+\midrule
+Tebak mayoritas & -- (garis dasar) \\
+Regresi logistik & $C \in \{0{,}001;\ 0{,}01;\ 0{,}1;\ 1;\ 10;\ 100\}$, \texttt{max\_iter} 5000 \\
+MLP kecil & satu lapis tersembunyi 8 atau 16 neuron; $\alpha \in \{10;\ 1;\ 0{,}1;\ 0{,}01\}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validasi silang bersarang}
+Lingkar luar: 5 lipatan, satu batch uji per lipatan. Lingkar dalam: di antara batch latih, satu batch
+bergantian menjadi validasi untuk memilih hiperparameter. Metrik utama Macro-F1, karena kelas tidak
+seimbang (3 sampai 8 sampel per kelas). \emph{Seed} \seed.
+
+\textbf{Aturan pemilihan model} (ditulis sebelum melatih): model yang lebih rumit dipakai hanya bila
+rerata Macro-F1 lingkar luar lebih tinggi \emph{dan} unggul di sedikitnya 4 dari 5 batch; selain itu
+dipakai regresi logistik.
+
+\subsection{Model untuk papan}
+Model papan adalah regresi logistik ($C=\modelC$) yang dilatih dengan \nLatihPapan{} sampel. Batch
+\texttt{day-4-afternoon} (8 sampel) ditahan untuk uji \emph{replay}; batch ini dipilih karena paling
+akhir menurut waktu, bukan karena skornya. Bobot dikuantisasi int8 simetris dengan satu skala; bias,
+rerata, dan skala tetap f32. Ukuran \ukuranBobot{} byte (anggaran \anggaranBobot{} byte), penyangga kerja
+\penyangga{} byte (anggaran \anggaranPenyangga{} byte). Sumber: \berkas{firmware/src/model.rs}.
+
+\subsection{Firmware}
+Firmware ditulis dalam Rust di atas ESP-IDF v5.5~\cite{espidf} melalui \texttt{esp-idf-svc}~\cite{espidfsvc}.
+Modul dipisah sesuai fungsi; modul inferensi tidak memanggil jaringan.
+
+\begin{table}[htbp]
+\centering
+\caption[Modul firmware]{Modul firmware. Sumber: \berkas{firmware/src/}.}
+\label{tab:modul}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Modul & Fungsi \\
+\midrule
+\berkas{main.rs} & alur utama: replay, WiFi, penyusunan pesan 1 per detik \\
+\berkas{model.rs} & bobot int8 dan parameter (dibangkitkan dari Python) \\
+\berkas{inferensi.rs} & perhitungan skor; tanpa heap dan tanpa jaringan \\
+\berkas{akuisisi.rs} & sumber data: cuplikan replay (mode live menyusul) \\
+\berkas{telemetri.rs} & penyusun JSON sesuai kontrak MQTT \\
+\berkas{jaringan.rs} & WiFi dan sinkronisasi jam (SNTP) di utas terpisah \\
+\berkas{simpanan.rs} & nomor boot dan kredensial WiFi di NVS \\
+\berkas{ota.rs} & \isi{belum dibuat} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[Tata letak partisi flash 16 MB]{Tata letak partisi flash 16 MB. Sumber: \berkas{firmware/partisi.csv}.}
+\label{tab:partisi}
+\begin{tabular}{llrr}
+\toprule
+Nama & Jenis & Offset & Ukuran \\
+\midrule
+nvs & data & 0x9000 & 24 KB \\
+otadata & data & 0xF000 & 8 KB \\
+phy\_init & data & 0x11000 & 4 KB \\
+ota\_0 (slot A) & app & 0x20000 & 4 MB \\
+ota\_1 (slot B) & app & 0x420000 & 4 MB \\
+berkas & data & 0x820000 & 7{,}875 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kontrak dengan kelas 5C}
+Draf kontrak ada di \berkas{kontrak/kontrak_mqtt_v1.0.md} dan \berkas{kontrak/kontrak_ota_v1.0.md}.
+Nilai yang sudah dijawab 5C: tenant \texttt{kel-07}, \texttt{device\_id} \texttt{g07-b01}, topik
+\texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}}, muatan maksimum 4096 byte, laju inferensi
+1/detik, potongan OTA 2048 byte. Kontrak \textbf{belum} dibekukan bersama \pv.
+
+% =====================================================================
+\section{Hasil}
+\subsection{Validasi silang}
+
+\begin{table}[htbp]
+\centering
+\caption[Ringkasan metrik lingkar luar]{Ringkasan metrik lingkar luar (rerata $\pm$ simpangan baku, 5 lipatan).
+Sumber: \berkas{hasil/metrik_P1.json}.}
+\label{tab:metrik}
+\begin{tabular}{lccc}
+\toprule
+Model & Macro-F1 & \emph{Balanced accuracy} & Akurasi \\
+\midrule
+Tebak mayoritas & \fMaj & \baMaj & \akMaj \\
+Regresi logistik & \fLR & \baLR & \akLR \\
+MLP kecil & \fMLP & \baMLP & \akMLP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[Macro-F1 per batch uji]{Macro-F1 per batch uji. Sumber: \berkas{hasil/skor_per_lipatan.csv}.}
+\label{tab:lipatan}
+\begin{tabular}{lrccc}
+\toprule
+Batch uji & $n$ & Mayoritas & Reg.\ logistik & MLP kecil \\
+\midrule
+day-1-morning & 19 & 0{,}027 & 0{,}833 & 0{,}750 \\
+day-2-afternoon & 10 & 0{,}037 & 0{,}704 & 0{,}852 \\
+day-2-morning & 10 & 0{,}000 & 0{,}852 & 1{,}000 \\
+day-3-morning & 11 & 0{,}015 & 0{,}439 & 0{,}879 \\
+day-4-afternoon & 8 & 0{,}000 & 0{,}833 & 0{,}611 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/skor_per_lipatan.pdf}
+\caption[Macro-F1 per lipatan validasi silang]{Macro-F1 per lipatan validasi silang. Sumber data:
+\berkas{dok/dat/skor_per_lipatan.dat}; skrip: \berkas{dok/gnuplot/skor_per_lipatan.gp}.}
+\label{gbr:lipatan}
+\end{figure}
+
+MLP kecil memiliki rerata lebih tinggi, tetapi hanya unggul di 3 dari 5 batch
+(Tabel~\ref{tab:lipatan}). Menurut aturan yang ditetapkan sebelumnya, model yang dipakai adalah
+\textbf{regresi logistik}. Simpangan baku yang besar dan skor rendah pada \texttt{day-3-morning}
+menunjukkan pengaruh pergeseran kondisi antarhari; dengan hanya \nSampel{} sampel, selisih antarmodel
+belum dapat disimpulkan bermakna.
+
+\subsection{Kesetaraan papan dan Python}
+Model papan dijalankan atas 100 vektor acuan (58 sampel asli dan 42 vektor sintetis campuran).
+Selisih peluang terbesar terhadap Python f32 adalah \selisihMaks{} (rerata \selisihRerata; ambang
+\ambangSelisih), dengan 0 beda label. Terhadap simulasi int8 di Python, selisihnya \selisihInt.
+Sumber: \berkas{hasil/uji_acuan_papan_ringkasan.json}.
+
+\subsection{Waktu inferensi}
+
+\begin{table}[htbp]
+\centering
+\caption[Sebaran waktu inferensi di ESP32-S3]{Sebaran waktu inferensi di ESP32-S3 (\nUlang{} pengukuran,
+\cpuMhz{} MHz, cache panas). Sumber: \berkas{hasil/waktu_inferensi_ringkasan.json}.}
+\label{tab:waktu}
+\begin{tabular}{lr}
+\toprule
+Statistik & Waktu (\textmu s) \\
+\midrule
+Minimum & \tMin \\
+Median & \tMed \\
+Rerata & \tRerata \\
+Persentil ke-95 & \tPsembilanlima \\
+Persentil ke-99 & \tPsembilansembilan \\
+Maksimum & \tMaks \\
+Pemanggilan pertama (cache dingin) & \tDingin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/waktu_inferensi.pdf}
+\caption[CDF empiris waktu inferensi]{CDF empiris waktu inferensi di ESP32-S3. Sumber data:
+\berkas{dok/dat/waktu_inferensi_cdf.dat}; skrip: \berkas{dok/gnuplot/waktu_inferensi.gp}.}
+\label{gbr:waktu}
+\end{figure}
+
+Seluruh pengukuran berada jauh di bawah anggaran \anggaranWaktu{}~ms. Biner yang diuji:
+\berkas{uji_m4.bin}, SHA-256 \texttt{\shaFwMempat}.
+
+\subsection{Mode replay}
+
+\begin{table}[htbp]
+\centering
+\caption[Hasil replay di papan]{Hasil replay di papan untuk batch \texttt{day-4-afternoon} yang tidak
+dipakai melatih model papan. Sumber: \berkas{hasil/replay_hasil.csv}.}
+\label{tab:replay}
+\begin{tabular}{rllcr}
+\toprule
+\texttt{exp} & Label acuan & Prediksi papan & Benar & Waktu (\textmu s) \\
+\midrule
+167 & ace-0.3 & ace-0.3 & ya & 1\,456 \\
+168 & eth-0.1 & eth-0.1 & ya & 775 \\
+169 & ace-0.1-eth-0.3 & ace-0.1-eth-0.3 & ya & 774 \\
+171 & ace-0.1 & ace-0.1 & ya & 772 \\
+172 & ace-1-eth-0.1 & ace-1-eth-0.1 & ya & 775 \\
+178 & ace-1-eth-0.1 & ace-1-eth-0.1 & ya & 772 \\
+179 & ace-0.1-eth-1 & eth-1 & tidak & 780 \\
+181 & ace-0.1-eth-1 & eth-1 & tidak & 772 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Papan menebak benar \benarReplay{} dari \nReplay{} cuplikan, dengan 0 beda label terhadap Python
+(selisih peluang maksimum \selisihReplay). Kedua kesalahan sama: campuran \texttt{ace-0.1-eth-1}
+ditebak \texttt{eth-1}, yakni komponen aseton 0,1\% tidak terdeteksi di samping etanol 1\%.
+Waktu cuplikan pertama lebih lama karena cache masih dingin. Angka ini berasal dari data arsip,
+\textbf{bukan} akurasi mengenali gas nyata.
+
+% =====================================================================
+\section{Pengujian dan Bukti}\label{sec:bukti}
+
+\begin{longtable}{p{2.2cm}p{6.3cm}p{1.6cm}p{4.6cm}}
+\caption[Matriks pengujian dan berkas bukti]{Matriks pengujian dan berkas bukti.}\label{tab:uji}\\
+\toprule
+Kode & Pengujian & Status & Berkas bukti \\
+\midrule
+\endfirsthead
+\toprule
+Kode & Pengujian & Status & Berkas bukti \\
+\midrule
+\endhead
+T-DAT-01 & Hash data cocok dengan catatan & LULUS & \berkas{data/checksums.sha256} \\
+-- & 22 besaran dicocokkan dengan laman UCI, 0 selisih & LULUS & \berkas{data/kartu_data_D1.md} \\
+-- & Manifes uji dibekukan sebelum pelatihan & LULUS & \berkas{hasil/manifes_uji.json.sha256}, riwayat Git \\
+T-VAL-04 & Dua kali pelatihan menghasilkan berkas identik & LULUS & \berkas{hasil/uji_reproduktibilitas.json} \\
+-- & Kode inferensi Rust di laptop setara Python & LULUS & \berkas{hasil/uji_acuan_host_ringkasan.json} \\
+M4 & 100 vektor acuan di papan, 0 beda label asli & LULUS & \berkas{hasil/uji_acuan_papan_ringkasan.json} \\
+M4 & 1000 pengukuran waktu, di bawah anggaran & LULUS & \berkas{hasil/waktu_inferensi_ringkasan.json} \\
+T-RPL-01 & Replay di papan dan bentuk pesan sesuai draf kontrak & LULUS & \berkas{hasil/replay_ringkasan.json} \\
+-- & Rollback bootloader: slot B tanpa konfirmasi dibatalkan & LULUS & \berkas{hasil/uji_rollback_bootloader.log} \\
+T-MQTT-01..06 & Uji MQTT & belum & -- \\
+T-OTA-01..07 & Uji OTA & belum & -- \\
+T-LIV-01 & Mode live dengan sensor gas & belum & -- \\
+\bottomrule
+\end{longtable}
+
+Uji rollback bootloader membuktikan bahwa bootloader membatalkan slot yang tidak dikonfirmasi. Uji ini
+\textbf{bukan} bukti T-OTA-04/05, karena firmware tidak diunduh lewat MQTT.
+
+% =====================================================================
+\section{Keterbatasan dan Butir Belum Selesai}\label{sec:keterbatasan}
+\subsection{Keterbatasan}
+\begin{itemize}[nosep]
+  \item Hanya \nSampel{} sampel dan 3 sampai 8 sampel per kelas, sehingga sebaran skor antarlipatan besar.
+  \item Model papan diuji pada 8 sampel tertahan saja; angka 6/8 bukan perkiraan akurasi umum.
+  \item 42 dari 100 vektor acuan adalah sintetis (campuran dua sampel asli), hanya untuk uji kesetaraan.
+  \item Waktu inferensi diukur dengan cache panas pada \cpuMhz{} MHz.
+\end{itemize}
+
+\subsection{Butir belum selesai}
+\begin{enumerate}[nosep]
+  \item Klien MQTT dan pengiriman ke broker 5C; menunggu kata sandi MQTT dari 5C.
+  \item Klien OTA (unduh, verifikasi SHA-256, \emph{self-test}) dan uji T-OTA-01..07.
+  \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
+  \item Pembekuan kontrak bersama 5C; masih terbuka: TLS, \emph{timeout self-test} 60 atau 90 detik,
+        dan alarm \texttt{inferensi\_lambat}.
+  \item Gambar gnuplot belum dibangkitkan karena gnuplot belum terpasang.
+\end{enumerate}
+
+\subsection{Daftar pernyataan [PERLU VERIFIKASI]}
+\begin{enumerate}[nosep]
+  \item Tenant \texttt{kel-07}: menurut panduan ditetapkan dosen; nilai saat ini dari kelas 5C.
+  \item Anggaran papan (32 KB bobot, 8 KB penyangga, 10 ms): ditetapkan sebelum pelatihan, belum
+        dicocokkan dengan lembar data papan.
+  \item Broker tanpa TLS: panduan meminta TLS bila broker mendukung.
+  \item Kontrak MQTT dan OTA belum dibekukan bersama 5C.
+\end{enumerate}
+
+% =====================================================================
+\section{Pernyataan Integritas}
+\begin{enumerate}
+  \item \textbf{Pembagian kerja sebenarnya:} \isi{tulis apa yang benar-benar dikerjakan tiap anggota}.
+        Penyusunan kode dan dokumen dibantu alat AI (Claude Code dan Gemini Pro); seluruh hasilnya
+        diperiksa dan dijalankan oleh kelompok.
+  \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas
+        sumber tercantum pada keterangan tabel, gambar, dan Tabel~\ref{tab:uji}.
+  \item Pekerjaan yang belum selesai tercantum pada Bagian~\ref{sec:keterbatasan}.
+  \item Pernyataan bertanda \pv{} beserta alasannya tercantum pada Bagian~\ref{sec:keterbatasan}.
+  \item Arsip tidak memuat kredensial maupun kunci privat. Kata sandi WiFi dan MQTT disimpan di
+        \berkas{firmware/rahasia.toml} yang tercantum di \berkas{.gitignore}.
+\end{enumerate}
+
+\vspace{2em}
+\begin{tabular}{p{5cm}p{5cm}}
+Surabaya, \isi{tanggal} & \\[4em]
+\isi{Nama Anggota 1} & \isi{Nama Anggota 2} \\[4em]
+\isi{Nama Anggota 3} & \\
+\end{tabular}
+
+% =====================================================================
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{referensi}
+
+\end{document}

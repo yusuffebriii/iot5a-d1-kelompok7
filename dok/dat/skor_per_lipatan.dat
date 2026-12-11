@@ -1,0 +1,7 @@
+# sumber: hasil/skor_per_lipatan.csv
+# lipatan batch_uji macro_f1_mayoritas macro_f1_reglog macro_f1_mlp
+1 day-1-morning 0.027273 0.833333 0.750000
+2 day-2-afternoon 0.037037 0.703704 0.851852
+3 day-2-morning 0.000000 0.851852 1.000000
+4 day-3-morning 0.015152 0.439394 0.878788
+5 day-4-afternoon 0.000000 0.833333 0.611111
