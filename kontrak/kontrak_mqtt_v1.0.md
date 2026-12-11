@@ -1,6 +1,6 @@
 # Kontrak Topik dan Muatan MQTT v1.0
 
-**Status: DRAF. Nilai di bagian 1 sudah dijawab 5C (pesan 12-12-2026); belum ditandatangani dan dibekukan.**
+**Status: DRAF FINAL. Seluruh parameter teknis sudah disepakati 5A dan 5C (pesan 12-12-2026); tinggal pengisian nama perwakilan dan pembekuan resmi M2.**
 
 Disalin dan dilengkapi dari Lampiran A panduan penugasan. Angka bertanda (usulan) dipilih oleh 5A dan
 boleh diubah sebelum kontrak dibekukan.
@@ -12,7 +12,7 @@ boleh diubah sebelum kontrak dibekukan.
 | `tenant` | `kel-07` | dari 5C; [PERLU VERIFIKASI] panduan: ditetapkan dosen |
 | `device_id` | `g07-b01` | dari 5C; papan berikutnya `g07-b02` |
 | Alamat dan port broker | `85.211.192.117:1883` | dari 5C |
-| TLS | belum, menyusul | dari 5C; [PERLU VERIFIKASI] panduan Bag. 9.5 meminta TLS bila broker mendukung |
+| TLS | tidak (port 1883) | disepakati 5A & 5C; keamanan pakai akun per papan + ACL broker (dicatat sebagai keterbatasan laporan) |
 | Nama pengguna MQTT | sama dengan `device_id` | dari 5C |
 | Ukuran muatan maksimum | 4096 byte | disetujui 5C |
 | `schema_version` | `"1.0"` | tetap |
@@ -156,7 +156,7 @@ Medan tambahan: `jenis`, `tingkat` (`"info"`, `"peringatan"`, `"kritis"`), `nila
 | `sensor_di_luar_rentang` | [ISI] menunggu tipe sensor | live |
 | `ambang_gas` | [ISI] menunggu tipe sensor | live |
 | `pemanasan_belum_selesai` | detik sejak sensor menyala | live |
-| `inferensi_lambat` | mikrodetik | replay dan live; **usulan tambahan 5A, belum dijawab 5C** |
+| `inferensi_lambat` | mikrodetik (`nilai_pemicu` = latensi, `ambang` = batas) | replay dan live; **disetujui 5C & masuk skema** |
 
 Nilai ambang setiap jenis: [ISI].
 

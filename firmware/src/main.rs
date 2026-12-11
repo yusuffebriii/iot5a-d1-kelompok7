@@ -1,20 +1,28 @@
-//! Program utama simpul P1.
-//! 1. Jalankan semua cuplikan replay sekali tanpa jaringan, cetak sebagai CSV (T-RPL-01).
-//! 2. Nyalakan WiFi bila sudah diatur lewat `atur_rahasia`.
-//! 3. Susun satu pesan inferensi per detik. Pesan baru dicetak ke serial, belum dikirim
-//!    ke MQTT, karena kontraknya menunggu persetujuan 5C.
+//! Program utama simpul P1 (Kelas 5A Kelompok 7).
+//! 1. Jalankan seluruh cuplikan replay sekali tanpa jaringan, cetak CSV (T-RPL-01).
+//! 2. Nyalakan WiFi (dan klien MQTT bila kredensial broker sudah disimpan ke NVS).
+//! 3. Susun dan kirim 1 pesan `telemetry/inference` per detik, `telemetry/health` per menit,
+//!    `state/online` retained + pesan wasiat (Last Will), dan `event/alarm` (jeda >= 10 dtk/jenis).
 
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::peripherals::Peripherals;
+use esp_idf_svc::mqtt::client::QoS;
 use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use esp_idf_svc::sys::{self, EspError};
 use simpul_p1::akuisisi::{self, Cuplikan};
 use simpul_p1::inferensi::{inferensi, Hasil};
 use simpul_p1::{jaringan, model, simpanan, telemetri};
-use std::{hint::black_box, thread, time::Duration};
+use std::{hint::black_box, thread, time::{Duration, Instant}};
 
-/// Batas laju telemetry/inference di kontrak: 1 pesan per detik.
+/// Batas laju sesuai kontrak v1.0 5C:
+/// inference <= 1/detik, health <= 1/menit, alarm >= 10 detik per jenis.
 const JEDA_PESAN: Duration = Duration::from_secs(1);
+const JEDA_HEALTH: Duration = Duration::from_secs(60);
+const JEDA_ALARM: Duration = Duration::from_secs(10);
+
+const AMBANG_LATENSI_US: i64 = 10_000;
+const AMBANG_HEAP_BYTE: i64 = 32_768;
+const AMBANG_GAGAL_BERUNTUN: u32 = 5;
 
 fn main() -> Result<(), EspError> {
     sys::link_patches();
@@ -23,34 +31,152 @@ fn main() -> Result<(), EspError> {
     let nvs = EspDefaultNvsPartition::take()?;
     let boot = simpanan::nomor_boot_baru(&nvs)?;
     log::info!(
-        "{} fw {} boot ke-{boot}",
+        "{} fw {} slot {} boot ke-{boot}",
         telemetri::DEVICE_ID,
-        telemetri::FW_VERSION
+        telemetri::FW_VERSION,
+        telemetri::slot_aktif()
     );
 
     cetak_replay();
 
-    match simpanan::baca_wifi(&nvs)? {
-        Some(wifi) => jaringan::mulai(
-            Peripherals::take()?.modem,
-            EspSystemEventLoop::take()?,
-            wifi,
-        ),
-        None => log::warn!("WiFi belum diatur; jalankan tools/atur_wifi.ps1"),
-    }
-
     let mut penyusun = telemetri::Penyusun::new(boot);
-    let topik = telemetri::topik("telemetry/inference");
+
+    let wifi_ada = match simpanan::baca_wifi(&nvs)? {
+        Some(wifi) => {
+            jaringan::mulai(
+                Peripherals::take()?.modem,
+                EspSystemEventLoop::take()?,
+                wifi,
+            );
+            true
+        }
+        None => {
+            log::warn!("WiFi belum diatur; jalankan tools/atur_wifi.ps1");
+            false
+        }
+    };
+
+    let mut mqtt = if wifi_ada {
+        match simpanan::baca_mqtt(&nvs)? {
+            Some(cfg) => {
+                let wasiat = penyusun.state_online("replay", "offline", "will");
+                match jaringan::MqttKlien::mulai(&cfg, &wasiat) {
+                    Ok(k) => Some(k),
+                    Err(e) => {
+                        log::error!("Klien MQTT gagal dimulai: {e}");
+                        None
+                    }
+                }
+            }
+            None => {
+                log::warn!("Kredensial MQTT belum diatur di NVS; pesan hanya dicetak ke serial");
+                None
+            }
+        }
+    } else {
+        None
+    };
+
+    let topik_inf = telemetri::topik("telemetry/inference");
+    let topik_health = telemetri::topik("telemetry/health");
+    let topik_online = telemetri::topik("state/online");
+    let topik_alarm = telemetri::topik("event/alarm");
+    let topik_ota_status = telemetri::topik("ota/status");
+
+    let mut terakhir_health: Option<Instant> = None;
+    let mut alarm_latensi: Option<Instant> = None;
+    let mut alarm_heap: Option<Instant> = None;
+    let mut alarm_gagal: Option<Instant> = None;
+    let mut perlu_alarm_gagal: u32 = 0;
+
     for n in 0.. {
         let c = akuisisi::replay(n);
         let (h, us) = ukur(c);
-        println!("PESAN {topik} {}", penyusun.inferensi_replay(c, &h, us));
-        if n + 1 == akuisisi::jumlah_replay() {
-            println!("===SELESAI_SIKLUS_PESAN===");
+        let pesan_inf = penyusun.inferensi_replay(c, &h, us);
+
+        // Pertahankan pencetakan siklus pertama untuk verifikasi T-RPL-01 & skrip demo.
+        if n < akuisisi::jumlah_replay() || mqtt.is_none() {
+            println!("PESAN {topik_inf} {pesan_inf}");
+            if n + 1 == akuisisi::jumlah_replay() {
+                println!("===SELESAI_SIKLUS_PESAN===");
+            }
         }
+
+        if let Some(k) = mqtt.as_mut() {
+            let sekarang = Instant::now();
+
+            if jaringan::ambil_perlu_online() {
+                let on = penyusun.state_online("replay", "online", "boot");
+                k.terbit(&topik_online, QoS::AtLeastOnce, true, &on);
+                let ota_idle = penyusun.ota_status_idle("replay");
+                k.terbit(&topik_ota_status, QoS::AtLeastOnce, false, &ota_idle);
+            }
+
+            let ok = k.terbit(&topik_inf, QoS::AtLeastOnce, false, &pesan_inf);
+            if !ok && k.gagal_beruntun >= AMBANG_GAGAL_BERUNTUN {
+                perlu_alarm_gagal = k.gagal_beruntun;
+            } else if ok && perlu_alarm_gagal >= AMBANG_GAGAL_BERUNTUN
+                && boleh_kirim(alarm_gagal, sekarang, JEDA_ALARM)
+            {
+                let al = penyusun.alarm(
+                    "replay",
+                    "publish_gagal_beruntun",
+                    "peringatan",
+                    i64::from(perlu_alarm_gagal),
+                    i64::from(AMBANG_GAGAL_BERUNTUN),
+                    "Publikasi MQTT sempat gagal beruntun sebelum pulih",
+                );
+                k.terbit(&topik_alarm, QoS::AtLeastOnce, false, &al);
+                alarm_gagal = Some(sekarang);
+                perlu_alarm_gagal = 0;
+            }
+
+            if us > AMBANG_LATENSI_US && boleh_kirim(alarm_latensi, sekarang, JEDA_ALARM) {
+                let al = penyusun.alarm(
+                    "replay",
+                    "inferensi_lambat",
+                    "peringatan",
+                    us,
+                    AMBANG_LATENSI_US,
+                    "Waktu inferensi melebihi anggaran 10 ms",
+                );
+                k.terbit(&topik_alarm, QoS::AtLeastOnce, false, &al);
+                alarm_latensi = Some(sekarang);
+            }
+
+            let heap = i64::from(unsafe { sys::esp_get_free_heap_size() });
+            if heap < AMBANG_HEAP_BYTE && boleh_kirim(alarm_heap, sekarang, JEDA_ALARM) {
+                let al = penyusun.alarm(
+                    "replay",
+                    "heap_rendah",
+                    "peringatan",
+                    heap,
+                    AMBANG_HEAP_BYTE,
+                    "Sisa heap bebas di bawah 32 KiB",
+                );
+                k.terbit(&topik_alarm, QoS::AtLeastOnce, false, &al);
+                alarm_heap = Some(sekarang);
+            }
+
+            if boleh_kirim(terakhir_health, sekarang, JEDA_HEALTH) && jaringan::mqtt_tersambung() {
+                let hl = penyusun.health(
+                    "replay",
+                    jaringan::rssi_dbm(),
+                    jaringan::reconnect_count(),
+                    k.gagal_total,
+                );
+                k.terbit(&topik_health, QoS::AtLeastOnce, false, &hl);
+                terakhir_health = Some(sekarang);
+            }
+        }
+
         thread::sleep(JEDA_PESAN);
     }
     Ok(())
+}
+
+fn boleh_kirim(terakhir: Option<Instant>, sekarang: Instant, jeda: Duration) -> bool {
+    terakhir.map_or(true, |t| sekarang.duration_since(t) >= jeda)
 }
 
 fn ukur(c: &Cuplikan) -> (Hasil, i64) {

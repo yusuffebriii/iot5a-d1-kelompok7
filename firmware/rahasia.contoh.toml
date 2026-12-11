@@ -6,9 +6,9 @@
 wifi_ssid = ""
 wifi_password = ""
 
-# Belum dipakai: menunggu kontrak MQTT disetujui 5C.
+# Kredensial broker MQTT (kontrak v1.0 5C: 85.211.192.117, port 1883, tanpa TLS, akun g07-b01).
+# Isi mqtt_password dari DM kelompok 5C; simpan ke NVS lewat tools\atur_wifi.ps1.
 mqtt_host = ""
 mqtt_port = 1883
-mqtt_tls = false
 mqtt_username = ""
 mqtt_password = ""

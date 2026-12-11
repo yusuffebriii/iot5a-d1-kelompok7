@@ -1,11 +1,12 @@
-//! Penyusun pesan sesuai kontrak/kontrak_mqtt_v1.0.md (masih DRAF).
-//! Modul ini hanya menyusun teks; pengirimannya bukan tugas modul ini.
+//! Penyusun pesan sesuai kontrak/kontrak_mqtt_v1.0.md dan kontrak_ota_v1.0.md.
+//! Modul ini hanya menyusun teks JSON; pengirimannya dilakukan oleh modul jaringan.
 
 use crate::akuisisi::Cuplikan;
 use crate::inferensi::Hasil;
 use crate::{jaringan, model, waktu};
 use esp_idf_svc::sys;
 use serde_json::{json, Value};
+use std::ffi::CStr;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const TENANT: &str = "kel-07";
@@ -14,6 +15,37 @@ pub const FW_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub fn topik(akhiran: &str) -> String {
     format!("iot5/{TENANT}/{DEVICE_ID}/{akhiran}")
+}
+
+/// Slot firmware yang sedang berjalan ("A" untuk ota_0, "B" untuk ota_1).
+pub fn slot_aktif() -> &'static str {
+    let p = unsafe { sys::esp_ota_get_running_partition() };
+    if p.is_null() {
+        return "A";
+    }
+    let label = unsafe { CStr::from_ptr((*p).label.as_ptr()) }.to_string_lossy();
+    if label == "ota_1" {
+        "B"
+    } else {
+        "A"
+    }
+}
+
+/// Alasan mulai ulang terakhir dari perangkat keras ESP32-S3.
+pub fn reset_reason() -> &'static str {
+    match unsafe { sys::esp_reset_reason() } {
+        sys::esp_reset_reason_t_ESP_RST_POWERON => "poweron",
+        sys::esp_reset_reason_t_ESP_RST_EXT => "ext_reset",
+        sys::esp_reset_reason_t_ESP_RST_SW => "sw_reset",
+        sys::esp_reset_reason_t_ESP_RST_PANIC => "panic",
+        sys::esp_reset_reason_t_ESP_RST_INT_WDT
+        | sys::esp_reset_reason_t_ESP_RST_TASK_WDT
+        | sys::esp_reset_reason_t_ESP_RST_WDT => "watchdog",
+        sys::esp_reset_reason_t_ESP_RST_DEEPSLEEP => "deepsleep",
+        sys::esp_reset_reason_t_ESP_RST_BROWNOUT => "brownout",
+        sys::esp_reset_reason_t_ESP_RST_USB => "usb",
+        _ => "lainnya",
+    }
 }
 
 pub struct Penyusun {
@@ -26,7 +58,7 @@ impl Penyusun {
         Self { boot, urutan: 0 }
     }
 
-    /// Medan wajib yang ada di setiap pesan.
+    /// Medan wajib yang ada di setiap pesan (Lampiran A.2).
     fn medan_wajib(&mut self, mode: &str) -> Value {
         self.urutan += 1;
         let detik = SystemTime::now()
@@ -57,6 +89,65 @@ impl Penyusun {
         p["nilai_satuan"] = Value::Null;
         p["latensi_inferensi_us"] = json!(latensi_us);
         p["sumber_cuplikan"] = json!(format!("D1:{}:exp{}", c.batch, c.exp));
+        p.to_string()
+    }
+
+    pub fn state_online(&mut self, mode: &str, status: &str, alasan: &str) -> String {
+        let mut p = self.medan_wajib(mode);
+        p["status"] = json!(status);
+        p["alasan"] = json!(alasan);
+        p["slot_aktif"] = json!(slot_aktif());
+        p.to_string()
+    }
+
+    pub fn health(
+        &mut self,
+        mode: &str,
+        rssi_dbm: i32,
+        reconnect_count: u32,
+        publish_gagal_count: u32,
+    ) -> String {
+        let mut p = self.medan_wajib(mode);
+        p["heap_bebas_byte"] = json!(unsafe { sys::esp_get_free_heap_size() });
+        p["rssi_dbm"] = json!(rssi_dbm);
+        p["reconnect_count"] = json!(reconnect_count);
+        p["publish_gagal_count"] = json!(publish_gagal_count);
+        p["reset_reason"] = json!(reset_reason());
+        p["slot_aktif"] = json!(slot_aktif());
+        p.to_string()
+    }
+
+    pub fn alarm(
+        &mut self,
+        mode: &str,
+        jenis: &str,
+        tingkat: &str,
+        nilai_pemicu: i64,
+        ambang: i64,
+        pesan: &str,
+    ) -> String {
+        let mut p = self.medan_wajib(mode);
+        let ringkas: String = pesan.chars().take(120).collect();
+        p["jenis"] = json!(jenis);
+        p["tingkat"] = json!(tingkat);
+        p["nilai_pemicu"] = json!(nilai_pemicu);
+        p["ambang"] = json!(ambang);
+        p["pesan"] = json!(ringkas);
+        p.to_string()
+    }
+
+    pub fn ota_status_idle(&mut self, mode: &str) -> String {
+        let mut p = self.medan_wajib(mode);
+        p["campaign_id"] = Value::Null;
+        p["state"] = json!("IDLE");
+        p["state_sebelumnya"] = Value::Null;
+        p["alasan"] = Value::Null;
+        p["chunk_diterima"] = json!(0);
+        p["chunk_total"] = json!(0);
+        p["fw_version_berjalan"] = json!(FW_VERSION);
+        p["fw_version_sasaran"] = Value::Null;
+        p["slot_aktif"] = json!(slot_aktif());
+        p["slot_sasaran"] = Value::Null;
         p.to_string()
     }
 }

@@ -1,25 +1,41 @@
-//! Sambungan WiFi dan penyamaan jam (SNTP). Berjalan di utas sendiri, sehingga inferensi
-//! tetap jalan walaupun WiFi mati. MQTT menyusul setelah kontrak disetujui 5C.
+//! Sambungan WiFi, penyamaan jam (SNTP), dan klien MQTT (kontrak v1.0).
+//! WiFi berjalan di utas sendiri; MQTT memakai enqueue non-blocking sehingga
+//! inferensi tetap berjalan walaupun broker hilang selama beberapa menit.
 
 use crate::simpanan;
+use crate::telemetri;
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::modem::Modem;
+use esp_idf_svc::mqtt::client::{
+    EspMqttClient, EventPayload, LwtConfiguration, MqttClientConfiguration, QoS,
+};
 use esp_idf_svc::sntp::EspSntp;
 use esp_idf_svc::sys::{EspError, ESP_ERR_INVALID_ARG};
 use esp_idf_svc::wifi::{
     AuthMethod, BlockingWifi, ClientConfiguration, Configuration, EspWifi,
 };
-use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering::Relaxed};
 use std::{thread, time::Duration};
 
-static TERSAMBUNG: AtomicBool = AtomicBool::new(false);
+static WIFI_TERSAMBUNG: AtomicBool = AtomicBool::new(false);
 static WAKTU_SINKRON: AtomicBool = AtomicBool::new(false);
+static RSSI_DBM: AtomicI32 = AtomicI32::new(-127);
+
+static MQTT_TERSAMBUNG: AtomicBool = AtomicBool::new(false);
+static MQTT_PERNAH_SAMBUNG: AtomicBool = AtomicBool::new(false);
+static MQTT_PERLU_ONLINE: AtomicBool = AtomicBool::new(false);
+static RECONNECT_COUNT: AtomicU32 = AtomicU32::new(0);
 
 const JEDA_PERIKSA: Duration = Duration::from_secs(2);
 const JEDA_ULANG_MAKS: Duration = Duration::from_secs(60);
+const BATAS_MUATAN_BYTE: usize = 4096;
 
 pub fn tersambung() -> bool {
-    TERSAMBUNG.load(Relaxed)
+    WIFI_TERSAMBUNG.load(Relaxed)
+}
+
+pub fn mqtt_tersambung() -> bool {
+    MQTT_TERSAMBUNG.load(Relaxed)
 }
 
 /// `false` sampai jam papan pernah disamakan dengan server waktu sejak boot ini.
@@ -27,12 +43,26 @@ pub fn waktu_sinkron() -> bool {
     WAKTU_SINKRON.load(Relaxed)
 }
 
+pub fn rssi_dbm() -> i32 {
+    RSSI_DBM.load(Relaxed)
+}
+
+pub fn reconnect_count() -> u32 {
+    RECONNECT_COUNT.load(Relaxed)
+}
+
+/// Bernilai `true` sekali setiap klien MQTT baru tersambung (atau tersambung ulang),
+/// agar lingkar utama menerbitkan pesan retained `state/online` dan `ota/status`.
+pub fn ambil_perlu_online() -> bool {
+    MQTT_PERLU_ONLINE.swap(false, Relaxed)
+}
+
 pub fn mulai(modem: Modem<'static>, kejadian: EspSystemEventLoop, wifi: simpanan::Wifi) {
     let utas = thread::Builder::new()
         .name("wifi".into())
         .stack_size(8192)
         .spawn(move || {
-            if let Err(e) = jalankan(modem, kejadian, &wifi) {
+            if let Err(e) = jalankan_wifi(modem, kejadian, &wifi) {
                 log::error!("WiFi berhenti: {e}");
             }
         });
@@ -41,7 +71,7 @@ pub fn mulai(modem: Modem<'static>, kejadian: EspSystemEventLoop, wifi: simpanan
     }
 }
 
-fn jalankan(
+fn jalankan_wifi(
     modem: Modem<'static>,
     kejadian: EspSystemEventLoop,
     wifi: &simpanan::Wifi,
@@ -63,21 +93,33 @@ fn jalankan(
 
     let _sntp = EspSntp::new_with_callback(&Default::default(), |_| {
         if !WAKTU_SINKRON.swap(true, Relaxed) {
-            log::info!("Jam sudah sinkron");
+            log::info!("Jam sudah sinkron (SNTP)");
         }
     })?;
 
     let mut jeda = JEDA_PERIKSA;
+    let mut pernah = false;
     loop {
         match w.connect().and_then(|()| w.wait_netif_up()) {
             Ok(()) => {
-                TERSAMBUNG.store(true, Relaxed);
+                WIFI_TERSAMBUNG.store(true, Relaxed);
+                if pernah {
+                    RECONNECT_COUNT.fetch_add(1, Relaxed);
+                }
+                pernah = true;
                 jeda = JEDA_PERIKSA;
-                log::info!("WiFi tersambung, sinyal {:?} dBm", w.wifi().get_rssi().ok());
+                if let Ok(r) = w.wifi().get_rssi() {
+                    RSSI_DBM.store(r, Relaxed);
+                }
+                log::info!("WiFi tersambung, sinyal {} dBm", rssi_dbm());
                 while w.is_up()? {
+                    if let Ok(r) = w.wifi().get_rssi() {
+                        RSSI_DBM.store(r, Relaxed);
+                    }
                     thread::sleep(JEDA_PERIKSA);
                 }
-                TERSAMBUNG.store(false, Relaxed);
+                WIFI_TERSAMBUNG.store(false, Relaxed);
+                RSSI_DBM.store(-127, Relaxed);
                 log::warn!("WiFi terputus");
             }
             Err(e) => {
@@ -88,5 +130,90 @@ fn jalankan(
         }
         // Abaikan galat: papan mungkin memang sudah terputus.
         let _ = w.disconnect();
+    }
+}
+
+pub struct MqttKlien {
+    klien: EspMqttClient<'static>,
+    pub gagal_total: u32,
+    pub gagal_beruntun: u32,
+}
+
+impl MqttKlien {
+    /// Buat klien MQTT dengan pesan wasiat (Last Will) retained pada `state/online`.
+    pub fn mulai(cfg: &simpanan::Mqtt, pesan_wasiat: &str) -> Result<Self, EspError> {
+        let url = format!("mqtt://{}:{}", cfg.host, cfg.port);
+        let topik_online = telemetri::topik("state/online");
+        let conf = MqttClientConfiguration {
+            client_id: Some(telemetri::DEVICE_ID),
+            username: (!cfg.pengguna.is_empty()).then_some(cfg.pengguna.as_str()),
+            password: (!cfg.sandi.is_empty()).then_some(cfg.sandi.as_str()),
+            keep_alive_interval: Some(Duration::from_secs(30)),
+            reconnect_timeout: Some(Duration::from_secs(5)),
+            buffer_size: BATAS_MUATAN_BYTE,
+            out_buffer_size: BATAS_MUATAN_BYTE,
+            lwt: Some(LwtConfiguration {
+                topic: &topik_online,
+                payload: pesan_wasiat.as_bytes(),
+                qos: QoS::AtLeastOnce,
+                retain: true,
+            }),
+            ..Default::default()
+        };
+
+        let klien = EspMqttClient::new_cb(&url, &conf, move |event| match event.payload() {
+            EventPayload::Connected(_) => {
+                MQTT_TERSAMBUNG.store(true, Relaxed);
+                MQTT_PERLU_ONLINE.store(true, Relaxed);
+                if MQTT_PERNAH_SAMBUNG.swap(true, Relaxed) {
+                    RECONNECT_COUNT.fetch_add(1, Relaxed);
+                    log::info!("MQTT tersambung ulang");
+                } else {
+                    log::info!("MQTT tersambung ke broker");
+                }
+            }
+            EventPayload::Disconnected => {
+                MQTT_TERSAMBUNG.store(false, Relaxed);
+                log::warn!("MQTT terputus");
+            }
+            EventPayload::Error(e) => {
+                log::warn!("Galat MQTT: {e}");
+            }
+            _ => {}
+        })?;
+
+        log::info!("Klien MQTT dimulai ke {}:{} (tanpa TLS)", cfg.host, cfg.port);
+        Ok(Self {
+            klien,
+            gagal_total: 0,
+            gagal_beruntun: 0,
+        })
+    }
+
+    /// Antrekan pesan ke broker tanpa memblokir lingkar inferensi.
+    pub fn terbit(&mut self, topik: &str, qos: QoS, retain: bool, muatan: &str) -> bool {
+        if muatan.len() > BATAS_MUATAN_BYTE {
+            log::error!("Muatan melebihi {BATAS_MUATAN_BYTE} byte pada {topik}, tidak dikirim");
+            self.gagal_total += 1;
+            self.gagal_beruntun += 1;
+            return false;
+        }
+        if !mqtt_tersambung() {
+            self.gagal_total += 1;
+            self.gagal_beruntun += 1;
+            return false;
+        }
+        match self.klien.enqueue(topik, qos, retain, muatan.as_bytes()) {
+            Ok(_) => {
+                self.gagal_beruntun = 0;
+                true
+            }
+            Err(e) => {
+                log::warn!("Gagal mengirim ke {topik}: {e}");
+                self.gagal_total += 1;
+                self.gagal_beruntun += 1;
+                false
+            }
+        }
     }
 }

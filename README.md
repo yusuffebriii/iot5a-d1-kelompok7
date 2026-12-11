@@ -52,9 +52,14 @@ Program utama, mode replay (`T-RPL-01`): 8 sampel `day-4-afternoon` yang tidak d
 2. `powershell -ExecutionPolicy Bypass -File tools\rekam_serial.ps1 -Keluaran hasil\serial_replay_mentah.log -PenandaAkhir ===SELESAI_SIKLUS_PESAN===`
 3. `.venv\Scripts\python tools\olah_replay.py --log hasil\serial_replay_mentah.log`
 
-Atur WiFi (2,4 GHz): salin `firmware\rahasia.contoh.toml` menjadi `firmware\rahasia.toml`, isi, lalu jalankan
-`powershell -ExecutionPolicy Bypass -File tools\atur_wifi.ps1`. Kata sandi disimpan di NVS papan oleh program
+Atur WiFi (2,4 GHz) dan kredensial MQTT: salin `firmware\rahasia.contoh.toml` menjadi `firmware\rahasia.toml`, isi, lalu jalankan
+`powershell -ExecutionPolicy Bypass -File tools\atur_wifi.ps1`. Kata sandi WiFi dan MQTT disimpan di NVS papan oleh program
 terpisah, sehingga tidak ikut di firmware utama yang dikirim lewat OTA. NVS tidak dienkripsi.
+
+Penerbit tiruan M2 (`"synthetic": true`) untuk menguji platform 5C:
+
+1. Validasi lokal tanpa broker: `.venv\Scripts\python tools\penerbit_tiruan.py --dry-run` dan `.venv\Scripts\python tests\uji_penerbit_tiruan.py`
+2. Kirim ke broker 5C (isi `MQTT_PASSWORD` di `.env` lokal): `.venv\Scripts\python tools\penerbit_tiruan.py --kirim --jumlah 5`
 
 Uji bootloader rollback (slot B sengaja tidak dikonfirmasi, papan harus kembali ke slot A):
 
@@ -96,10 +101,9 @@ tanpa pustaka tambahan.
 
 ## 5. Butir yang belum selesai
 
-Persetujuan 5C atas draf kontrak MQTT/OTA v1.0 di `kontrak/` dan penerbit tiruan (M2), sambungan WiFi ke jaringan sungguhan, klien MQTT,
-modul OTA, mode live, klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot
-dan bootloader rollback sudah siap), uji integrasi (I1–I6), dan
-laporan akhir LaTeX + grafik gnuplot (M8).
+Pembekuan/tanda tangan akhir kontrak MQTT/OTA v1.0 di `kontrak/` (seluruh parameter teknis sudah disepakati 5A dan 5C; penerbit tiruan M2 sudah tersedia di `tools/penerbit_tiruan.py`), uji sambungan WiFi dan klien MQTT ke broker 5C sungguhan (menunggu kata sandi DM dari 5C untuk T-MQTT-01 s.d. T-MQTT-06),
+klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot dan bootloader rollback sudah siap), mode live (menunggu sensor fisik), uji integrasi (I1–I6), serta
+kompilasi lokal laporan LaTeX + grafik gnuplot (M8).
 
 ## 6. Pernyataan [PERLU VERIFIKASI]
 

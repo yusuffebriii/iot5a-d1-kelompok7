@@ -1,6 +1,6 @@
 # Kontrak Manifes dan Protokol OTA v1.0
 
-**Status: DRAF. Nilai di bagian 1 sudah dijawab 5C (pesan 12-12-2026); belum ditandatangani dan dibekukan.**
+**Status: DRAF FINAL. Seluruh parameter teknis sudah disepakati 5A dan 5C (pesan 12-12-2026); tinggal pengisian nama perwakilan dan pembekuan resmi M2.**
 
 Disalin dan dilengkapi dari Lampiran B panduan penugasan. Nama topik, QoS, dan medan bersama mengikuti
 `kontrak_mqtt_v1.0.md`. Angka bertanda (usulan) boleh diubah sebelum kontrak dibekukan.
@@ -12,7 +12,7 @@ Disalin dan dilengkapi dari Lampiran B panduan penugasan. Nama topik, QoS, dan m
 | `chunk_size_byte` | 2048 (disetujui 5C) | setelah base64 tetap di bawah batas muatan 4096 byte |
 | Laju `ota/chunk` | paling cepat 10/detik (usulan) | memberi waktu papan menulis flash |
 | `timeout_unduh_s` | 300 (dari 5C) | dihitung sejak DOWNLOADING; firmware ±1 MB perlu ±1 menit |
-| `timeout_self_test_s` | 60 (dari 5C) | mepet untuk WiFi + MQTT; 5A mengusulkan 90, belum dijawab |
+| `timeout_self_test_s` | 90 (disetujui 5C) | cukup untuk menyambung WiFi + MQTT (30–40 detik) dan uji mandiri |
 | `ota/ack` | satu pesan per potongan, QoS 1 (disetujui 5C) | paling mudah dilacak |
 | Kirim ulang | potongan yang belum di-ack dikirim ulang paling banyak 3 putaran (dari 5C) | |
 | `fw_crc32` | ada di manifes (dari 5C), tidak wajib diperiksa papan | verifikasi wajib tetap `fw_sha256` |
@@ -42,7 +42,7 @@ Nilai nol dan teks dalam `<...>` adalah penanda, bukan angka sebenarnya.
   "min_fw_version_code": 0,
   "allow_downgrade": false,
   "timeout_unduh_s": 300,
-  "timeout_self_test_s": 60,
+  "timeout_self_test_s": 90,
   "catatan": ""
 }
 ```
