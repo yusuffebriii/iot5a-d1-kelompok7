@@ -3,10 +3,16 @@ name = "simpul-p1"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.82"
+default-run = "simpul-p1"
 
 [[bin]]
 name = "simpul-p1"
 path = "src/main.rs"
+harness = false
+
+[[bin]]
+name = "uji_rollback"
+path = "src/bin/uji_rollback.rs"
 harness = false
 
 [profile.release]

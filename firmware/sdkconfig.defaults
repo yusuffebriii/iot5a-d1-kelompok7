@@ -3,3 +3,10 @@ CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
 CONFIG_FREERTOS_IDLE_TASK_STACKSIZE=4096
 CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=4096
+
+# Papan N16R8: flash 16 MB. Tabel partisi ada di partisi.csv dan dipasang oleh
+# tools/isi_papan.ps1.
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# Firmware baru yang belum dikonfirmasi dibatalkan bootloader pada boot berikutnya.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

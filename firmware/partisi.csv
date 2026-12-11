@@ -1,0 +1,9 @@
+# Tata letak slot A/B untuk flash 16 MB (Lampiran B.5).
+# ota_0 = slot A, ota_1 = slot B. Tidak ada partisi factory.
+# Nama,   Tipe, Subtipe, Offset,   Ukuran
+nvs,      data, nvs,     0x9000,   0x6000
+otadata,  data, ota,     0xf000,   0x2000
+phy_init, data, phy,     0x11000,  0x1000
+ota_0,    app,  ota_0,   0x20000,  0x400000
+ota_1,    app,  ota_1,   0x420000, 0x400000
+berkas,   data, spiffs,  0x820000, 0x7e0000

@@ -40,14 +40,18 @@ Siapkan model untuk papan (lipatan `day-4-afternoon` ditahan):
 Uji skrip dengan data sintetis: `python tests/uji_alur.py` dan
 `.venv\Scripts\python tests\uji_latih.py`
 
-Build dan uji M4 di papan ESP32-S3 (PowerShell, dari folder proyek):
+Build dan uji M4 di papan ESP32-S3 N16R8 (PowerShell, dari folder proyek; ganti `-Port` bila bukan COM4):
 
-1. Aktifkan alat di `.alat/` (`tools/aktifkan_alat.ps1`), lalu di `firmware/` jalankan `cargo build --release`
-2. Simpan biner & hash: `espflash save-image --chip esp32s3 --flash-size 16mb t/xtensa-esp32s3-espidf/release/simpul-p1 t/simpul-p1-m4.bin`
-3. Flash ke papan: `espflash flash --port COM4 --non-interactive --flash-size 16mb t/xtensa-esp32s3-espidf/release/simpul-p1`
-4. Urai rekaman serial & verifikasi: `.venv\Scripts\python tools\tangkap_serial_m4.py --log hasil\serial_m4_mentah.log --biner t\simpul-p1-m4.bin`
-5. Uji reproduktibilitas dua jalan (`T-VAL-04`): `.venv\Scripts\python tools\uji_reproduktibilitas.py`
+1. Build dan isi papan: `powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1 -Port COM4`
+2. Rekam keluaran serial: `powershell -ExecutionPolicy Bypass -File tools\rekam_serial.ps1 -Port COM4 -Keluaran hasil\serial_m4_mentah.log`
+3. Urai dan bandingkan: `.venv\Scripts\python tools\tangkap_serial_m4.py --log hasil\serial_m4_mentah.log --biner t\simpul-p1.bin`
 
+Uji bootloader rollback (slot B sengaja tidak dikonfirmasi, papan harus kembali ke slot A):
+
+1. `powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1 -Program uji_rollback`
+2. `powershell -ExecutionPolicy Bypass -File tools\rekam_serial.ps1 -Keluaran hasil\uji_rollback_bootloader.log -PenandaAkhir ===UJI_ROLLBACK_SELESAI===`
+
+Uji reproduktibilitas dua jalan (`T-VAL-04`): `.venv\Scripts\python tools\uji_reproduktibilitas.py`
 Hasil build ada di folder `t/`. Jalur proyek harus pendek karena ESP-IDF di Windows menolak
 jalur hasil build yang lebih dari 88 karakter.
 
@@ -76,12 +80,14 @@ tanpa pustaka tambahan.
 | Selisih Rust di ESP32-S3 terhadap Python (100 vektor) | `hasil/uji_acuan_papan.csv`, `hasil/uji_acuan_papan_ringkasan.json` |
 | Sebaran waktu inferensi ESP32-S3 (1000 pengulangan) | `hasil/waktu_inferensi.csv`, `hasil/waktu_inferensi_ringkasan.json` |
 | Hash berkas bobot dan biner firmware M4 | `hasil/model_rs.sha256`, `hasil/firmware_m4.sha256` |
+| Uji bootloader rollback, **bukan** bukti T-OTA-04/05 | `hasil/uji_rollback_bootloader.log` |
 | Bukti reproduktibilitas dua jalan (`T-VAL-04`) | `hasil/uji_reproduktibilitas.json` |
 
 ## 5. Butir yang belum selesai
 
 Kontrak MQTT/OTA v1.0 dan penerbit tiruan (M2), modul firmware jaringan/telemetri/akuisisi/OTA,
-telemetri MQTT, mode replay dan live, OTA 2 slot + rollback (M6), uji integrasi (I1–I6), dan
+telemetri MQTT, mode replay dan live, klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot
+dan bootloader rollback sudah siap), uji integrasi (I1–I6), dan
 laporan akhir LaTeX + grafik gnuplot (M8).
 
 ## 6. Pernyataan [PERLU VERIFIKASI]
