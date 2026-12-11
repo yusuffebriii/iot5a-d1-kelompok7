@@ -1,0 +1,206 @@
+# Kontrak Topik dan Muatan MQTT v1.0
+
+**Status: DRAF usulan 5A kelompok 7. Belum disetujui 5C dan belum dibekukan.**
+
+Disalin dan dilengkapi dari Lampiran A panduan penugasan. Angka bertanda (usulan) dipilih oleh 5A dan
+boleh diubah sebelum kontrak dibekukan.
+
+## 1. Nilai yang disepakati
+
+| Butir | Nilai | Status |
+|---|---|---|
+| `tenant` | `kelompok-7` | [PERLU VERIFIKASI] panduan: ditetapkan dosen |
+| `device_id` | `kelompok-7-b01` | usulan; papan berikutnya `kelompok-7-b02` |
+| Alamat, port, dan TLS broker | [ISI] | diisi bersama 5C |
+| Ukuran muatan maksimum | 4096 byte | usulan |
+| `schema_version` | `"1.0"` | tetap |
+
+Nama pengguna dan kata sandi broker **tidak** ditulis di sini. Keduanya diberikan langsung dan disimpan
+di berkas yang tidak masuk Git.
+
+## 2. Topik
+
+Pola: `iot5/{tenant}/{device_id}/{kategori}/{subtopik}`
+
+Contoh: `iot5/kelompok-7/kelompok-7-b01/telemetry/inference`
+
+| Subtopik | Terbit | QoS | Retained | Laju maksimum |
+|---|---|---|---|---|
+| `telemetry/inference` | 5A | 1 | tidak | 1/detik (usulan) |
+| `telemetry/raw` | 5A | 0 | tidak | 10/detik (usulan) |
+| `telemetry/health` | 5A | 1 | tidak | 1/menit (usulan) |
+| `event/alarm` | 5A | 1 | tidak | saat kejadian, jeda minimum 60 detik per `jenis` (usulan) |
+| `ota/status` | 5A | 1 | tidak | setiap transisi keadaan |
+| `ota/ack` | 5A | 1 | tidak | satu per potongan |
+| `ota/offer` | 5C | 1 | tidak | setiap kampanye |
+| `ota/chunk` | 5C | 1 | tidak | 10/detik (usulan) |
+| `state/online` | 5A | 1 | **ya** | saat sambung dan putus |
+
+Laju dibatasi di sisi pengirim. Hak akses papan hanya `iot5/kelompok-7/kelompok-7-b01/#`. Isi topik
+`ota/*` diatur di `kontrak_ota_v1.0.md`.
+
+## 3. Medan wajib pada setiap muatan dari perangkat
+
+Muatan berformat JSON UTF-8.
+
+| Medan | Tipe | Aturan |
+|---|---|---|
+| `schema_version` | string | `"1.0"` |
+| `device_id` | string | sama dengan yang ada di topik |
+| `msg_id` | string | unik per perangkat; `{device_id}-{nomor boot 6 angka}-{urutan 9 angka}` (usulan) |
+| `ts` | string | UTC ISO 8601, mis. `"2026-12-12T08:30:00Z"` |
+| `ts_sync` | boolean | `false` bila jam belum tersinkronisasi; platform lalu memakai waktu terima |
+| `uptime_ms` | integer | milidetik sejak boot |
+| `fw_version` | string | versi firmware yang berjalan |
+| `mode` | string | `"replay"` atau `"live"` |
+| `synthetic` | boolean | `true` hanya untuk penerbit tiruan dan uji beban |
+
+Nomor boot disimpan di NVS supaya `msg_id` tidak berulang setelah papan dimulai ulang.
+
+## 4. Muatan per topik
+
+Semua angka di contoh bersifat ilustratif, bukan hasil pengukuran.
+
+### 4.1 `telemetry/inference`
+
+```json
+{
+  "schema_version": "1.0",
+  "device_id": "kelompok-7-b01",
+  "msg_id": "kelompok-7-b01-000001-000000001",
+  "ts": "2026-12-12T08:30:00Z",
+  "ts_sync": true,
+  "uptime_ms": 0,
+  "fw_version": "0.0.0",
+  "mode": "replay",
+  "synthetic": false,
+  "model_id": "P1-v1",
+  "model_sha256": "<isi hash berkas bobot>",
+  "tugas": "klasifikasi",
+  "label": "ace-0.1",
+  "label_idx": 0,
+  "skor": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "nilai": null,
+  "nilai_satuan": null,
+  "latensi_inferensi_us": 0,
+  "sumber_cuplikan": "D1:day-4-afternoon:exp000"
+}
+```
+
+- `skor`: 12 peluang softmax, tanpa satuan, rentang 0 sampai 1, urut menurut `label_idx`.
+- `latensi_inferensi_us`: mikrodetik, rentang 0 sampai 1000000.
+- `sumber_cuplikan`: `D1:{batch}:exp{nomor}` pada mode `replay`, `null` pada mode `live`.
+- `nilai` dan `nilai_satuan` selalu `null` karena P1 adalah klasifikasi.
+
+| `label_idx` | `label` | `label_idx` | `label` |
+|---|---|---|---|
+| 0 | `ace-0.1` | 6 | `ace-1` |
+| 1 | `ace-0.1-eth-0.1` | 7 | `ace-1-eth-0.1` |
+| 2 | `ace-0.1-eth-0.3` | 8 | `air` |
+| 3 | `ace-0.1-eth-1` | 9 | `eth-0.1` |
+| 4 | `ace-0.3` | 10 | `eth-0.3` |
+| 5 | `ace-0.3-eth-0.1` | 11 | `eth-1` |
+
+`ace` = aseton, `eth` = etanol, angka = konsentrasi dalam vol.%, `air` = udara.
+
+### 4.2 `telemetry/raw`
+
+```json
+{
+  "schema_version": "1.0",
+  "device_id": "kelompok-7-b01",
+  "msg_id": "kelompok-7-b01-000001-000000002",
+  "ts": "2026-12-12T08:30:00Z",
+  "ts_sync": true,
+  "uptime_ms": 0,
+  "fw_version": "0.0.0",
+  "mode": "live",
+  "synthetic": false,
+  "kanal": ["s00"],
+  "nilai_adc": [0],
+  "nilai_satuan": "LSB",
+  "resistansi_kohm": [0.0],
+  "suhu_c": null,
+  "kelembapan_rh": null,
+  "catatan": ""
+}
+```
+
+Jumlah dan tipe sensor: [ISI], menunggu ketentuan dosen. Daftar `kanal` tetap selama satu sesi, dan
+ketiga larik selalu sama panjang. `suhu_c` dalam derajat Celsius, `kelembapan_rh` dalam persen.
+
+### 4.3 `telemetry/health`
+
+Medan tambahan:
+
+| Medan | Tipe | Satuan | Rentang |
+|---|---|---|---|
+| `heap_bebas_byte` | integer | byte | 0 atau lebih |
+| `rssi_dbm` | integer | dBm | -127 sampai 0 |
+| `reconnect_count` | integer | kali sejak boot | 0 atau lebih |
+| `publish_gagal_count` | integer | kali sejak boot | 0 atau lebih |
+| `reset_reason` | string | - | - |
+| `slot_aktif` | string | - | `"A"` atau `"B"` |
+
+### 4.4 `event/alarm`
+
+Medan tambahan: `jenis`, `tingkat` (`"info"`, `"peringatan"`, `"kritis"`), `nilai_pemicu`, `ambang`, dan
+`pesan` (paling banyak 120 karakter, wajib dibersihkan platform sebelum ditampilkan).
+
+| `jenis` (usulan) | Satuan `nilai_pemicu` dan `ambang` |
+|---|---|
+| `inferensi_lambat` | mikrodetik |
+| `heap_rendah` | byte |
+| `sinyal_lemah` | dBm |
+| `sensor_gagal` | jumlah kegagalan baca berturut-turut |
+
+Nilai ambang setiap jenis: [ISI].
+
+### 4.5 `state/online` (retained)
+
+```json
+{
+  "schema_version": "1.0",
+  "device_id": "kelompok-7-b01",
+  "msg_id": "kelompok-7-b01-000001-000000003",
+  "ts": "2026-12-12T08:30:00Z",
+  "ts_sync": true,
+  "uptime_ms": 0,
+  "fw_version": "0.0.0",
+  "mode": "replay",
+  "synthetic": false,
+  "status": "online",
+  "alasan": "boot",
+  "slot_aktif": "A"
+}
+```
+
+| Keadaan | `status` | `alasan` | Pengirim |
+|---|---|---|---|
+| Tersambung | `online` | `boot` | perangkat |
+| Dimatikan dengan benar | `offline` | `shutdown` | perangkat, sebelum memutus sambungan |
+| Hilang kontak | `offline` | `will` | broker, dari pesan wasiat |
+
+Pesan wasiat dibuat saat papan tersambung, jadi `ts` di dalamnya adalah waktu sambung. Untuk
+`alasan: "will"`, platform memakai waktu terima sebagai waktu putus (usulan).
+
+## 5. Aturan validasi platform
+
+| Kode | Keadaan | Tindakan |
+|---|---|---|
+| V1 | Bukan JSON sah | tolak, `json_tidak_sah` |
+| V2 | `schema_version` tidak dikenal | tolak, `versi_tidak_dikenal` |
+| V3 | Medan wajib hilang | tolak, `medan_hilang` beserta nama medan |
+| V4 | Tipe salah | tolak, `tipe_salah` |
+| V5 | `device_id` berbeda dengan topik | tolak, `id_tidak_cocok` |
+| V6 | Lebih dari 4096 byte | tolak, `terlalu_besar` |
+| V7 | `msg_id` sudah ada untuk perangkat itu | buang sebagai duplikat, hitung terpisah dari penolakan |
+| V8 | Angka di luar rentang | simpan, tandai `di_luar_rentang` |
+
+Setiap pesan yang ditolak disimpan utuh beserta alasannya.
+
+## 6. Riwayat versi
+
+| Versi | Tanggal | Disetujui 5A | Disetujui 5C | Perubahan |
+|---|---|---|---|---|
+| 1.0 | [ISI] | [ISI] | [ISI] | Versi awal |

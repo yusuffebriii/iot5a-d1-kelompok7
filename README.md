@@ -85,7 +85,7 @@ tanpa pustaka tambahan.
 
 ## 5. Butir yang belum selesai
 
-Kontrak MQTT/OTA v1.0 dan penerbit tiruan (M2), modul firmware jaringan/telemetri/akuisisi/OTA,
+Persetujuan 5C atas draf kontrak MQTT/OTA v1.0 di `kontrak/` dan penerbit tiruan (M2), modul firmware jaringan/telemetri/akuisisi/OTA,
 telemetri MQTT, mode replay dan live, klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot
 dan bootloader rollback sudah siap), uji integrasi (I1–I6), dan
 laporan akhir LaTeX + grafik gnuplot (M8).
