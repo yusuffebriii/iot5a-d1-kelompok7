@@ -36,7 +36,7 @@ Hasil demo disimpan di `t\demo`, jadi bukti resmi di folder `hasil` tidak beruba
 
 ## Kalau ditanya "apa yang belum?"
 Jawab jujur:
-- **MQTT**: pesan sudah tersusun sesuai draf kontrak, tetapi belum dikirim karena alamat broker dan persetujuan kontrak dari kelompok 5C belum ada.
+- **MQTT**: pesan sudah tersusun sesuai kontrak, dan alamat broker serta nilai kontrak sudah dijawab 5C (`kel-07` / `g07-b01`). Belum dikirim karena kata sandi MQTT masih menunggu DM dari 5C, klien MQTT di papan belum dibuat, dan kontrak belum dibekukan bersama. Yang masih ditanyakan ke 5C: TLS, self-test 60 atau 90 detik, dan alarm `inferensi_lambat`.
 - **WiFi**: programnya ada dan sudah diuji dengan jaringan palsu (tidak macet). Belum disambung ke jaringan sungguhan.
 - **OTA**: partisi dua slot dan rollback bootloader sudah lulus; klien unduh OTA belum.
 - **Mode live** (sensor gas sungguhan): menunggu ketetapan tipe sensor dan ADC dari dosen.

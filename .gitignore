@@ -6,6 +6,8 @@ data/mentah/
 *.pem
 *.key
 firmware/rahasia.toml
+# Nama berkas yang disebut 5C; tetap pakai firmware/rahasia.toml, ini hanya pengaman.
+wifi_config.txt
 
 # Hasil build
 .venv/
