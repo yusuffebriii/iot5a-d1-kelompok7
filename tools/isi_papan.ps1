@@ -1,15 +1,16 @@
 # Build firmware, lalu isi ke slot A papan beserta bootloader rollback dan partisi A/B.
 #   powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1
-#   powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1 -Program uji_rollback
+#   powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1 -Program uji_m4
 param(
-    [ValidateSet('simpul-p1', 'uji_rollback')][string]$Program = 'simpul-p1',
+    [ValidateSet('simpul-p1', 'uji_m4', 'uji_rollback', 'atur_rahasia')][string]$Program = 'simpul-p1',
     [string]$Port = 'COM4'
 )
 $akar = Split-Path $PSScriptRoot -Parent
 . "$PSScriptRoot\aktifkan_alat.ps1"
 
 Push-Location "$akar\firmware"
-try { cargo build --release; $kode = $LASTEXITCODE } finally { Pop-Location }
+$opsi = @(); if ($Program -eq 'atur_rahasia') { $opsi = '--features', 'rahasia' }
+try { cargo build --release --bin $Program @opsi; $kode = $LASTEXITCODE } finally { Pop-Location }
 if ($kode) { Write-Host 'GAGAL: build'; exit 1 }
 
 $rilis = "$akar\t\xtensa-esp32s3-espidf\release"

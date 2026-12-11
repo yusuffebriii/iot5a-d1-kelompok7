@@ -1,12 +1,14 @@
-# Salin berkas ini menjadi firmware/rahasia.toml (masuk .gitignore) sebelum build MQTT/Wi-Fi.
+# Salin berkas ini menjadi firmware/rahasia.toml (sudah masuk .gitignore), lalu isi di sana.
 # JANGAN PERNAH mengisi nilai rahasia pada berkas contoh ini.
-
+#
+# Tulis nilainya apa adanya di antara tanda kutip. ESP32-S3 hanya mendukung WiFi 2,4 GHz.
+# Kosongkan wifi_password bila jaringannya tanpa kata sandi.
 wifi_ssid = ""
 wifi_password = ""
+
+# Belum dipakai: menunggu kontrak MQTT disetujui 5C.
 mqtt_host = ""
 mqtt_port = 1883
 mqtt_tls = false
 mqtt_username = ""
 mqtt_password = ""
-tenant = ""
-device_id = ""

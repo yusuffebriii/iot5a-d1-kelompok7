@@ -9,7 +9,7 @@
     "jumlah_pengulangan": 1000,
     "cpu_freq_mhz": 160,
     "cache_status": "panas",
-    "waktu_pertama_dingin_us": 1443,
+    "waktu_pertama_dingin_us": 1449,
     "penyangga_kerja_byte": 1776,
     "heap_awal_byte": 378108,
     "heap_akhir_byte": 372812
@@ -17,17 +17,17 @@
   "jumlah_pengulangan": 1000,
   "min_us": 772.0,
   "median_us": 778.0,
-  "rerata_us": 807.384,
-  "p95_us": 994.05,
-  "p99_us": 1044.0,
+  "rerata_us": 807.411,
+  "p95_us": 993.0999999999999,
+  "p99_us": 1043.0,
   "maks_us": 1057.0,
   "median_ms": 0.778,
-  "p95_ms": 0.99405,
+  "p95_ms": 0.9930999999999999,
   "maks_ms": 1.057,
   "anggaran_waktu_maks_ms": 10,
   "anggaran_penyangga_maks_byte": 8192,
   "lulus_anggaran_waktu": true,
   "lulus_anggaran_penyangga": true,
-  "firmware_biner": "simpul-p1.bin",
-  "firmware_sha256": "0a259be3610682020efcb2e00c031f0be87d41b9549714aadb1c2262cc1c66a3"
+  "firmware_biner": "uji_m4.bin",
+  "firmware_sha256": "dbeb3c4e2bd2953046b02f6d841a2e4be25fc61fe6674f51fb0beaf229b43af0"
 }

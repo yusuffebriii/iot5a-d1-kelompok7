@@ -1,0 +1,14 @@
+{
+  "kode_uji": "T-RPL-01",
+  "jumlah_cuplikan": 8,
+  "batch": [
+    "day-4-afternoon"
+  ],
+  "selisih_peluang_maks_vs_python": 0.005056333242977162,
+  "beda_label_vs_python": 0,
+  "benar_terhadap_label_dataset": 6,
+  "batas_klaim": "Angka ini berasal dari data arsip UCI, bukan akurasi mengenali gas nyata.",
+  "pesan_diperiksa": 8,
+  "pelanggaran_kontrak_draf": [],
+  "status": "LULUS"
+}

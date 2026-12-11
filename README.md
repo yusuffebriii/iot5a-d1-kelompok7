@@ -42,9 +42,19 @@ Uji skrip dengan data sintetis: `python tests/uji_alur.py` dan
 
 Build dan uji M4 di papan ESP32-S3 N16R8 (PowerShell, dari folder proyek; ganti `-Port` bila bukan COM4):
 
-1. Build dan isi papan: `powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1 -Port COM4`
+1. Build dan isi papan: `powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1 -Program uji_m4 -Port COM4`
 2. Rekam keluaran serial: `powershell -ExecutionPolicy Bypass -File tools\rekam_serial.ps1 -Port COM4 -Keluaran hasil\serial_m4_mentah.log`
-3. Urai dan bandingkan: `.venv\Scripts\python tools\tangkap_serial_m4.py --log hasil\serial_m4_mentah.log --biner t\simpul-p1.bin`
+3. Urai dan bandingkan: `.venv\Scripts\python tools\tangkap_serial_m4.py --log hasil\serial_m4_mentah.log --biner t\uji_m4.bin`
+
+Program utama, mode replay (`T-RPL-01`): 8 sampel `day-4-afternoon` yang tidak dipakai melatih model papan.
+
+1. `powershell -ExecutionPolicy Bypass -File tools\isi_papan.ps1`
+2. `powershell -ExecutionPolicy Bypass -File tools\rekam_serial.ps1 -Keluaran hasil\serial_replay_mentah.log -PenandaAkhir ===SELESAI_SIKLUS_PESAN===`
+3. `.venv\Scripts\python tools\olah_replay.py --log hasil\serial_replay_mentah.log`
+
+Atur WiFi (2,4 GHz): salin `firmware\rahasia.contoh.toml` menjadi `firmware\rahasia.toml`, isi, lalu jalankan
+`powershell -ExecutionPolicy Bypass -File tools\atur_wifi.ps1`. Kata sandi disimpan di NVS papan oleh program
+terpisah, sehingga tidak ikut di firmware utama yang dikirim lewat OTA. NVS tidak dienkripsi.
 
 Uji bootloader rollback (slot B sengaja tidak dikonfirmasi, papan harus kembali ke slot A):
 
@@ -80,13 +90,14 @@ tanpa pustaka tambahan.
 | Selisih Rust di ESP32-S3 terhadap Python (100 vektor) | `hasil/uji_acuan_papan.csv`, `hasil/uji_acuan_papan_ringkasan.json` |
 | Sebaran waktu inferensi ESP32-S3 (1000 pengulangan) | `hasil/waktu_inferensi.csv`, `hasil/waktu_inferensi_ringkasan.json` |
 | Hash berkas bobot dan biner firmware M4 | `hasil/model_rs.sha256`, `hasil/firmware_m4.sha256` |
+| Mode replay: hasil per sampel dan ringkasan | `hasil/replay_hasil.csv`, `hasil/replay_ringkasan.json` |
 | Uji bootloader rollback, **bukan** bukti T-OTA-04/05 | `hasil/uji_rollback_bootloader.log` |
 | Bukti reproduktibilitas dua jalan (`T-VAL-04`) | `hasil/uji_reproduktibilitas.json` |
 
 ## 5. Butir yang belum selesai
 
-Persetujuan 5C atas draf kontrak MQTT/OTA v1.0 di `kontrak/` dan penerbit tiruan (M2), modul firmware jaringan/telemetri/akuisisi/OTA,
-telemetri MQTT, mode replay dan live, klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot
+Persetujuan 5C atas draf kontrak MQTT/OTA v1.0 di `kontrak/` dan penerbit tiruan (M2), sambungan WiFi ke jaringan sungguhan, klien MQTT,
+modul OTA, mode live, klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot
 dan bootloader rollback sudah siap), uji integrasi (I1–I6), dan
 laporan akhir LaTeX + grafik gnuplot (M8).
 
