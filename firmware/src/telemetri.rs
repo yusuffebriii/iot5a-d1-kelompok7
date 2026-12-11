@@ -8,8 +8,8 @@ use esp_idf_svc::sys;
 use serde_json::{json, Value};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-pub const TENANT: &str = "kelompok-7";
-pub const DEVICE_ID: &str = "kelompok-7-b01";
+pub const TENANT: &str = "kel-07";
+pub const DEVICE_ID: &str = "g07-b01";
 pub const FW_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub fn topik(akhiran: &str) -> String {

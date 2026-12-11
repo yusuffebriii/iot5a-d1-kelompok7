@@ -31,7 +31,7 @@ def periksa_pesan(topik, teks, kelas):
              if k not in TIPE or k not in p or type(p[k]) is not TIPE[k]]
     if galat:
         return galat
-    if topik != f"iot5/kelompok-7/{p['device_id']}/telemetry/inference":
+    if topik != f"iot5/kel-07/{p['device_id']}/telemetry/inference":
         galat.append("topik")
     if len(teks.encode()) > 4096:
         galat.append("ukuran")

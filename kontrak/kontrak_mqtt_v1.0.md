@@ -1,6 +1,6 @@
 # Kontrak Topik dan Muatan MQTT v1.0
 
-**Status: DRAF usulan 5A kelompok 7. Belum disetujui 5C dan belum dibekukan.**
+**Status: DRAF. Nilai di bagian 1 sudah dijawab 5C (pesan 12-12-2026); belum ditandatangani dan dibekukan.**
 
 Disalin dan dilengkapi dari Lampiran A panduan penugasan. Angka bertanda (usulan) dipilih oleh 5A dan
 boleh diubah sebelum kontrak dibekukan.
@@ -9,34 +9,36 @@ boleh diubah sebelum kontrak dibekukan.
 
 | Butir | Nilai | Status |
 |---|---|---|
-| `tenant` | `kelompok-7` | [PERLU VERIFIKASI] panduan: ditetapkan dosen |
-| `device_id` | `kelompok-7-b01` | usulan; papan berikutnya `kelompok-7-b02` |
-| Alamat, port, dan TLS broker | [ISI] | diisi bersama 5C |
-| Ukuran muatan maksimum | 4096 byte | usulan |
+| `tenant` | `kel-07` | dari 5C; [PERLU VERIFIKASI] panduan: ditetapkan dosen |
+| `device_id` | `g07-b01` | dari 5C; papan berikutnya `g07-b02` |
+| Alamat dan port broker | `85.211.192.117:1883` | dari 5C |
+| TLS | belum, menyusul | dari 5C; [PERLU VERIFIKASI] panduan Bag. 9.5 meminta TLS bila broker mendukung |
+| Nama pengguna MQTT | sama dengan `device_id` | dari 5C |
+| Ukuran muatan maksimum | 4096 byte | disetujui 5C |
 | `schema_version` | `"1.0"` | tetap |
 
-Nama pengguna dan kata sandi broker **tidak** ditulis di sini. Keduanya diberikan langsung dan disimpan
-di berkas yang tidak masuk Git.
+Kata sandi broker **tidak** ditulis di sini. 5C memberikannya langsung; 5A menyimpannya di
+`firmware/rahasia.toml` (masuk `.gitignore`) lalu ke NVS papan, tidak di dalam biner firmware.
 
 ## 2. Topik
 
 Pola: `iot5/{tenant}/{device_id}/{kategori}/{subtopik}`
 
-Contoh: `iot5/kelompok-7/kelompok-7-b01/telemetry/inference`
+Contoh: `iot5/kel-07/g07-b01/telemetry/inference`
 
 | Subtopik | Terbit | QoS | Retained | Laju maksimum |
 |---|---|---|---|---|
-| `telemetry/inference` | 5A | 1 | tidak | 1/detik (usulan) |
-| `telemetry/raw` | 5A | 0 | tidak | 10/detik (usulan) |
-| `telemetry/health` | 5A | 1 | tidak | 1/menit (usulan) |
-| `event/alarm` | 5A | 1 | tidak | saat kejadian, jeda minimum 60 detik per `jenis` (usulan) |
+| `telemetry/inference` | 5A | 1 | tidak | 1/detik |
+| `telemetry/raw` | 5A | 0 | tidak | 10/detik |
+| `telemetry/health` | 5A | 1 | tidak | 1/menit |
+| `event/alarm` | 5A | 1 | tidak | saat kejadian, jeda minimum 10 detik per `jenis` |
 | `ota/status` | 5A | 1 | tidak | setiap transisi keadaan |
 | `ota/ack` | 5A | 1 | tidak | satu per potongan |
 | `ota/offer` | 5C | 1 | tidak | setiap kampanye |
 | `ota/chunk` | 5C | 1 | tidak | 10/detik (usulan) |
 | `state/online` | 5A | 1 | **ya** | saat sambung dan putus |
 
-Laju dibatasi di sisi pengirim. Hak akses papan hanya `iot5/kelompok-7/kelompok-7-b01/#`. Isi topik
+Laju dibatasi di sisi pengirim. Hak akses papan hanya `iot5/kel-07/g07-b01/#`. Isi topik
 `ota/*` diatur di `kontrak_ota_v1.0.md`.
 
 ## 3. Medan wajib pada setiap muatan dari perangkat
@@ -66,8 +68,8 @@ Semua angka di contoh bersifat ilustratif, bukan hasil pengukuran.
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "kelompok-7-b01",
-  "msg_id": "kelompok-7-b01-000001-000000001",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-000001-000000001",
   "ts": "2026-12-12T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,
@@ -108,8 +110,8 @@ Semua angka di contoh bersifat ilustratif, bukan hasil pengukuran.
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "kelompok-7-b01",
-  "msg_id": "kelompok-7-b01-000001-000000002",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-000001-000000002",
   "ts": "2026-12-12T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,
@@ -147,12 +149,14 @@ Medan tambahan:
 Medan tambahan: `jenis`, `tingkat` (`"info"`, `"peringatan"`, `"kritis"`), `nilai_pemicu`, `ambang`, dan
 `pesan` (paling banyak 120 karakter, wajib dibersihkan platform sebelum ditampilkan).
 
-| `jenis` (usulan) | Satuan `nilai_pemicu` dan `ambang` |
-|---|---|
-| `inferensi_lambat` | mikrodetik |
-| `heap_rendah` | byte |
-| `sinyal_lemah` | dBm |
-| `sensor_gagal` | jumlah kegagalan baca berturut-turut |
+| `jenis` (dari 5C) | Satuan `nilai_pemicu` dan `ambang` | Berlaku di |
+|---|---|---|
+| `heap_rendah` | byte | replay dan live |
+| `publish_gagal_beruntun` | jumlah publikasi gagal berturut-turut | replay dan live |
+| `sensor_di_luar_rentang` | [ISI] menunggu tipe sensor | live |
+| `ambang_gas` | [ISI] menunggu tipe sensor | live |
+| `pemanasan_belum_selesai` | detik sejak sensor menyala | live |
+| `inferensi_lambat` | mikrodetik | replay dan live; **usulan tambahan 5A, belum dijawab 5C** |
 
 Nilai ambang setiap jenis: [ISI].
 
@@ -161,8 +165,8 @@ Nilai ambang setiap jenis: [ISI].
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "kelompok-7-b01",
-  "msg_id": "kelompok-7-b01-000001-000000003",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-000001-000000003",
   "ts": "2026-12-12T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,

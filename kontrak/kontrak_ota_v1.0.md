@@ -1,6 +1,6 @@
 # Kontrak Manifes dan Protokol OTA v1.0
 
-**Status: DRAF usulan 5A kelompok 7. Belum disetujui 5C dan belum dibekukan.**
+**Status: DRAF. Nilai di bagian 1 sudah dijawab 5C (pesan 12-12-2026); belum ditandatangani dan dibekukan.**
 
 Disalin dan dilengkapi dari Lampiran B panduan penugasan. Nama topik, QoS, dan medan bersama mengikuti
 `kontrak_mqtt_v1.0.md`. Angka bertanda (usulan) boleh diubah sebelum kontrak dibekukan.
@@ -9,11 +9,13 @@ Disalin dan dilengkapi dari Lampiran B panduan penugasan. Nama topik, QoS, dan m
 
 | Butir | Nilai | Alasan |
 |---|---|---|
-| `chunk_size_byte` | 2048 (usulan) | setelah base64 tetap di bawah batas muatan 4096 byte |
+| `chunk_size_byte` | 2048 (disetujui 5C) | setelah base64 tetap di bawah batas muatan 4096 byte |
 | Laju `ota/chunk` | paling cepat 10/detik (usulan) | memberi waktu papan menulis flash |
-| `timeout_unduh_s` | 600 (usulan) | dihitung sejak DOWNLOADING |
-| `timeout_self_test_s` | 120 (usulan) | cukup untuk menyambung WiFi dan MQTT |
-| `ota/ack` | satu pesan per potongan (usulan) | paling mudah dilacak |
+| `timeout_unduh_s` | 300 (dari 5C) | dihitung sejak DOWNLOADING; firmware ±1 MB perlu ±1 menit |
+| `timeout_self_test_s` | 60 (dari 5C) | mepet untuk WiFi + MQTT; 5A mengusulkan 90, belum dijawab |
+| `ota/ack` | satu pesan per potongan, QoS 1 (disetujui 5C) | paling mudah dilacak |
+| Kirim ulang | potongan yang belum di-ack dikirim ulang paling banyak 3 putaran (dari 5C) | |
+| `fw_crc32` | ada di manifes (dari 5C), tidak wajib diperiksa papan | verifikasi wajib tetap `fw_sha256` |
 | Ukuran firmware maksimum | 4194304 byte | ukuran slot di `firmware/partisi.csv` |
 | `fw_version_code` | mayor x 10000 + minor x 100 + patch (usulan) | `1.2.3` menjadi 10203 |
 
@@ -27,19 +29,20 @@ Nilai nol dan teks dalam `<...>` adalah penanda, bukan angka sebenarnya.
 {
   "schema_version": "1.0",
   "campaign_id": "ota-0000-01",
-  "device_id": "kelompok-7-b01",
+  "device_id": "g07-b01",
   "ts": "2026-12-12T08:30:00Z",
   "fw_version": "0.0.0",
   "fw_version_code": 0,
   "fw_sha256": "<isi hash biner firmware>",
+  "fw_crc32": "<isi CRC32 biner firmware>",
   "fw_size_byte": 0,
   "chunk_size_byte": 2048,
   "chunk_count": 0,
   "chunk_encoding": "base64",
   "min_fw_version_code": 0,
   "allow_downgrade": false,
-  "timeout_unduh_s": 600,
-  "timeout_self_test_s": 120,
+  "timeout_unduh_s": 300,
+  "timeout_self_test_s": 60,
   "catatan": ""
 }
 ```
@@ -61,7 +64,7 @@ Pemeriksaan di papan:
 {
   "schema_version": "1.0",
   "campaign_id": "ota-0000-01",
-  "device_id": "kelompok-7-b01",
+  "device_id": "g07-b01",
   "seq": 0,
   "total": 0,
   "data": "<potongan biner tersandi base64>",
@@ -82,8 +85,8 @@ seluruh medan wajib supaya lolos aturan V3.
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "kelompok-7-b01",
-  "msg_id": "kelompok-7-b01-000001-000000004",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-000001-000000004",
   "ts": "2026-12-12T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,
@@ -104,8 +107,8 @@ Bila `diterima` atau `chunk_hash_cocok` bernilai `false`, 5C mengirim ulang poto
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "kelompok-7-b01",
-  "msg_id": "kelompok-7-b01-000001-000000005",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-000001-000000005",
   "ts": "2026-12-12T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,
