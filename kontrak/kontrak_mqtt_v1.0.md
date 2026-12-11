@@ -2,8 +2,8 @@
 
 **Status: DRAF FINAL. Seluruh parameter teknis sudah disepakati 5A dan 5C (pesan 12-12-2026); tinggal pengisian nama perwakilan dan pembekuan resmi M2.**
 
-Disalin dan dilengkapi dari Lampiran A panduan penugasan. Angka bertanda (usulan) dipilih oleh 5A dan
-boleh diubah sebelum kontrak dibekukan.
+Disalin dan dilengkapi dari Lampiran A panduan penugasan. Seluruh nilai yang semula diusulkan 5A
+telah disetujui 5C (12-12-2026).
 
 ## 1. Nilai yang disepakati
 
@@ -35,7 +35,7 @@ Contoh: `iot5/kel-07/g07-b01/telemetry/inference`
 | `ota/status` | 5A | 1 | tidak | setiap transisi keadaan |
 | `ota/ack` | 5A | 1 | tidak | satu per potongan |
 | `ota/offer` | 5C | 1 | tidak | setiap kampanye |
-| `ota/chunk` | 5C | 1 | tidak | 10/detik (usulan) |
+| `ota/chunk` | 5C | 1 | tidak | 10/detik |
 | `state/online` | 5A | 1 | **ya** | saat sambung dan putus |
 
 Laju dibatasi di sisi pengirim. Hak akses papan hanya `iot5/kel-07/g07-b01/#`. Isi topik
@@ -49,7 +49,7 @@ Muatan berformat JSON UTF-8.
 |---|---|---|
 | `schema_version` | string | `"1.0"` |
 | `device_id` | string | sama dengan yang ada di topik |
-| `msg_id` | string | unik per perangkat; `{device_id}-{nomor boot 6 angka}-{urutan 9 angka}` (usulan) |
+| `msg_id` | string | unik per perangkat; `{device_id}-{nomor boot 6 angka}-{urutan 9 angka}` |
 | `ts` | string | UTC ISO 8601, mis. `"2026-12-12T08:30:00Z"` |
 | `ts_sync` | boolean | `false` bila jam belum tersinkronisasi; platform lalu memakai waktu terima |
 | `uptime_ms` | integer | milidetik sejak boot |
@@ -186,7 +186,7 @@ Nilai ambang setiap jenis: [ISI].
 | Hilang kontak | `offline` | `will` | broker, dari pesan wasiat |
 
 Pesan wasiat dibuat saat papan tersambung, jadi `ts` di dalamnya adalah waktu sambung. Untuk
-`alasan: "will"`, platform memakai waktu terima sebagai waktu putus (usulan).
+`alasan: "will"`, platform memakai waktu terima sebagai waktu putus.
 
 ## 5. Aturan validasi platform
 

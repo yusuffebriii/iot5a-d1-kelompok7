@@ -3,21 +3,21 @@
 **Status: DRAF FINAL. Seluruh parameter teknis sudah disepakati 5A dan 5C (pesan 12-12-2026); tinggal pengisian nama perwakilan dan pembekuan resmi M2.**
 
 Disalin dan dilengkapi dari Lampiran B panduan penugasan. Nama topik, QoS, dan medan bersama mengikuti
-`kontrak_mqtt_v1.0.md`. Angka bertanda (usulan) boleh diubah sebelum kontrak dibekukan.
+`kontrak_mqtt_v1.0.md`. Seluruh nilai yang semula diusulkan 5A telah disetujui 5C (12-12-2026).
 
 ## 1. Nilai yang disepakati
 
 | Butir | Nilai | Alasan |
 |---|---|---|
 | `chunk_size_byte` | 2048 (disetujui 5C) | setelah base64 tetap di bawah batas muatan 4096 byte |
-| Laju `ota/chunk` | paling cepat 10/detik (usulan) | memberi waktu papan menulis flash |
+| Laju `ota/chunk` | paling cepat 10/detik | memberi waktu papan menulis flash |
 | `timeout_unduh_s` | 300 (dari 5C) | dihitung sejak DOWNLOADING; firmware ±1 MB perlu ±1 menit |
 | `timeout_self_test_s` | 90 (disetujui 5C) | cukup untuk menyambung WiFi + MQTT (30–40 detik) dan uji mandiri |
 | `ota/ack` | satu pesan per potongan, QoS 1 (disetujui 5C) | paling mudah dilacak |
 | Kirim ulang | potongan yang belum di-ack dikirim ulang paling banyak 3 putaran (dari 5C) | |
 | `fw_crc32` | ada di manifes (dari 5C), tidak wajib diperiksa papan | verifikasi wajib tetap `fw_sha256` |
 | Ukuran firmware maksimum | 4194304 byte | ukuran slot di `firmware/partisi.csv` |
-| `fw_version_code` | mayor x 10000 + minor x 100 + patch (usulan) | `1.2.3` menjadi 10203 |
+| `fw_version_code` | mayor x 10000 + minor x 100 + patch | `1.2.3` menjadi 10203 |
 
 Potongan terakhir boleh lebih pendek dari `chunk_size_byte`. Nomor `seq` dimulai dari 0.
 
@@ -53,7 +53,7 @@ Pemeriksaan di papan:
 |---|---|
 | Medan lengkap, tipe benar, `device_id` cocok, `chunk_count` sesuai ukuran | FAILED, `manifes_tidak_sah` |
 | `fw_version_code` lebih tinggi dari yang berjalan, kecuali `allow_downgrade` = `true` | FAILED, `versi_turun` |
-| Versi yang berjalan tidak lebih rendah dari `min_fw_version_code` | FAILED, `manifes_tidak_sah` (usulan) |
+| Versi yang berjalan tidak lebih rendah dari `min_fw_version_code` | FAILED, `manifes_tidak_sah` |
 | `fw_size_byte` muat di slot pasif | FAILED, `ukuran_melebihi_slot`; slot pasif tidak dihapus |
 | Semua potongan tiba sebelum tenggat | FAILED, `unduh_tidak_lengkap` |
 | `fw_sha256` cocok, diperiksa sebelum slot ditandai dapat di-boot | FAILED, `hash_tidak_cocok` |
@@ -72,7 +72,7 @@ Pemeriksaan di papan:
 }
 ```
 
-`chunk_sha256` dihitung dari byte asli, sebelum base64 (usulan). Papan menulis ke posisi
+`chunk_sha256` dihitung dari byte asli, sebelum base64. Papan menulis ke posisi
 `seq x chunk_size_byte`, sehingga potongan ganda tidak merusak hasil.
 
 ## 4. `ota/ack` dan `ota/status`: dari 5A
@@ -100,7 +100,7 @@ seluruh medan wajib supaya lolos aturan V3.
 }
 ```
 
-Bila `diterima` atau `chunk_hash_cocok` bernilai `false`, 5C mengirim ulang potongan `seq` itu (usulan).
+Bila `diterima` atau `chunk_hash_cocok` bernilai `false`, 5C mengirim ulang potongan `seq` itu.
 
 `ota/status`:
 
@@ -128,7 +128,7 @@ Bila `diterima` atau `chunk_hash_cocok` bernilai `false`, 5C mengirim ulang poto
 }
 ```
 
-Di luar kampanye, `campaign_id`, `fw_version_sasaran`, dan `slot_sasaran` bernilai `null` (usulan).
+Di luar kampanye, `campaign_id`, `fw_version_sasaran`, dan `slot_sasaran` bernilai `null`.
 
 ## 5. Sepuluh keadaan
 

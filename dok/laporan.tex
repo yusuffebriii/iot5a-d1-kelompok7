@@ -343,8 +343,8 @@ Modul & Fungsi \\
 \berkas{inferensi.rs} & perhitungan skor; tanpa heap dan tanpa jaringan \\
 \berkas{akuisisi.rs} & sumber data: cuplikan replay (mode live menyusul) \\
 \berkas{telemetri.rs} & penyusun JSON sesuai kontrak MQTT \\
-\berkas{jaringan.rs} & WiFi dan sinkronisasi jam (SNTP) di utas terpisah \\
-\berkas{simpanan.rs} & nomor boot dan kredensial WiFi di NVS \\
+\berkas{jaringan.rs} & WiFi, sinkronisasi jam (SNTP), dan klien MQTT dengan pesan wasiat \\
+\berkas{simpanan.rs} & nomor boot serta kredensial WiFi dan MQTT di NVS \\
 \berkas{ota.rs} & \isi{belum dibuat} \\
 \bottomrule
 \end{tabularx}
@@ -369,10 +369,12 @@ berkas & data & 0x820000 & 7{,}875 MB \\
 \end{table}
 
 \subsection{Kontrak dengan kelas 5C}
-Draf kontrak ada di \berkas{kontrak/kontrak_mqtt_v1.0.md} dan \berkas{kontrak/kontrak_ota_v1.0.md}.
-Nilai yang sudah dijawab 5C: tenant \texttt{kel-07}, \texttt{device\_id} \texttt{g07-b01}, topik
-\texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}}, muatan maksimum 4096 byte, laju inferensi
-1/detik, potongan OTA 2048 byte. Kontrak \textbf{belum} dibekukan bersama \pv.
+Kontrak ada di \berkas{kontrak/kontrak_mqtt_v1.0.md} dan \berkas{kontrak/kontrak_ota_v1.0.md}.
+Seluruh parameter teknis telah disepakati dengan 5C: tenant \texttt{kel-07}, \texttt{device\_id}
+\texttt{g07-b01}, topik \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}}, broker port 1883
+tanpa TLS, muatan maksimum 4096 byte, laju inferensi 1/detik, potongan OTA 2048 byte, \emph{timeout}
+unduh 300 detik dan \emph{self-test} 90 detik, serta alarm \texttt{inferensi\_lambat}. Yang tersisa
+adalah pengisian nama perwakilan dan pembekuan resmi kontrak.
 
 % =====================================================================
 \section{Hasil}
@@ -532,15 +534,19 @@ Uji rollback bootloader membuktikan bahwa bootloader membatalkan slot yang tidak
   \item Model papan diuji pada 8 sampel tertahan saja; angka 6/8 bukan perkiraan akurasi umum.
   \item 42 dari 100 vektor acuan adalah sintetis (campuran dua sampel asli), hanya untuk uji kesetaraan.
   \item Waktu inferensi diukur dengan cache panas pada \cpuMhz{} MHz.
+  \item Sambungan MQTT tanpa TLS (port 1883), sesuai kesepakatan dengan 5C karena TLS tidak sempat
+        dipasang sebelum tenggat. Isi pesan dan kata sandi MQTT dapat disadap di jaringan. Pengamannya
+        akun per papan dan ACL broker: papan hanya dapat menerbitkan ke \texttt{iot5/kel-07/g07-b01/\#}
+        dan tidak dapat menerbitkan \texttt{ota/offer} maupun \texttt{ota/chunk}.
 \end{itemize}
 
 \subsection{Butir belum selesai}
 \begin{enumerate}[nosep]
-  \item Klien MQTT dan pengiriman ke broker 5C; menunggu kata sandi MQTT dari 5C.
+  \item Klien MQTT sudah dibuat, tetapi belum diuji ke broker 5C (T-MQTT-01..06); menunggu kata sandi
+        MQTT dari 5C.
   \item Klien OTA (unduh, verifikasi SHA-256, \emph{self-test}) dan uji T-OTA-01..07.
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
-  \item Pembekuan kontrak bersama 5C; masih terbuka: TLS, \emph{timeout self-test} 60 atau 90 detik,
-        dan alarm \texttt{inferensi\_lambat}.
+  \item Pengisian nama perwakilan dan pembekuan resmi kontrak; seluruh parameter teknis sudah disepakati.
   \item Gambar gnuplot belum dibangkitkan karena gnuplot belum terpasang.
 \end{enumerate}
 
@@ -549,8 +555,6 @@ Uji rollback bootloader membuktikan bahwa bootloader membatalkan slot yang tidak
   \item Tenant \texttt{kel-07}: menurut panduan ditetapkan dosen; nilai saat ini dari kelas 5C.
   \item Anggaran papan (32 KB bobot, 8 KB penyangga, 10 ms): ditetapkan sebelum pelatihan, belum
         dicocokkan dengan lembar data papan.
-  \item Broker tanpa TLS: panduan meminta TLS bila broker mendukung.
-  \item Kontrak MQTT dan OTA belum dibekukan bersama 5C.
 \end{enumerate}
 
 % =====================================================================

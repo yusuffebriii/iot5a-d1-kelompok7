@@ -36,7 +36,8 @@ Hasil demo disimpan di `t\demo`, jadi bukti resmi di folder `hasil` tidak beruba
 
 ## Kalau ditanya "apa yang belum?"
 Jawab jujur:
-- **MQTT**: pesan sudah tersusun sesuai kontrak, dan alamat broker serta nilai kontrak sudah dijawab 5C (`kel-07` / `g07-b01`). Belum dikirim karena kata sandi MQTT masih menunggu DM dari 5C, klien MQTT di papan belum dibuat, dan kontrak belum dibekukan bersama. Yang masih ditanyakan ke 5C: TLS, self-test 60 atau 90 detik, dan alarm `inferensi_lambat`.
+- **MQTT**: pesan sudah tersusun sesuai kontrak, dan alamat broker serta nilai kontrak sudah dijawab 5C (`kel-07` / `g07-b01`). Seluruh parameter teknis kontrak sudah disepakati 5C (tanpa TLS, self-test 90 detik, alarm `inferensi_lambat`). Klien MQTT di papan sudah dibuat, tetapi belum diuji ke broker karena kata sandi MQTT masih menunggu DM dari 5C. Kontrak tinggal ditandatangani dan dibekukan resmi.
+- **Kenapa tanpa TLS?** Disepakati dengan 5C karena tidak sempat sebelum tenggat. Pengamannya akun per papan dan ACL broker: papan hanya bisa menulis ke topiknya sendiri dan tidak bisa mengirim firmware OTA. Ini dicatat sebagai keterbatasan.
 - **WiFi**: programnya ada dan sudah diuji dengan jaringan palsu (tidak macet). Belum disambung ke jaringan sungguhan.
 - **OTA**: partisi dua slot dan rollback bootloader sudah lulus; klien unduh OTA belum.
 - **Mode live** (sensor gas sungguhan): menunggu ketetapan tipe sensor dan ADC dari dosen.
