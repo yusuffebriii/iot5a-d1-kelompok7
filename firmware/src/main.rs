@@ -56,26 +56,18 @@ fn main() -> Result<(), EspError> {
         }
     };
 
-    let mut mqtt = if wifi_ada {
-        match simpanan::baca_mqtt(&nvs)? {
-            Some(cfg) => {
-                let wasiat = penyusun.state_online("replay", "offline", "will");
-                match jaringan::MqttKlien::mulai(&cfg, &wasiat) {
-                    Ok(k) => Some(k),
-                    Err(e) => {
-                        log::error!("Klien MQTT gagal dimulai: {e}");
-                        None
-                    }
-                }
-            }
-            None => {
-                log::warn!("Kredensial MQTT belum diatur di NVS; pesan hanya dicetak ke serial");
-                None
-            }
+    // Klien MQTT baru dibuat setelah WiFi tersambung: sebelum itu tumpukan TCP/IP (lwIP)
+    // belum siap, dan membuat klien terlalu awal membuat papan crash lalu restart terus.
+    let mut cfg_mqtt = if wifi_ada {
+        let cfg = simpanan::baca_mqtt(&nvs)?;
+        if cfg.is_none() {
+            log::warn!("Kredensial MQTT belum diatur di NVS; pesan hanya dicetak ke serial");
         }
+        cfg
     } else {
         None
     };
+    let mut mqtt: Option<jaringan::MqttKlien> = None;
 
     let topik_inf = telemetri::topik("telemetry/inference");
     let topik_health = telemetri::topik("telemetry/health");
@@ -90,6 +82,16 @@ fn main() -> Result<(), EspError> {
     let mut perlu_alarm_gagal: u32 = 0;
 
     for n in 0.. {
+        if mqtt.is_none() && jaringan::tersambung() {
+            if let Some(cfg) = cfg_mqtt.take() {
+                let wasiat = penyusun.state_online("replay", "offline", "will");
+                match jaringan::MqttKlien::mulai(&cfg, &wasiat) {
+                    Ok(k) => mqtt = Some(k),
+                    Err(e) => log::error!("Klien MQTT gagal dimulai: {e}"),
+                }
+            }
+        }
+
         let c = akuisisi::replay(n);
         let (h, us) = ukur(c);
         let pesan_inf = penyusun.inferensi_replay(c, &h, us);
