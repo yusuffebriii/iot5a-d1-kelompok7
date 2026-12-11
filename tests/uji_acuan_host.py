@@ -26,7 +26,8 @@ def utama():
         ["rustc", "--edition", "2021", "--crate-type", "cdylib",
          "-C", "opt-level=2", "-C", "panic=abort", "-C", "linker=rust-lld",
          "-C", "link-arg=/NOENTRY", "-C", "link-arg=/NODEFAULTLIB",
-         "-o", str(dll), str(AKAR / "tests/uji_acuan_host.rs")], check=True)
+         "-o", str(dll), str(AKAR / "tests/uji_acuan_host.rs")],
+        check=True, cwd=AKAR / "firmware")  # memakai rust-toolchain.toml di sana
 
     with open(AKAR / "hasil/vektor_acuan.csv", encoding="utf-8") as f:
         pembaca = csv.DictReader(f)

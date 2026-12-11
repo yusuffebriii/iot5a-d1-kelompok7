@@ -37,6 +37,8 @@ def utama():
     p = argparse.ArgumentParser()
     p.add_argument("--log", type=Path, required=True, help="Berkas rekaman serial mentah")
     p.add_argument("--biner", type=Path, default=None, help="Opsional: biner firmware untuk SHA-256")
+    p.add_argument("--keluaran", type=Path, default=muat.AKAR / "hasil",
+                   help="Folder keluaran; bawaan hasil/ (bukti resmi)")
     arg = p.parse_args()
 
     teks = arg.log.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -44,7 +46,7 @@ def utama():
     meta_baris = ambil_blok(teks, "===MULAI_META_M4===", "===SELESAI_META_M4===")
     waktu_baris = ambil_blok(teks, "===MULAI_WAKTU_INFERENSI===", "===SELESAI_WAKTU_INFERENSI===")
 
-    hasil_dir = muat.AKAR / "hasil"
+    hasil_dir = arg.keluaran
     hasil_dir.mkdir(parents=True, exist_ok=True)
 
     p_acuan = hasil_dir / "uji_acuan_papan.csv"

@@ -49,12 +49,16 @@ def periksa_pesan(topik, teks, kelas):
 def utama():
     a = argparse.ArgumentParser()
     a.add_argument("--log", type=Path, required=True)
-    teks = a.parse_args().log.read_text(encoding="utf-8", errors="replace").splitlines()
-    hasil_dir = muat.AKAR / "hasil"
+    a.add_argument("--keluaran", type=Path, default=muat.AKAR / "hasil",
+                   help="Folder keluaran; bawaan hasil/ (bukti resmi)")
+    arg = a.parse_args()
+    teks = arg.log.read_text(encoding="utf-8", errors="replace").splitlines()
+    hasil_dir = arg.keluaran
+    hasil_dir.mkdir(parents=True, exist_ok=True)
     blok = ambil_blok(teks, "===MULAI_REPLAY===", "===SELESAI_REPLAY===")
     baris = list(csv.DictReader(blok))
 
-    with open(hasil_dir / "vektor_acuan.csv", encoding="utf-8") as f:
+    with open(muat.AKAR / "hasil/vektor_acuan.csv", encoding="utf-8") as f:
         acuan = {r["sumber"]: r for r in csv.DictReader(f)}
     kelas = [k[3:] for k in next(iter(acuan.values())) if k.startswith("py_")]
     tahan = {k for k, r in acuan.items() if r["jenis"] == "asli-uji"}
