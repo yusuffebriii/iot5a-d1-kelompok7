@@ -124,12 +124,40 @@ fn jalankan_wifi(
             }
             Err(e) => {
                 log::warn!("WiFi gagal tersambung ({e}), coba lagi {} detik", jeda.as_secs());
+                let _ = w.disconnect();
+                lapor_pindai(&mut w, &wifi.ssid);
                 thread::sleep(jeda);
                 jeda = (jeda * 2).min(JEDA_ULANG_MAKS);
             }
         }
         // Abaikan galat: papan mungkin memang sudah terputus.
         let _ = w.disconnect();
+    }
+}
+
+/// Diagnosis saat gagal tersambung: apakah jaringan tujuan terlihat di 2,4 GHz, dengan kanal,
+/// sinyal, dan jenis keamanannya. Nama jaringan sengaja tidak dicetak.
+fn lapor_pindai(w: &mut BlockingWifi<EspWifi<'static>>, ssid: &str) {
+    match w.scan() {
+        Ok(daftar) => {
+            let cocok: Vec<_> = daftar.iter().filter(|ap| ap.ssid.as_str() == ssid).collect();
+            if cocok.is_empty() {
+                log::warn!(
+                    "Pindai: {} jaringan 2,4 GHz terlihat, jaringan tujuan TIDAK terlihat \
+                     (mungkin hanya 5 GHz, terlalu jauh, atau nama berbeda)",
+                    daftar.len()
+                );
+            }
+            for ap in cocok {
+                log::warn!(
+                    "Pindai: jaringan tujuan terlihat, kanal {}, sinyal {} dBm, keamanan {:?}",
+                    ap.channel,
+                    ap.signal_strength,
+                    ap.auth_method
+                );
+            }
+        }
+        Err(e) => log::warn!("Pindai WiFi gagal: {e}"),
     }
 }
 
