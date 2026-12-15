@@ -18,3 +18,5 @@ firmware/target/
 firmware/.embuild/
 *.aux
 *.log.tmp
+# Biner OTA besar (±1,2 MB); SHA-256-nya tercatat di hasil/ota/biner_ota.json
+hasil/ota/*.bin

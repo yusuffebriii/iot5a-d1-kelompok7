@@ -11,7 +11,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const TENANT: &str = "kel-07";
 pub const DEVICE_ID: &str = "g07-b01";
-pub const FW_VERSION: &str = env!("CARGO_PKG_VERSION");
+/// Versi firmware. Biner OTA dibangun dengan `SIMPUL_FW_VERSION` (mis. 1.1.0) lewat
+/// tools/buat_biner_ota.ps1; tanpa itu dipakai versi di Cargo.toml.
+pub const FW_VERSION: &str = match option_env!("SIMPUL_FW_VERSION") {
+    Some(v) => v,
+    None => env!("CARGO_PKG_VERSION"),
+};
 
 pub fn topik(akhiran: &str) -> String {
     format!("iot5/{TENANT}/{DEVICE_ID}/{akhiran}")
@@ -136,18 +141,46 @@ impl Penyusun {
         p.to_string()
     }
 
-    pub fn ota_status_idle(&mut self, mode: &str) -> String {
+    #[allow(clippy::too_many_arguments)]
+    pub fn ota_status(
+        &mut self,
+        mode: &str,
+        state: &str,
+        sebelumnya: &str,
+        alasan: Option<&str>,
+        kampanye: Option<&str>,
+        sasaran: Option<&str>,
+        slot_sasaran: Option<&str>,
+        chunk_diterima: u32,
+        chunk_total: u32,
+    ) -> String {
         let mut p = self.medan_wajib(mode);
-        p["campaign_id"] = Value::Null;
-        p["state"] = json!("IDLE");
-        p["state_sebelumnya"] = Value::Null;
-        p["alasan"] = Value::Null;
-        p["chunk_diterima"] = json!(0);
-        p["chunk_total"] = json!(0);
+        p["campaign_id"] = json!(kampanye);
+        p["state"] = json!(state);
+        p["state_sebelumnya"] = json!(sebelumnya);
+        p["alasan"] = json!(alasan);
+        p["chunk_diterima"] = json!(chunk_diterima);
+        p["chunk_total"] = json!(chunk_total);
         p["fw_version_berjalan"] = json!(FW_VERSION);
-        p["fw_version_sasaran"] = Value::Null;
+        p["fw_version_sasaran"] = json!(sasaran);
         p["slot_aktif"] = json!(slot_aktif());
-        p["slot_sasaran"] = Value::Null;
+        p["slot_sasaran"] = json!(slot_sasaran);
+        p.to_string()
+    }
+
+    pub fn ota_ack(
+        &mut self,
+        mode: &str,
+        kampanye: &str,
+        seq: usize,
+        diterima: bool,
+        hash_cocok: bool,
+    ) -> String {
+        let mut p = self.medan_wajib(mode);
+        p["campaign_id"] = json!(kampanye);
+        p["seq"] = json!(seq);
+        p["diterima"] = json!(diterima);
+        p["chunk_hash_cocok"] = json!(hash_cocok);
         p.to_string()
     }
 }

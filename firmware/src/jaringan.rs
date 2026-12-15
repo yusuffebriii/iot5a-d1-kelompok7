@@ -2,12 +2,13 @@
 //! WiFi berjalan di utas sendiri; MQTT memakai enqueue non-blocking sehingga
 //! inferensi tetap berjalan walaupun broker hilang selama beberapa menit.
 
+use crate::ota::Masuk;
 use crate::simpanan;
 use crate::telemetri;
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::modem::Modem;
 use esp_idf_svc::mqtt::client::{
-    EspMqttClient, EventPayload, LwtConfiguration, MqttClientConfiguration, QoS,
+    Details, EspMqttClient, EventPayload, LwtConfiguration, MqttClientConfiguration, QoS,
 };
 use esp_idf_svc::sntp::EspSntp;
 use esp_idf_svc::sys::{EspError, ESP_ERR_INVALID_ARG};
@@ -15,6 +16,7 @@ use esp_idf_svc::wifi::{
     AuthMethod, BlockingWifi, ClientConfiguration, Configuration, EspWifi,
 };
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering::Relaxed};
+use std::sync::mpsc::SyncSender;
 use std::{thread, time::Duration};
 
 static WIFI_TERSAMBUNG: AtomicBool = AtomicBool::new(false);
@@ -169,9 +171,17 @@ pub struct MqttKlien {
 
 impl MqttKlien {
     /// Buat klien MQTT dengan pesan wasiat (Last Will) retained pada `state/online`.
-    pub fn mulai(cfg: &simpanan::Mqtt, pesan_wasiat: &str) -> Result<Self, EspError> {
+    /// Pesan masuk `ota/offer` dan `ota/chunk` diteruskan lewat `ota_masuk`; antrean dibatasi,
+    /// jadi potongan yang datang saat antrean penuh dibuang (tanpa ack, 5C mengirim ulang).
+    pub fn mulai(
+        cfg: &simpanan::Mqtt,
+        pesan_wasiat: &str,
+        ota_masuk: SyncSender<Masuk>,
+    ) -> Result<Self, EspError> {
         let url = format!("mqtt://{}:{}", cfg.host, cfg.port);
         let topik_online = telemetri::topik("state/online");
+        let topik_offer = telemetri::topik("ota/offer");
+        let topik_chunk = telemetri::topik("ota/chunk");
         let conf = MqttClientConfiguration {
             client_id: Some(telemetri::DEVICE_ID),
             username: (!cfg.pengguna.is_empty()).then_some(cfg.pengguna.as_str()),
@@ -207,6 +217,21 @@ impl MqttKlien {
             EventPayload::Error(e) => {
                 log::warn!("Galat MQTT: {e}");
             }
+            EventPayload::Received { topic: Some(t), data, details: Details::Complete, .. } => {
+                let pesan = if t == topik_chunk {
+                    Masuk::Chunk(data.to_vec())
+                } else if t == topik_offer {
+                    Masuk::Offer(data.to_vec())
+                } else {
+                    return;
+                };
+                if ota_masuk.try_send(pesan).is_err() {
+                    log::warn!("Antrean OTA penuh, pesan di {t} dibuang");
+                }
+            }
+            EventPayload::Received { .. } => {
+                log::warn!("Pesan masuk terpotong (lebih dari {BATAS_MUATAN_BYTE} byte), dibuang");
+            }
             _ => {}
         })?;
 
@@ -216,6 +241,13 @@ impl MqttKlien {
             gagal_total: 0,
             gagal_beruntun: 0,
         })
+    }
+
+    pub fn langganan(&mut self, topik: &str) {
+        match self.klien.subscribe(topik, QoS::AtLeastOnce) {
+            Ok(_) => log::info!("Berlangganan {topik}"),
+            Err(e) => log::warn!("Gagal berlangganan {topik}: {e}"),
+        }
     }
 
     /// Antrekan pesan ke broker tanpa memblokir lingkar inferensi.

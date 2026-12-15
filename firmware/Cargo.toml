@@ -11,6 +11,8 @@ test = false
 
 [features]
 rahasia = []
+# Biner uji OTA: uji mandiri sengaja gagal supaya papan kembali ke firmware lama (T-OTA).
+failtest = []
 
 [[bin]]
 name = "simpul-p1"

@@ -3,6 +3,7 @@
 //! 2. Nyalakan WiFi (dan klien MQTT bila kredensial broker sudah disimpan ke NVS).
 //! 3. Susun dan kirim 1 pesan `telemetry/inference` per detik, `telemetry/health` per menit,
 //!    `state/online` retained + pesan wasiat (Last Will), dan `event/alarm` (jeda >= 10 dtk/jenis).
+//! 4. Layani kampanye OTA dari 5C (`ota/offer`, `ota/chunk`) di sela inferensi; lihat ota.rs.
 
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::peripherals::Peripherals;
@@ -11,7 +12,8 @@ use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use esp_idf_svc::sys::{self, EspError};
 use simpul_p1::akuisisi::{self, Cuplikan};
 use simpul_p1::inferensi::{inferensi, Hasil};
-use simpul_p1::{jaringan, model, simpanan, telemetri};
+use simpul_p1::{jaringan, model, ota, simpanan, telemetri};
+use std::sync::mpsc::{self, RecvTimeoutError};
 use std::{hint::black_box, thread, time::{Duration, Instant}};
 
 /// Batas laju sesuai kontrak v1.0 5C:
@@ -38,6 +40,10 @@ fn main() -> Result<(), EspError> {
     );
 
     cetak_replay();
+
+    let mut ota = ota::Ota::mulai(&nvs)?;
+    // Antrean kecil: tanpa PSRAM, potongan OTA tidak boleh menumpuk di memori.
+    let (ota_tx, ota_rx) = mpsc::sync_channel::<ota::Masuk>(8);
 
     let mut penyusun = telemetri::Penyusun::new(boot);
 
@@ -73,7 +79,6 @@ fn main() -> Result<(), EspError> {
     let topik_health = telemetri::topik("telemetry/health");
     let topik_online = telemetri::topik("state/online");
     let topik_alarm = telemetri::topik("event/alarm");
-    let topik_ota_status = telemetri::topik("ota/status");
 
     let mut terakhir_health: Option<Instant> = None;
     let mut alarm_latensi: Option<Instant> = None;
@@ -82,10 +87,11 @@ fn main() -> Result<(), EspError> {
     let mut perlu_alarm_gagal: u32 = 0;
 
     for n in 0.. {
+        let awal_putaran = Instant::now();
         if mqtt.is_none() && jaringan::tersambung() {
             if let Some(cfg) = cfg_mqtt.take() {
                 let wasiat = penyusun.state_online("replay", "offline", "will");
-                match jaringan::MqttKlien::mulai(&cfg, &wasiat) {
+                match jaringan::MqttKlien::mulai(&cfg, &wasiat, ota_tx.clone()) {
                     Ok(k) => mqtt = Some(k),
                     Err(e) => log::error!("Klien MQTT gagal dimulai: {e}"),
                 }
@@ -110,8 +116,10 @@ fn main() -> Result<(), EspError> {
             if jaringan::ambil_perlu_online() {
                 let on = penyusun.state_online("replay", "online", "boot");
                 k.terbit(&topik_online, QoS::AtLeastOnce, true, &on);
-                let ota_idle = penyusun.ota_status_idle("replay");
-                k.terbit(&topik_ota_status, QoS::AtLeastOnce, false, &ota_idle);
+                for t in ota::Ota::topik_langganan() {
+                    k.langganan(&t);
+                }
+                ota.saat_tersambung(k, &mut penyusun);
             }
 
             let ok = k.terbit(&topik_inf, QoS::AtLeastOnce, false, &pesan_inf);
@@ -172,7 +180,28 @@ fn main() -> Result<(), EspError> {
             }
         }
 
-        thread::sleep(JEDA_PESAN);
+        // Sisa detik dipakai melayani pesan OTA, supaya potongan (10/detik) tidak menunggu.
+        loop {
+            let sisa = (awal_putaran + JEDA_PESAN).saturating_duration_since(Instant::now());
+            if sisa.is_zero() {
+                break;
+            }
+            match ota_rx.recv_timeout(sisa) {
+                Ok(pesan) => {
+                    if let Some(k) = mqtt.as_mut() {
+                        ota.tangani(pesan, k, &mut penyusun);
+                    }
+                }
+                Err(RecvTimeoutError::Timeout) => break,
+                Err(RecvTimeoutError::Disconnected) => {
+                    thread::sleep(sisa);
+                    break;
+                }
+            }
+        }
+        if let Some(k) = mqtt.as_mut() {
+            ota.periksa(k, &mut penyusun);
+        }
     }
     Ok(())
 }

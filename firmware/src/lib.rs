@@ -7,6 +7,7 @@ pub mod inferensi;
 pub mod jaringan;
 #[rustfmt::skip]
 pub mod model;
+pub mod ota;
 pub mod simpanan;
 pub mod telemetri;
 #[rustfmt::skip]
