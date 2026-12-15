@@ -22,6 +22,9 @@ const JEDA_PESAN: Duration = Duration::from_secs(1);
 const JEDA_HEALTH: Duration = Duration::from_secs(60);
 const JEDA_ALARM: Duration = Duration::from_secs(10);
 
+/// Ringkasan jumlah pesan per topik di log serial (uji I2).
+const JEDA_HITUNG: Duration = Duration::from_secs(60);
+
 const AMBANG_LATENSI_US: i64 = 10_000;
 const AMBANG_HEAP_BYTE: i64 = 32_768;
 const AMBANG_GAGAL_BERUNTUN: u32 = 5;
@@ -85,6 +88,7 @@ fn main() -> Result<(), EspError> {
     let mut alarm_heap: Option<Instant> = None;
     let mut alarm_gagal: Option<Instant> = None;
     let mut perlu_alarm_gagal: u32 = 0;
+    let mut terakhir_hitung = Instant::now();
 
     for n in 0.. {
         let awal_putaran = Instant::now();
@@ -201,6 +205,11 @@ fn main() -> Result<(), EspError> {
         }
         if let Some(k) = mqtt.as_mut() {
             ota.periksa(k, &mut penyusun);
+        }
+        if terakhir_hitung.elapsed() >= JEDA_HITUNG {
+            terakhir_hitung = Instant::now();
+            let uptime_s = unsafe { sys::esp_timer_get_time() } / 1_000_000;
+            println!("{}", jaringan::ringkasan_hitung(uptime_s));
         }
     }
     Ok(())

@@ -16,7 +16,9 @@ use esp_idf_svc::wifi::{
     AuthMethod, BlockingWifi, ClientConfiguration, Configuration, EspWifi,
 };
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering::Relaxed};
+use std::collections::BTreeMap;
 use std::sync::mpsc::SyncSender;
+use std::sync::Mutex;
 use std::{thread, time::Duration};
 
 static WIFI_TERSAMBUNG: AtomicBool = AtomicBool::new(false);
@@ -31,6 +33,45 @@ static RECONNECT_COUNT: AtomicU32 = AtomicU32::new(0);
 const JEDA_PERIKSA: Duration = Duration::from_secs(2);
 const JEDA_ULANG_MAKS: Duration = Duration::from_secs(60);
 const BATAS_MUATAN_BYTE: usize = 4096;
+
+/// Topik yang dihitung untuk uji I2 (jumlah pesan per topik dari sisi papan).
+const TOPIK_HITUNG: [&str; 7] = [
+    "telemetry/inference",
+    "telemetry/raw",
+    "telemetry/health",
+    "event/alarm",
+    "state/online",
+    "ota/status",
+    "ota/ack",
+];
+
+/// Per topik: diantrekan ke klien MQTT, dikonfirmasi broker (PUBACK), gagal diantrekan.
+static HITUNG_ANTRE: [AtomicU32; 7] = [const { AtomicU32::new(0) }; 7];
+static HITUNG_PUBACK: [AtomicU32; 7] = [const { AtomicU32::new(0) }; 7];
+static HITUNG_GAGAL: [AtomicU32; 7] = [const { AtomicU32::new(0) }; 7];
+/// msg_id QoS 1 yang menunggu PUBACK, beserta indeks topiknya.
+static MENUNGGU_PUBACK: Mutex<BTreeMap<u32, usize>> = Mutex::new(BTreeMap::new());
+const BATAS_MENUNGGU: usize = 2048;
+
+fn indeks_topik(topik: &str) -> Option<usize> {
+    TOPIK_HITUNG.iter().position(|t| topik.ends_with(t))
+}
+
+/// Satu baris ringkasan untuk log serial, dicetak tiap menit:
+/// `HITUNG uptime_s=.. inference=antre/puback/gagal ...`.
+pub fn ringkasan_hitung(uptime_s: i64) -> String {
+    let mut baris = format!("HITUNG uptime_s={uptime_s}");
+    for (i, t) in TOPIK_HITUNG.iter().enumerate() {
+        baris.push_str(&format!(
+            " {}={}/{}/{}",
+            t.rsplit('/').next().unwrap_or(t),
+            HITUNG_ANTRE[i].load(Relaxed),
+            HITUNG_PUBACK[i].load(Relaxed),
+            HITUNG_GAGAL[i].load(Relaxed),
+        ));
+    }
+    baris
+}
 
 pub fn tersambung() -> bool {
     WIFI_TERSAMBUNG.load(Relaxed)
@@ -217,6 +258,13 @@ impl MqttKlien {
             EventPayload::Error(e) => {
                 log::warn!("Galat MQTT: {e}");
             }
+            EventPayload::Published(id) => {
+                if let Ok(mut m) = MENUNGGU_PUBACK.lock() {
+                    if let Some(i) = m.remove(&id) {
+                        HITUNG_PUBACK[i].fetch_add(1, Relaxed);
+                    }
+                }
+            }
             EventPayload::Received { topic: Some(t), data, details: Details::Complete, .. } => {
                 let pesan = if t == topik_chunk {
                     Masuk::Chunk(data.to_vec())
@@ -252,6 +300,24 @@ impl MqttKlien {
 
     /// Antrekan pesan ke broker tanpa memblokir lingkar inferensi.
     pub fn terbit(&mut self, topik: &str, qos: QoS, retain: bool, muatan: &str) -> bool {
+        let indeks = indeks_topik(topik);
+        let ok = self.terbit_tanpa_hitung(topik, qos, retain, muatan, indeks);
+        if !ok {
+            if let Some(i) = indeks {
+                HITUNG_GAGAL[i].fetch_add(1, Relaxed);
+            }
+        }
+        ok
+    }
+
+    fn terbit_tanpa_hitung(
+        &mut self,
+        topik: &str,
+        qos: QoS,
+        retain: bool,
+        muatan: &str,
+        indeks: Option<usize>,
+    ) -> bool {
         if muatan.len() > BATAS_MUATAN_BYTE {
             log::error!("Muatan melebihi {BATAS_MUATAN_BYTE} byte pada {topik}, tidak dikirim");
             self.gagal_total += 1;
@@ -264,7 +330,17 @@ impl MqttKlien {
             return false;
         }
         match self.klien.enqueue(topik, qos, retain, muatan.as_bytes()) {
-            Ok(_) => {
+            Ok(id) => {
+                if let Some(i) = indeks {
+                    HITUNG_ANTRE[i].fetch_add(1, Relaxed);
+                    if qos != QoS::AtMostOnce {
+                        if let Ok(mut m) = MENUNGGU_PUBACK.lock() {
+                            if m.len() < BATAS_MENUNGGU {
+                                m.insert(id, i);
+                            }
+                        }
+                    }
+                }
                 self.gagal_beruntun = 0;
                 true
             }
