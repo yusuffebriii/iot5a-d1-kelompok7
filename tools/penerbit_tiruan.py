@@ -6,7 +6,8 @@ agar disaring keluar dari statistik laporan akhir platform 5C.
 Mode dry-run (tanpa broker dan tanpa pustaka luar, memvalidasi kontrak V1-V6):
   python tools/penerbit_tiruan.py --dry-run
 
-Mode kirim ke broker MQTT (memerlukan paho-mqtt; kata sandi dibaca dari .env atau env):
+Mode kirim ke broker MQTT (memerlukan paho-mqtt; kata sandi dibaca dari firmware/rahasia.toml,
+cadangannya MQTT_PASSWORD di .env):
   python tools/penerbit_tiruan.py --kirim --jumlah 5
 """
 import argparse
@@ -52,6 +53,24 @@ def muat_env_lokal():
         k, v = k.strip(), v.strip().strip('"').strip("'")
         if k and k not in os.environ:
             os.environ[k] = v
+
+
+def sandi_dari_rahasia():
+    """Kata sandi MQTT dari firmware/rahasia.toml, berkas yang juga dipakai papan.
+
+    Dengan begitu kata sandi cukup disimpan di satu tempat. Nilainya tidak pernah dicetak.
+    """
+    p = AKAR / "firmware" / "rahasia.toml"
+    if not p.exists():
+        return ""
+    for baris in p.read_text(encoding="utf-8").splitlines():
+        b = baris.strip()
+        if b.startswith("#") or "=" not in b:
+            continue
+        k, v = b.split("=", 1)
+        if k.strip() == "mqtt_password" and v.count('"') >= 2:
+            return v[v.find('"') + 1:v.rfind('"')]
+    return ""
 
 
 def sha_model():
@@ -268,9 +287,10 @@ def utama():
     arg = p.parse_args()
 
     if arg.kirim:
-        sandi = os.environ.get("MQTT_PASSWORD", "")
+        # Utamakan firmware/rahasia.toml supaya sama dengan papan; .env hanya cadangan.
+        sandi = sandi_dari_rahasia() or os.environ.get("MQTT_PASSWORD", "")
         if not sandi:
-            sys.exit("GAGAL: MQTT_PASSWORD kosong. Isi di .env lokal atau variabel lingkungan.")
+            sys.exit("GAGAL: mqtt_password kosong. Isi di firmware/rahasia.toml.")
         kirim_mqtt(arg.host, arg.port, arg.username, sandi, arg.tenant, arg.device_id,
                    arg.jumlah, max(arg.jeda, 1.0))
         return 0

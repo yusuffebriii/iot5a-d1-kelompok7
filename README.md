@@ -59,7 +59,7 @@ terpisah, sehingga tidak ikut di firmware utama yang dikirim lewat OTA. NVS tida
 Penerbit tiruan M2 (`"synthetic": true`) untuk menguji platform 5C:
 
 1. Validasi lokal tanpa broker: `.venv\Scripts\python tools\penerbit_tiruan.py --dry-run` dan `.venv\Scripts\python tests\uji_penerbit_tiruan.py`
-2. Kirim ke broker 5C (isi `MQTT_PASSWORD` di `.env` lokal): `.venv\Scripts\python tools\penerbit_tiruan.py --kirim --jumlah 5`
+2. Kirim ke broker 5C (kata sandi dibaca dari `firmware\rahasia.toml`): `.venv\Scripts\python tools\penerbit_tiruan.py --kirim --jumlah 5`
 
 Uji bootloader rollback (slot B sengaja tidak dikonfirmasi, papan harus kembali ke slot A):
 
