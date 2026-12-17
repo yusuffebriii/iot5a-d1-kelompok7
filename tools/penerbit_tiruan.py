@@ -21,8 +21,8 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 TENANT_BAKU = "kel-07"
 DEVICE_ID_BAKU = "g07-b01"
-BROKER_BAKU = "85.211.192.117"
-PORT_BAKU = 1883
+BROKER_BAKU = "caboose.proxy.rlwy.net"
+PORT_BAKU = 13537
 BATAS_MUATAN_BYTE = 4096
 FW_VERSION = "0.1.0"
 KELAS_D1 = [

@@ -11,7 +11,7 @@ telah disetujui 5C (12-12-2026).
 |---|---|---|
 | `tenant` | `kel-07` | dari 5C; [PERLU VERIFIKASI] panduan: ditetapkan dosen |
 | `device_id` | `g07-b01` | dari 5C; papan berikutnya `g07-b02` |
-| Alamat dan port broker | `85.211.192.117:1883` | dari 5C |
+| Alamat dan port broker | `caboose.proxy.rlwy.net:13537` (Railway; semula `85.211.192.117:1883` di Azure sampai 16-12-2026) | dari 5C |
 | TLS | tidak (port 1883) | disepakati 5A & 5C; keamanan pakai akun per papan + ACL broker (dicatat sebagai keterbatasan laporan) |
 | Nama pengguna MQTT | sama dengan `device_id` | dari 5C |
 | Ukuran muatan maksimum | 4096 byte | disetujui 5C |
