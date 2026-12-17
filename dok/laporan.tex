@@ -138,6 +138,17 @@
 \newcommand{\nReplay}{8}
 \newcommand{\benarReplay}{6}
 \newcommand{\selisihReplay}{0{,}0051}
+% --- Uji I2 telemetri (hasil/i2/hitung_i2.json, hasil/i2/log_serial_i2.log)
+\newcommand{\iduaDetik}{1\,939}
+\newcommand{\iduaMenit}{32{,}3}
+\newcommand{\iduaInf}{1\,920}
+\newcommand{\iduaHealth}{32}
+% --- OTA (hasil/ota/biner_ota.json, hasil/ota/log_serial_I3_I4.log)
+\newcommand{\otaUkuran}{1\,218\,416}
+\newcommand{\otaUkuranGagal}{1\,218\,096}
+\newcommand{\otaPotongan}{595}
+\newcommand{\shaOtaSatuSatu}{6475badf\ldots 6dc55439}
+\newcommand{\shaOtaGagal}{43ab56a4\ldots ba0f45e8}
 
 % ---------- Gambar gnuplot: kotak penanda bila PDF belum ada ----------
 \newcommand{\gambar}[1]{%
@@ -163,9 +174,8 @@ dengan Inferensi Rust, Telemetri MQTT, dan OTA}}\\[0.8em]
 {\large Disusun oleh:}\\[0.5em]
 \textbf{Kelas 5A -- Kelompok 7}\\[0.5em]
 \begin{tabular}{ll}
-\isi{Nama Anggota 1} & NRP \isi{NRP} \\
-\isi{Nama Anggota 2} & NRP \isi{NRP} \\
-\isi{Nama Anggota 3} & NRP \isi{NRP} \\
+Yusuf Febri Andrian & NRP \isi{NRP} \\
+Mohammad Eka Jauhar Ismail & NRP \isi{NRP} \\
 \end{tabular}\\[2em]
 
 {\large Dosen Pengampu:}\\[0.3em]
@@ -199,12 +209,17 @@ Model dilatih di Python, diekspor ke Rust, lalu dijalankan pada papan ESP32-S3.
   \item Validasi silang bersarang per batch: regresi logistik Macro-F1 \fLR{}, jauh di atas tebak mayoritas (\fMaj).
   \item Model papan \ukuranBobot{} byte berjalan di ESP32-S3: 0 beda label terhadap Python pada sampel asli,
         median waktu inferensi \tMed{}~\textmu s.
-  \item Mode \emph{replay} dan penyusun pesan telemetri sesuai draf kontrak MQTT.
+  \item Papan mengirim hasil inferensi ke broker kelas 5C dan tampil di dasbor 5C. Uji I2 selama
+        \iduaMenit{} menit: \iduaInf{} pesan inferensi dan \iduaHealth{} pesan \emph{health}, seluruhnya
+        dikonfirmasi broker (PUBACK), 0 gagal.
+  \item Klien OTA di papan lulus dua kampanye dari server OTA 5C: pembaruan 0.1.0 ke 1.1.0 (I3, CONFIRMED)
+        dan firmware \emph{failtest} yang kembali otomatis ke 1.1.0 (I4, ROLLED\_BACK lalu CONFIRMED).
   \item Partisi dua slot (A/B) dan \emph{rollback} bootloader teruji di papan.
 \end{itemize}
 
-\textbf{Yang belum}: pengiriman MQTT ke broker kelas 5C, klien OTA dan uji T-OTA, mode \emph{live}
-dengan sensor gas, serta pembekuan kontrak bersama 5C (Bagian~\ref{sec:keterbatasan}).
+\textbf{Yang belum}: uji gangguan jaringan I6, laporan resmi I5 dari 5C, uji OTA opsional
+(hash salah, turun versi, potongan ganda), mode \emph{live} dengan sensor gas, serta pembekuan resmi
+kontrak (Bagian~\ref{sec:keterbatasan}).
 
 % =====================================================================
 \section{Pendahuluan}
@@ -338,14 +353,14 @@ Modul dipisah sesuai fungsi; modul inferensi tidak memanggil jaringan.
 \toprule
 Modul & Fungsi \\
 \midrule
-\berkas{main.rs} & alur utama: replay, WiFi, penyusunan pesan 1 per detik \\
+\berkas{main.rs} & alur utama: replay, WiFi, pesan 1 per detik, layanan OTA di sela inferensi \\
 \berkas{model.rs} & bobot int8 dan parameter (dibangkitkan dari Python) \\
 \berkas{inferensi.rs} & perhitungan skor; tanpa heap dan tanpa jaringan \\
 \berkas{akuisisi.rs} & sumber data: cuplikan replay (mode live menyusul) \\
 \berkas{telemetri.rs} & penyusun JSON sesuai kontrak MQTT \\
 \berkas{jaringan.rs} & WiFi, sinkronisasi jam (SNTP), dan klien MQTT dengan pesan wasiat \\
 \berkas{simpanan.rs} & nomor boot serta kredensial WiFi dan MQTT di NVS \\
-\berkas{ota.rs} & \isi{belum dibuat} \\
+\berkas{ota.rs} & klien OTA: manifes, potongan ke offset, ack, SHA-256, uji mandiri, rollback \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -371,10 +386,31 @@ berkas & data & 0x820000 & 7{,}875 MB \\
 \subsection{Kontrak dengan kelas 5C}
 Kontrak ada di \berkas{kontrak/kontrak_mqtt_v1.0.md} dan \berkas{kontrak/kontrak_ota_v1.0.md}.
 Seluruh parameter teknis telah disepakati dengan 5C: tenant \texttt{kel-07}, \texttt{device\_id}
-\texttt{g07-b01}, topik \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}}, broker port 1883
-tanpa TLS, muatan maksimum 4096 byte, laju inferensi 1/detik, potongan OTA 2048 byte, \emph{timeout}
+\texttt{g07-b01}, topik \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}}, broker tanpa TLS, muatan maksimum 4096 byte, laju inferensi 1/detik, potongan OTA 2048 byte, \emph{timeout}
 unduh 300 detik dan \emph{self-test} 90 detik, serta alarm \texttt{inferensi\_lambat}. Yang tersisa
 adalah pengisian nama perwakilan dan pembekuan resmi kontrak.
+
+Broker 5C semula berada di Azure (\texttt{85.211.192.117:1883}). Pada 17-12-2026 kredit Azure 5C habis
+dan platform dipindah ke Railway (\texttt{caboose.proxy.rlwy.net:13537}). Topik, muatan, dan kontrak
+tidak berubah; papan cukup diisi alamat dan kata sandi baru. Uji I3 dan I4 berjalan di server Azure,
+uji I2 di server Railway.
+
+\subsection{Klien OTA}
+Klien OTA (\berkas{firmware/src/ota.rs}) mengikuti \berkas{kontrak/kontrak_ota_v1.0.md}:
+\begin{enumerate}[nosep]
+  \item Manifes \texttt{ota/offer} diperiksa: \texttt{device\_id}, versi harus naik kecuali
+        \texttt{allow\_downgrade}, dan ukuran firmware muat di slot pasif.
+  \item Setiap potongan \texttt{ota/chunk} (2048 byte, base64) diperiksa SHA-256-nya lalu ditulis ke
+        posisi \texttt{seq}~$\times$~2048 di slot pasif, sehingga potongan ganda atau tidak berurutan tidak
+        merusak hasil. Satu \texttt{ota/ack} dikirim per potongan.
+  \item Setelah semua potongan tiba, SHA-256 seluruh firmware dihitung dari flash. Slot baru baru ditandai
+        untuk boot bila hash cocok.
+  \item Pada boot pertama dari slot baru, papan menjalankan uji mandiri: satu cuplikan acuan harus ditebak
+        benar dan MQTT harus tersambung. Bila lulus, firmware dikonfirmasi. Bila gagal atau melewati batas
+        waktu, papan memerintahkan \emph{rollback} ke slot lama.
+\end{enumerate}
+Seluruh perpindahan keadaan dilaporkan ke \texttt{ota/status}. Biner uji dibangun dengan
+\berkas{tools/buat_biner_ota.ps1}.
 
 % =====================================================================
 \section{Hasil}
@@ -495,6 +531,57 @@ ditebak \texttt{eth-1}, yakni komponen aseton 0,1\% tidak terdeteksi di samping 
 Waktu cuplikan pertama lebih lama karena cache masih dingin. Angka ini berasal dari data arsip,
 \textbf{bukan} akurasi mengenali gas nyata.
 
+\subsection{Telemetri ke platform 5C (I2)}
+Papan dibiarkan mengirim selama \iduaMenit{} menit (\iduaDetik{} detik) ke broker 5C. Firmware 1.1.1
+mencetak jumlah pesan per topik setiap menit: diantrekan, dikonfirmasi broker (PUBACK), dan gagal.
+
+\begin{table}[htbp]
+\centering
+\caption[Jumlah pesan per topik selama uji I2]{Jumlah pesan per topik dari sisi papan selama uji I2.
+Sumber: \berkas{hasil/i2/hitung_i2.json}.}
+\label{tab:idua}
+\begin{tabular}{lrrr}
+\toprule
+Topik & Dikirim & Dikonfirmasi broker & Gagal \\
+\midrule
+\texttt{telemetry/inference} & \iduaInf & \iduaInf & 0 \\
+\texttt{telemetry/health} & \iduaHealth & \iduaHealth & 0 \\
+\texttt{telemetry/raw} & 0 & 0 & 0 \\
+\texttt{event/alarm} & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Laju inferensi sesuai kontrak (sekitar 1 pesan per detik). \texttt{telemetry/raw} bernilai 0 karena
+mode replay tidak mengirim data mentah. Sebelum jendela I2, saat server 5C dimulai ulang, papan
+mencatat publikasi gagal dan mengirim alarm \texttt{publish\_gagal\_beruntun}; angka itu tidak termasuk
+Tabel~\ref{tab:idua}. Jumlah yang diterima platform dicatat oleh 5C \pv.
+
+\subsection{Pembaruan OTA (I3 dan I4)}
+
+\begin{table}[htbp]
+\centering
+\caption[Hasil kampanye OTA dari server 5C]{Hasil kampanye OTA dari server 5C, 15-12-2026.
+Sumber: \berkas{hasil/ota/log_serial_I3_I4.log}, \berkas{hasil/ota/biner_ota.json}.}
+\label{tab:ota}
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+Uji & Firmware & Ukuran (byte) & Urutan keadaan di papan \\
+\midrule
+I3 (T-OTA-01) & 0.1.0 $\to$ 1.1.0 & \otaUkuran & OFFERED, DOWNLOADING (\otaPotongan/\otaPotongan), VERIFYING,
+  READY\_TO\_BOOT, REBOOTING, slot B, SELF\_TEST, CONFIRMED \\
+I4 (T-OTA-04) & 1.1.0 $\to$ 1.2.0-failtest & \otaUkuranGagal & DOWNLOADING (\otaPotongan/\otaPotongan),
+  VERIFYING, READY\_TO\_BOOT, REBOOTING, slot A, SELF\_TEST, ROLLED\_BACK (\texttt{self\_test\_gagal}),
+  kembali ke slot B (1.1.0), CONFIRMED (\texttt{rollback\_selesai}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+SHA-256 biner 1.1.0 (\texttt{\shaOtaSatuSatu}) dan 1.2.0-failtest (\texttt{\shaOtaGagal}) dicocokkan
+dengan 5C sebelum kampanye. Server 5C mencatat hasil \texttt{berhasil} untuk I3 dan \texttt{rollback}
+untuk I4. Sebelum I3, papan juga menolak dua kampanye uji 5C berisi berkas 60\,000 byte yang bukan
+firmware sah. Firmware tidak pernah tertimpa pada slot yang sedang berjalan.
+
 % =====================================================================
 \section{Pengujian dan Bukti}\label{sec:bukti}
 
@@ -517,14 +604,18 @@ M4 & 100 vektor acuan di papan, 0 beda label asli & LULUS & \berkas{hasil/uji_ac
 M4 & 1000 pengukuran waktu, di bawah anggaran & LULUS & \berkas{hasil/waktu_inferensi_ringkasan.json} \\
 T-RPL-01 & Replay di papan dan bentuk pesan sesuai draf kontrak & LULUS & \berkas{hasil/replay_ringkasan.json} \\
 -- & Rollback bootloader: slot B tanpa konfirmasi dibatalkan & LULUS & \berkas{hasil/uji_rollback_bootloader.log} \\
-T-MQTT-01..06 & Uji MQTT & belum & -- \\
-T-OTA-01..07 & Uji OTA & belum & -- \\
+I2 & Telemetri ke broker 5C 32,3 menit, 0 pesan gagal & LULUS & \berkas{hasil/i2/hitung_i2.json} \\
+I3 / T-OTA-01 & OTA 0.1.0 ke 1.1.0 dari server 5C & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
+I4 / T-OTA-04 & OTA \emph{failtest}, rollback otomatis ke 1.1.0 & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
+T-OTA-02, 06, 07 & Hash salah, turun versi, potongan ganda & belum & -- \\
+I5 & Laporan resmi platform 5C & belum & -- \\
+I6 & Gangguan WiFi, broker, dan daya & belum & -- \\
 T-LIV-01 & Mode live dengan sensor gas & belum & -- \\
 \bottomrule
 \end{longtable}
 
-Uji rollback bootloader membuktikan bahwa bootloader membatalkan slot yang tidak dikonfirmasi. Uji ini
-\textbf{bukan} bukti T-OTA-04/05, karena firmware tidak diunduh lewat MQTT.
+Uji rollback bootloader hanya membuktikan bahwa bootloader membatalkan slot yang tidak dikonfirmasi.
+Bukti OTA lewat MQTT adalah I3 dan I4.
 
 % =====================================================================
 \section{Keterbatasan dan Butir Belum Selesai}\label{sec:keterbatasan}
@@ -538,16 +629,19 @@ Uji rollback bootloader membuktikan bahwa bootloader membatalkan slot yang tidak
         dipasang sebelum tenggat. Isi pesan dan kata sandi MQTT dapat disadap di jaringan. Pengamannya
         akun per papan dan ACL broker: papan hanya dapat menerbitkan ke \texttt{iot5/kel-07/g07-b01/\#}
         dan tidak dapat menerbitkan \texttt{ota/offer} maupun \texttt{ota/chunk}.
+  \item Uji mandiri OTA belum memeriksa pembacaan ADC (butir 1 kontrak OTA), karena papan berjalan dalam
+        mode replay tanpa sensor.
+  \item Manifes OTA dari 5C mengirim batas uji mandiri 60 detik, sedangkan kontrak 90 detik. Uji mandiri
+        selesai sekitar 6 detik, sehingga hasil I3 dan I4 tidak terpengaruh.
 \end{itemize}
 
 \subsection{Butir belum selesai}
 \begin{enumerate}[nosep]
-  \item Klien MQTT sudah dibuat, tetapi belum diuji ke broker 5C (T-MQTT-01..06); menunggu kata sandi
-        MQTT dari 5C.
-  \item Klien OTA (unduh, verifikasi SHA-256, \emph{self-test}) dan uji T-OTA-01..07.
+  \item Uji gangguan I6 (WiFi putus, broker mati, papan dicabut) dan laporan resmi I5 dari 5C.
+  \item Uji OTA opsional: hash salah (T-OTA-02), turun versi (T-OTA-06), potongan ganda (T-OTA-07).
+        Biner 0.1.0 untuk turun versi sudah tersedia.
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
   \item Pengisian nama perwakilan dan pembekuan resmi kontrak; seluruh parameter teknis sudah disepakati.
-  \item Gambar gnuplot belum dibangkitkan karena gnuplot belum terpasang.
 \end{enumerate}
 
 \subsection{Daftar pernyataan [PERLU VERIFIKASI]}
@@ -574,8 +668,7 @@ Uji rollback bootloader membuktikan bahwa bootloader membatalkan slot yang tidak
 \vspace{2em}
 \begin{tabular}{p{5cm}p{5cm}}
 Surabaya, \isi{tanggal} & \\[4em]
-\isi{Nama Anggota 1} & \isi{Nama Anggota 2} \\[4em]
-\isi{Nama Anggota 3} & \\
+Yusuf Febri Andrian & Mohammad Eka Jauhar Ismail \\
 \end{tabular}
 
 % =====================================================================
