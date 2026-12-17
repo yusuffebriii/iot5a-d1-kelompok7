@@ -77,7 +77,7 @@ Kompilasi laporan: [BELUM ADA]
 Python dan pustakanya: `hasil/lingkungan.txt` dan `requirements.txt`.
 Firmware: Rust Xtensa 1.100.0.0, ESP-IDF 5.5.5, espup 0.19.0, espflash 4.7.0, ldproxy 0.3.2.
 Alat ini dipasang di `.alat/` dan `firmware/.embuild/`, tidak ikut Git. Linker laptop berasal dari
-Visual Studio Build Tools 2022. Versi gnuplot dan LaTeX: [ISI]
+Visual Studio Build Tools 2022. Versi gnuplot: 6.0.5 (gambar `dok/gbr/*.pdf`); LaTeX: Overleaf [ISI versi]
 
 `src/konfigurasi.yaml` ditulis dengan sintaks JSON, yang juga YAML sah, agar terbaca
 tanpa pustaka tambahan.

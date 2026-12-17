@@ -1,6 +1,6 @@
 # umum.gp -- pengaturan bersama, dimuat setiap skrip gambar.
 # Jalankan dari folder dok:  gnuplot gnuplot/skor_per_lipatan.gp
-set terminal pdfcairo enhanced font "Helvetica,10" size 14cm,8cm
+set terminal pdfcairo enhanced font "Arial,10" size 14cm,8cm
 set datafile commentschars "#"
 set border lw 1
 set grid ytics lc rgb "#dddddd" lw 1 dt 1
