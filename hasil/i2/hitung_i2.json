@@ -1,0 +1,43 @@
+{
+  "jendela_detik": 1939,
+  "uptime_awal_s": 1152,
+  "uptime_akhir_s": 3091,
+  "jumlah_baris_hitung": 33,
+  "per_topik": {
+    "inference": {
+      "antre": 1920,
+      "puback": 1920,
+      "gagal": 0
+    },
+    "raw": {
+      "antre": 0,
+      "puback": 0,
+      "gagal": 0
+    },
+    "health": {
+      "antre": 32,
+      "puback": 32,
+      "gagal": 0
+    },
+    "alarm": {
+      "antre": 0,
+      "puback": 0,
+      "gagal": 0
+    },
+    "online": {
+      "antre": 0,
+      "puback": 0,
+      "gagal": 0
+    },
+    "status": {
+      "antre": 0,
+      "puback": 0,
+      "gagal": 0
+    },
+    "ack": {
+      "antre": 0,
+      "puback": 0,
+      "gagal": 0
+    }
+  }
+}
