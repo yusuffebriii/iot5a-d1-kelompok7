@@ -92,7 +92,7 @@ Semua angka di contoh bersifat ilustratif, bukan hasil pengukuran.
 - `skor`: 12 peluang softmax, tanpa satuan, rentang 0 sampai 1, urut menurut `label_idx`.
 - `latensi_inferensi_us`: mikrodetik, rentang 0 sampai 1000000.
 - `sumber_cuplikan`: `D1:{batch}:exp{nomor}` pada mode `replay`, `null` pada mode `live`.
-- `nilai` dan `nilai_satuan` selalu `null` karena P1 adalah klasifikasi.
+- `nilai` dan `nilai_satuan` selalu `null` karena tugas D1 adalah klasifikasi.
 
 | `label_idx` | `label` | `label_idx` | `label` |
 |---|---|---|---|

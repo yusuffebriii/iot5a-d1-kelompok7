@@ -34,7 +34,7 @@ Jumlah berkas: 3
 | Kolom | Satuan | Peran |
 |---|---|---|
 | `S<j>_max`, `S<j>_r<k>_Alf`, `S<j>_r<k>_Ahf` | tanpa satuan, turunan (R-R0)/R0 | masukan |
-| `lab` | - | target P1 |
+| `lab` | - | target D1 |
 | `batch` | - | pengenal kelompok |
 | `exp` | - | pengenal sampel |
 | `ace_conc`, `eth_conc` | vol.% | tidak dipakai: membocorkan target |

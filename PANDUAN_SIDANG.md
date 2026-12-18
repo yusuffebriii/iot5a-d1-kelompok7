@@ -1,4 +1,4 @@
-# Panduan sidang progres P1 (kelompok 7, kelas 5A)
+# Panduan sidang progres D1 (kelompok 7, kelas 5A)
 
 ## Sebelum sidang (5 menit)
 1. Colok ESP32-S3 ke laptop lewat **port USB yang berlabel "COM"/"UART"**. Kalau dipindah ke port lain,

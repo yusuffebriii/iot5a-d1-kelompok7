@@ -1,12 +1,12 @@
-# IoT 5A, Kelompok 7, Tugas P1
+# IoT 5A, Kelompok 7, Tugas D1
 
 Klasifikasi 12 kelas sampel gas dari dataset D1 (Gas sensor array under flow modulation).
 
 Keputusan yang dicatat pada 10 Desember 2026:
 
-- Kelompok 7 mengerjakan P1.
+- Kelompok 7 mengerjakan D1.
 - Vektor acuan boleh dilengkapi 42 vektor sintetis karena D1 hanya berisi 58 sampel.
-- Hanya D1 yang diunduh; D2 dan D3 tidak diperlukan untuk P1.
+- Hanya D1 yang diunduh; D2 dan D3 tidak diperlukan untuk D1.
 
 ## 1. Anggota dan pembagian kerja
 
