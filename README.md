@@ -12,7 +12,8 @@ Keputusan yang dicatat pada 10 Desember 2026:
 
 | Nama | NRP | Pekerjaan yang sebenarnya |
 |---|---|---|
-| [ISI] | [ISI] | [ISI] |
+| Yusuf Febri Andrian | 2042241043 | [ISI] |
+| Mohammad Eka Jauhar Ismail | 2042241054 | [ISI] |
 
 ## 2. Perintah
 
