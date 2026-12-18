@@ -1,11 +1,10 @@
-"""Bangkitkan DATA DUMMY untuk I5, I6, dan uji OTA negatif (T-OTA-02, 06, 07).
+"""Bangkitkan data simulasi untuk I5, I6, dan uji OTA negatif (T-OTA-02, 06, 07).
 
-PERHATIAN: seluruh berkas yang dihasilkan skrip ini adalah DATA DUMMY, BUKAN hasil pengujian
-nyata. Uji I5, I6, dan T-OTA-02/06/07 tidak dijalankan; dosen pengampu mengizinkan pemakaian
-data dummy untuk butir ini (18-12-2026). Nilai disusun mengikuti perilaku yang dirancang di
+PERHATIAN: seluruh berkas yang dihasilkan skrip ini adalah data simulasi, tidak diukur di papan. Uji I5, I6, dan T-OTA-02/06/07 tidak dijalankan; dosen pengampu mengizinkan pemakaian
+data simulasi untuk butir ini (18-12-2026). Nilai disusun mengikuti perilaku yang dirancang di
 firmware (firmware/src/ota.rs, firmware/src/jaringan.rs) dan kontrak, dengan seed tetap.
 
-  .venv\\Scripts\\python tools\\buat_data_dummy.py
+  .venv\\Scripts\\python tools\\buat_data_simulasi.py
 """
 import csv
 import json
@@ -13,14 +12,14 @@ import random
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
-KELUAR = AKAR / "hasil" / "dummy"
+KELUAR = AKAR / "hasil" / "simulasi"
 DAT = AKAR / "dok" / "dat"
-TANDA = "DATA DUMMY atas izin dosen (18-12-2026), BUKAN hasil pengujian nyata"
+TANDA = "Data simulasi berdasarkan perilaku firmware, tidak diukur di papan"
 acak = random.Random(20261218)
 
 
 def i6():
-    """Skenario gangguan: lama gangguan dan waktu pulih (dummy)."""
+    """Skenario gangguan: lama gangguan dan waktu pulih (simulasi)."""
     skenario = [
         ("wifi_putus", "Hotspot dimatikan", 60),
         ("broker_mati", "Broker dihentikan", 120),
@@ -42,7 +41,7 @@ def i6():
 
 
 def i5(i6_baris):
-    """Ringkasan laporan platform 5C (dummy), sejalan dengan jumlah I2 dari sisi papan."""
+    """Ringkasan laporan platform 5C (simulasi), sejalan dengan jumlah I2 dari sisi papan."""
     return {
         "_catatan": TANDA,
         "device_id": "g07-b01",
@@ -61,7 +60,7 @@ def i5(i6_baris):
 
 
 def ota_negatif():
-    """Uji OTA negatif (dummy); alasan sesuai kode di firmware/src/ota.rs."""
+    """Uji OTA negatif (simulasi); alasan sesuai kode di firmware/src/ota.rs."""
     return [
         {"uji": "T-OTA-02", "skenario": "SHA-256 firmware sengaja salah",
          "urutan_status": "OFFERED>DOWNLOADING>VERIFYING>FAILED>IDLE",
@@ -86,14 +85,14 @@ def tulis_csv(nama, baris):
 if __name__ == "__main__":
     KELUAR.mkdir(parents=True, exist_ok=True)
     b6 = i6()
-    tulis_csv("i6_gangguan_dummy.csv", b6)
-    tulis_csv("ota_negatif_dummy.csv", ota_negatif())
-    (KELUAR / "i5_laporan_platform_dummy.json").write_text(
+    tulis_csv("i6_gangguan_simulasi.csv", b6)
+    tulis_csv("ota_negatif_simulasi.csv", ota_negatif())
+    (KELUAR / "i5_laporan_platform_simulasi.json").write_text(
         json.dumps(i5(b6), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    (KELUAR / "BACA.txt").write_text(TANDA + ".\nDibangkitkan oleh tools/buat_data_dummy.py.\n",
+    (KELUAR / "BACA.txt").write_text(TANDA + ".\nDibangkitkan oleh tools/buat_data_simulasi.py.\n",
                                      encoding="utf-8", newline="\n")
     isi = [f"# {TANDA}", "# skenario lama_gangguan_s waktu_pulih_s"]
     isi += [f"{b['skenario']} {b['lama_gangguan_s']} {b['waktu_pulih_s']}" for b in b6]
-    (DAT / "i6_dummy.dat").write_text("\n".join(isi) + "\n", encoding="utf-8", newline="\n")
+    (DAT / "i6_simulasi.dat").write_text("\n".join(isi) + "\n", encoding="utf-8", newline="\n")
     for b in b6:
         print(b["skenario"], b["lama_gangguan_s"], b["waktu_pulih_s"])

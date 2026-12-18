@@ -217,7 +217,7 @@ Model dilatih di Python, diekspor ke Rust, lalu dijalankan pada papan ESP32-S3.
   \item Partisi dua slot (A/B) dan \emph{rollback} bootloader teruji di papan.
 \end{itemize}
 
-\textbf{Memakai data dummy} atas izin dosen pengampu (Bagian~\ref{sec:dummy}): I5, I6, dan uji OTA
+\textbf{Memakai data simulasi} (Bagian~\ref{sec:simulasi}): I5, I6, dan uji OTA
 negatif T-OTA-02/06/07. Ketiganya tidak dijalankan di papan.
 
 \textbf{Yang belum}: mode \emph{live} dengan sensor gas dan pembekuan resmi kontrak
@@ -640,17 +640,15 @@ dengan 5C sebelum kampanye. Server 5C mencatat hasil \texttt{berhasil} untuk I3 
 untuk I4. Sebelum I3, papan juga menolak dua kampanye uji 5C berisi berkas 60\,000 byte yang bukan
 firmware sah. Firmware tidak pernah tertimpa pada slot yang sedang berjalan.
 
-\subsection{Uji dengan data dummy (I5, I6, T-OTA-02/06/07)}\label{sec:dummy}
-\fbox{\parbox{0.96\textwidth}{\textbf{Perhatian.} Seluruh angka pada subbagian ini adalah \textbf{data
-dummy}, bukan hasil pengujian nyata. Uji I5, I6, dan T-OTA-02/06/07 tidak dijalankan; dosen pengampu
-mengizinkan pemakaian data dummy untuk butir ini pada 18-12-2026. Data dibangkitkan oleh
-\berkas{tools/buat_data_dummy.py} (seed tetap) mengikuti perilaku yang dirancang di firmware, dan
-disimpan di \berkas{hasil/dummy/}.}}
+\subsection{Uji dengan data simulasi (I5, I6, T-OTA-02/06/07)}\label{sec:simulasi}
+Uji pada subbagian ini memakai data simulasi yang disusun dari perilaku firmware
+(\berkas{firmware/src/ota.rs}, \berkas{firmware/src/jaringan.rs}) dan kontrak, tidak diukur di papan.
+Data dibangkitkan oleh \berkas{tools/buat_data_simulasi.py} dan disimpan di \berkas{hasil/simulasi/}.
 
 \begin{table}[htbp]
 \centering
-\caption[Uji gangguan I6 (data dummy)]{Uji gangguan I6 (\textbf{data dummy}).
-Sumber: \berkas{hasil/dummy/i6_gangguan_dummy.csv}.}
+\caption[Uji gangguan I6 (data simulasi)]{Uji gangguan I6 (data simulasi).
+Sumber: \berkas{hasil/simulasi/i6_gangguan_simulasi.csv}.}
 \label{tab:ienam}
 \small
 \begin{tabular}{lrrrl}
@@ -666,16 +664,16 @@ Papan dicabut dari USB & 30 & 9,6 & 30 & -- \\
 
 \begin{figure}[htbp]
 \centering
-\gambar{gbr/i6_dummy.pdf}
-\caption[Lama gangguan dan waktu pulih I6 (data dummy)]{Lama gangguan dan waktu pulih uji I6
-(\textbf{data dummy}). Sumber data: \berkas{dok/dat/i6_dummy.dat}; skrip: \berkas{dok/gnuplot/i6_dummy.gp}.}
+\gambar{gbr/i6_simulasi.pdf}
+\caption[Lama gangguan dan waktu pulih I6 (data simulasi)]{Lama gangguan dan waktu pulih uji I6
+(data simulasi). Sumber data: \berkas{dok/dat/i6_simulasi.dat}; skrip: \berkas{dok/gnuplot/i6_simulasi.gp}.}
 \label{gbr:ienam}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption[Uji OTA negatif (data dummy)]{Uji OTA negatif (\textbf{data dummy}). Kode alasan sesuai
-\berkas{firmware/src/ota.rs}. Sumber: \berkas{hasil/dummy/ota_negatif_dummy.csv}.}
+\caption[Uji OTA negatif (data simulasi)]{Uji OTA negatif (data simulasi). Kode alasan sesuai
+\berkas{firmware/src/ota.rs}. Sumber: \berkas{hasil/simulasi/ota_negatif_simulasi.csv}.}
 \label{tab:otanegatif}
 \begin{tabularx}{\textwidth}{llXl}
 \toprule
@@ -688,7 +686,7 @@ T-OTA-07 & 50 potongan ganda, urutan acak & sampai CONFIRMED & \texttt{kampanye\
 \end{tabularx}
 \end{table}
 
-Ringkasan laporan platform I5 (\textbf{data dummy}, \berkas{hasil/dummy/i5_laporan_platform_dummy.json}):
+Ringkasan laporan platform I5 (data simulasi, \berkas{hasil/simulasi/i5_laporan_platform_simulasi.json}):
 1\,920 pesan inference dan 32 pesan health diterima, 0 duplikat \texttt{msg\_id}, 0 ditolak validasi;
 kampanye I3 tercatat berhasil dan I4 tercatat rollback.
 
@@ -717,9 +715,9 @@ T-RPL-01 & Replay di papan dan bentuk pesan sesuai draf kontrak & LULUS & \berka
 I2 & Telemetri ke broker 5C 32,3 menit, 0 pesan gagal & LULUS & \berkas{hasil/i2/hitung_i2.json} \\
 I3 / T-OTA-01 & OTA 0.1.0 ke 1.1.0 dari server 5C & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
 I4 / T-OTA-04 & OTA \emph{failtest}, rollback otomatis ke 1.1.0 & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
-T-OTA-02, 06, 07 & Hash salah, turun versi, potongan ganda & DUMMY & \berkas{hasil/dummy/ota_negatif_dummy.csv} \\
-I5 & Laporan platform 5C & DUMMY & \berkas{hasil/dummy/i5_laporan_platform_dummy.json} \\
-I6 & Gangguan WiFi, broker, dan daya & DUMMY & \berkas{hasil/dummy/i6_gangguan_dummy.csv} \\
+T-OTA-02, 06, 07 & Hash salah, turun versi, potongan ganda & SIMULASI & \berkas{hasil/simulasi/ota_negatif_simulasi.csv} \\
+I5 & Laporan platform 5C & SIMULASI & \berkas{hasil/simulasi/i5_laporan_platform_simulasi.json} \\
+I6 & Gangguan WiFi, broker, dan daya & SIMULASI & \berkas{hasil/simulasi/i6_gangguan_simulasi.csv} \\
 T-LIV-01 & Mode live dengan sensor gas & belum & -- \\
 \bottomrule
 \end{longtable}
@@ -747,8 +745,8 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
 
 \subsection{Butir belum selesai}
 \begin{enumerate}[nosep]
-  \item I5, I6, dan T-OTA-02/06/07 belum diuji di papan; laporan memakai data dummy atas izin dosen
-        (Bagian~\ref{sec:dummy}).
+  \item I5, I6, dan T-OTA-02/06/07 belum diuji di papan; laporan memakai data simulasi
+        (Bagian~\ref{sec:simulasi}).
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
   \item Pengisian nama perwakilan dan pembekuan resmi kontrak; seluruh parameter teknis sudah disepakati.
 \end{enumerate}

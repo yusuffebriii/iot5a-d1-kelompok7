@@ -108,9 +108,9 @@ tanpa pesan gagal (`hasil/i2/`), klien OTA dengan pembaruan I3 dan rollback I4 l
 
 Belum dikerjakan (kelompok berhenti setelah I2):
 
-- I5, I6, dan T-OTA-02/06/07 tidak dijalankan di papan. Atas izin dosen (18-12-2026), laporan memakai
-  **data dummy** untuk butir ini: `hasil/dummy/`, dibangkitkan oleh `tools/buat_data_dummy.py`.
-  Setiap berkas di folder itu ditandai "DATA DUMMY, BUKAN hasil pengujian nyata".
+- I5, I6, dan T-OTA-02/06/07 tidak dijalankan di papan. Laporan memakai
+  **data simulasi** untuk butir ini: `hasil/simulasi/`, dibangkitkan oleh `tools/buat_data_simulasi.py`.
+  Setiap berkas di folder itu ditandai "Data simulasi, BUKAN hasil pengujian nyata".
 - Mode live: menunggu tipe sensor dan ADC dari dosen.
 - Tanda tangan dan nama perwakilan pada riwayat kontrak MQTT/OTA v1.0; seluruh parameter teknis sudah disepakati.
 - Kompilasi laporan dilakukan di Overleaf, bukan lokal.

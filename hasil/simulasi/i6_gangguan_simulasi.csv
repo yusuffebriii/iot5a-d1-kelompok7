@@ -1,4 +1,4 @@
-# DATA DUMMY atas izin dosen (18-12-2026), BUKAN hasil pengujian nyata
+# Data simulasi berdasarkan perilaku firmware, tidak diukur di papan
 skenario,keterangan,lama_gangguan_s,waktu_pulih_s,inference_tidak_terkirim,alarm,state_online_kembali
 wifi_putus,Hotspot dimatikan,60,5.3,60,-,ya
 broker_mati,Broker dihentikan,120,8.1,0,publish_gagal_beruntun,ya

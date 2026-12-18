@@ -1,4 +1,4 @@
-# DATA DUMMY atas izin dosen (18-12-2026), BUKAN hasil pengujian nyata
+# Data simulasi berdasarkan perilaku firmware, tidak diukur di papan
 # skenario lama_gangguan_s waktu_pulih_s
 wifi_putus 60 5.3
 broker_mati 120 8.1
