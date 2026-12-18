@@ -102,16 +102,33 @@ tanpa pustaka tambahan.
 
 ## 5. Butir yang belum selesai
 
-Pembekuan/tanda tangan akhir kontrak MQTT/OTA v1.0 di `kontrak/` (seluruh parameter teknis sudah disepakati 5A dan 5C; penerbit tiruan M2 sudah tersedia di `tools/penerbit_tiruan.py`), uji sambungan WiFi dan klien MQTT ke broker 5C sungguhan (menunggu kata sandi DM dari 5C untuk T-MQTT-01 s.d. T-MQTT-06),
-klien OTA beserta T-OTA-01 sampai T-OTA-07 (M6; partisi dua slot dan bootloader rollback sudah siap), mode live (menunggu sensor fisik), uji integrasi (I1–I6), serta
-kompilasi lokal laporan LaTeX + grafik gnuplot (M8).
+Sudah selesai sejak versi sebelumnya: klien MQTT tersambung ke broker 5C (I1), telemetri I2 32,3 menit
+tanpa pesan gagal (`hasil/i2/`), klien OTA dengan pembaruan I3 dan rollback I4 lulus dari server OTA 5C
+(`hasil/ota/`), serta gambar gnuplot 6.0.5 (`dok/gbr/`).
+
+Belum dikerjakan (kelompok berhenti setelah I2):
+
+- Uji gangguan I6 (WiFi putus, broker mati, papan dicabut) dan laporan resmi I5 dari 5C.
+- Uji OTA opsional T-OTA-02 (hash salah), T-OTA-06 (turun versi), T-OTA-07 (potongan ganda).
+- Mode live: menunggu tipe sensor dan ADC dari dosen.
+- Tanda tangan dan nama perwakilan pada riwayat kontrak MQTT/OTA v1.0; seluruh parameter teknis sudah disepakati.
+- Kompilasi laporan dilakukan di Overleaf, bukan lokal.
 
 ## 6. Pernyataan [PERLU VERIFIKASI]
 
-Anggaran papan di `src/konfigurasi.yaml`: ditetapkan sebelum pelatihan, papan fisik yang dipakai
-teridentifikasi sebagai `ESP32-S3 (revision v0.2)` dengan Flash `16MB` (`espflash board-info`),
-namun nomor revisi dan tanggal unduh lembar data resmi Espressif masih perlu dicatat di laporan.
+- Anggaran papan di `src/konfigurasi.yaml` (32 KB bobot, 8 KB penyangga, 10 ms) ditetapkan sebelum
+  pelatihan. Papan fisik teridentifikasi sebagai `ESP32-S3 (revision v0.2)` dengan Flash `16MB`
+  (`espflash board-info`); belum dicocokkan dengan revisi lembar data resmi Espressif.
+- Tenant `kel-07`: menurut panduan ditetapkan dosen; nilai saat ini dari kelas 5C.
+- Jumlah pesan I2 yang diterima platform: dicatat oleh 5C, belum kami terima.
 
 ## 7. Kredensial
 
-[Diisi setelah pemindaian arsip dan riwayat commit sebelum penyerahan.]
+Pemindaian 18-12-2026 sebelum penyerahan, atas seluruh 33 commit di semua cabang:
+
+- Nilai kata sandi WiFi dan MQTT dari `firmware/rahasia.toml` dicari di setiap commit: 0 temuan
+  (pencocokan dilakukan tanpa mencetak nilainya).
+- Pola kunci privat dan token (`PRIVATE KEY`, `ghp_`, `AKIA`): 0 temuan.
+- `firmware/rahasia.toml`, `.env`, dan `wifi_config.txt` tercantum di `.gitignore` dan tidak pernah di-commit.
+  Repo hanya memuat contoh kosong `firmware/rahasia.contoh.toml` dan `.env.contoh`.
+- Alamat broker 5C tercantum di kontrak dan skrip; aksesnya tetap memerlukan akun dan kata sandi per papan.
