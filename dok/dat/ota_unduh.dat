@@ -1,0 +1,18 @@
+# sumber: hasil/ota/log_serial_I3_I4.log
+# detik_sejak_DOWNLOADING potongan_diterima; blok 0 = I3 (1.1.0), blok 1 = I4 (1.2.0-failtest)
+0.00 0
+14.62 100
+28.39 200
+41.90 300
+54.83 400
+68.53 500
+81.43 595
+
+
+0.00 0
+17.76 100
+34.20 200
+51.22 300
+67.43 400
+84.02 500
+99.87 595

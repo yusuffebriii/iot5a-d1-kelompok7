@@ -463,11 +463,34 @@ MLP kecil memiliki rerata lebih tinggi, tetapi hanya unggul di 3 dari 5 batch
 menunjukkan pengaruh pergeseran kondisi antarhari; dengan hanya \nSampel{} sampel, selisih antarmodel
 belum dapat disimpulkan bermakna.
 
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/matriks_kerancuan.pdf}
+\caption[Matriks kerancuan regresi logistik]{Matriks kerancuan regresi logistik, gabungan 5 lipatan luar (58 sampel). Sumber data:
+\berkas{dok/dat/matriks_kerancuan_reglog.dat}; skrip: \berkas{dok/gnuplot/matriks_kerancuan.gp}.}
+\label{gbr:kerancuan}
+\end{figure}
+
+Gambar~\ref{gbr:kerancuan} menunjukkan sebagian besar sampel berada di diagonal. Kesalahan terbanyak
+terjadi pada campuran dengan aseton 0,1\%, misalnya \texttt{ace-0.1-eth-1} yang ditebak
+\texttt{eth-1}; pola yang sama muncul pada uji replay di papan.
+
 \subsection{Kesetaraan papan dan Python}
 Model papan dijalankan atas 100 vektor acuan (58 sampel asli dan 42 vektor sintetis campuran).
 Selisih peluang terbesar terhadap Python f32 adalah \selisihMaks{} (rerata \selisihRerata; ambang
 \ambangSelisih), dengan 0 beda label. Terhadap simulasi int8 di Python, selisihnya \selisihInt.
 Sumber: \berkas{hasil/uji_acuan_papan_ringkasan.json}.
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/kesetaraan_skor.pdf}
+\caption[Skor kelas papan terhadap Python]{Skor kelas dari papan terhadap skor dari Python untuk 100 vektor acuan dan 12 kelas (1200 titik). Sumber data:
+\berkas{dok/dat/kesetaraan_skor.dat}; skrip: \berkas{dok/gnuplot/kesetaraan_skor.gp}.}
+\label{gbr:kesetaraan}
+\end{figure}
+
+Seluruh titik pada Gambar~\ref{gbr:kesetaraan} berimpit dengan garis $y=x$, artinya kuantisasi int8
+di papan tidak menggeser skor secara berarti.
 
 \subsection{Waktu inferensi}
 
@@ -499,7 +522,17 @@ Pemanggilan pertama (cache dingin) & \tDingin \\
 \label{gbr:waktu}
 \end{figure}
 
-Seluruh pengukuran berada jauh di bawah anggaran \anggaranWaktu{}~ms. Biner yang diuji:
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/histogram_waktu.pdf}
+\caption[Histogram waktu inferensi]{Histogram waktu inferensi di ESP32-S3 (\nUlang{} pengukuran, sumbu tegak logaritmik). Sumber data:
+\berkas{dok/dat/waktu_inferensi_histogram.dat}; skrip: \berkas{dok/gnuplot/histogram_waktu.gp}.}
+\label{gbr:histogram}
+\end{figure}
+
+Sebaran waktu membentuk tiga kelompok (Gambar~\ref{gbr:histogram}): sebagian besar di sekitar
+775--850~\textmu s, lalu kelompok kecil di sekitar 930~\textmu s dan 980--1060~\textmu s, yang
+kemungkinan disebabkan interupsi sistem atau cache. Seluruh pengukuran berada jauh di bawah anggaran \anggaranWaktu{}~ms. Biner yang diuji:
 \berkas{uji_m4.bin}, SHA-256 \texttt{\shaFwMempat}.
 
 \subsection{Mode replay}
@@ -557,6 +590,17 @@ mode replay tidak mengirim data mentah. Sebelum jendela I2, saat server 5C dimul
 mencatat publikasi gagal dan mengirim alarm \texttt{publish\_gagal\_beruntun}; angka itu tidak termasuk
 Tabel~\ref{tab:idua}. Jumlah yang diterima platform dicatat oleh 5C \pv.
 
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/i2_kumulatif.pdf}
+\caption[Jumlah pesan kumulatif selama uji I2]{Jumlah pesan kumulatif per menit selama jendela uji I2. Sumber data:
+\berkas{dok/dat/i2_kumulatif.dat}; skrip: \berkas{dok/gnuplot/i2_kumulatif.gp}.}
+\label{gbr:idua}
+\end{figure}
+
+Garis pesan diantrekan dan dikonfirmasi broker berimpit sepanjang jendela (Gambar~\ref{gbr:idua}),
+sehingga tidak ada pesan yang tertahan atau hilang di sisi papan.
+
 \subsection{Pembaruan OTA (I3 dan I4)}
 
 \begin{table}[htbp]
@@ -576,6 +620,18 @@ I4 (T-OTA-04) & 1.1.0 $\to$ 1.2.0-failtest & \otaUkuranGagal & DOWNLOADING (\ota
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/ota_unduh.pdf}
+\caption[Kemajuan unduhan OTA pada I3 dan I4]{Kemajuan unduhan firmware lewat MQTT pada uji I3 dan I4. Sumber data:
+\berkas{dok/dat/ota_unduh.dat}; skrip: \berkas{dok/gnuplot/ota_unduh.gp}.}
+\label{gbr:ota}
+\end{figure}
+
+Unduhan 595 potongan berlangsung sekitar 81 detik pada I3 dan 100 detik pada I4 dengan laju hampir
+tetap (Gambar~\ref{gbr:ota}), sekitar 6--7 potongan per detik. Papan mengirim satu
+\texttt{ota/ack} untuk setiap potongan.
 
 SHA-256 biner 1.1.0 (\texttt{\shaOtaSatuSatu}) dan 1.2.0-failtest (\texttt{\shaOtaGagal}) dicocokkan
 dengan 5C sebelum kampanye. Server 5C mencatat hasil \texttt{berhasil} untuk I3 dan \texttt{rollback}
