@@ -1,0 +1,2 @@
+DATA DUMMY atas izin dosen (18-12-2026), BUKAN hasil pengujian nyata.
+Dibangkitkan oleh tools/buat_data_dummy.py.
