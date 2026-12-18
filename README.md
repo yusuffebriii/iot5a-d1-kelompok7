@@ -12,8 +12,8 @@ Keputusan yang dicatat pada 10 Desember 2026:
 
 | Nama | NRP | Pekerjaan yang sebenarnya |
 |---|---|---|
-| Yusuf Febri Andrian | 2042241043 | [ISI] |
-| Mohammad Eka Jauhar Ismail | 2042241054 | [ISI] |
+| Yusuf Febri Andrian | 2042241043 | Firmware Rust, MQTT, OTA, uji I2–I4 |
+| Mohammad Eka Jauhar Ismail | 2042241054 | Pelatihan model Python, gnuplot, laporan |
 
 ## 2. Perintah
 
