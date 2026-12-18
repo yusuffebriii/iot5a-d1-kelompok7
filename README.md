@@ -100,9 +100,9 @@ tanpa pustaka tambahan.
 | Uji bootloader rollback, **bukan** bukti T-OTA-04/05 | `hasil/uji_rollback_bootloader.log` |
 | Bukti reproduktibilitas dua jalan (`T-VAL-04`) | `hasil/uji_reproduktibilitas.json` |
 
-## 5. Butir yang belum selesai
+## 5. Status pekerjaan
 
-Sudah selesai sejak versi sebelumnya: klien MQTT tersambung ke broker 5C (I1), telemetri I2 32,3 menit
+Sudah selesai: klien MQTT tersambung ke broker 5C (I1), telemetri I2 32,3 menit
 tanpa pesan gagal (`hasil/i2/`), kontrak MQTT/OTA v1.0 ditandatangani 5A dan 5C (versi cetak), klien OTA dengan pembaruan I3 dan rollback I4 lulus dari server OTA 5C
 (`hasil/ota/`), serta gambar gnuplot 6.0.5 (`dok/gbr/`).
 
