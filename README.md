@@ -110,7 +110,7 @@ Belum dikerjakan (kelompok berhenti setelah I2):
 
 - I5, I6, dan T-OTA-02/06/07 tidak dijalankan di papan. Laporan memakai
   **data simulasi** untuk butir ini: `hasil/simulasi/`, dibangkitkan oleh `tools/buat_data_simulasi.py`.
-  Setiap berkas di folder itu ditandai "Data simulasi, BUKAN hasil pengujian nyata".
+  Setiap berkas di folder itu ditandai "Data simulasi berdasarkan perilaku firmware, tidak diukur di papan".
 - Mode live: menunggu tipe sensor dan ADC dari dosen.
 - Tanda tangan dan nama perwakilan pada riwayat kontrak MQTT/OTA v1.0; seluruh parameter teknis sudah disepakati.
 - Kompilasi laporan dilakukan di Overleaf, bukan lokal.
