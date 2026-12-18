@@ -103,7 +103,7 @@ tanpa pustaka tambahan.
 ## 5. Butir yang belum selesai
 
 Sudah selesai sejak versi sebelumnya: klien MQTT tersambung ke broker 5C (I1), telemetri I2 32,3 menit
-tanpa pesan gagal (`hasil/i2/`), klien OTA dengan pembaruan I3 dan rollback I4 lulus dari server OTA 5C
+tanpa pesan gagal (`hasil/i2/`), kontrak MQTT/OTA v1.0 ditandatangani 5A dan 5C (versi cetak), klien OTA dengan pembaruan I3 dan rollback I4 lulus dari server OTA 5C
 (`hasil/ota/`), serta gambar gnuplot 6.0.5 (`dok/gbr/`).
 
 Belum dikerjakan (kelompok berhenti setelah I2):
@@ -112,7 +112,6 @@ Belum dikerjakan (kelompok berhenti setelah I2):
   **data simulasi** untuk butir ini: `hasil/simulasi/`, dibangkitkan oleh `tools/buat_data_simulasi.py`.
   Setiap berkas di folder itu ditandai "Data simulasi berdasarkan perilaku firmware, tidak diukur di papan".
 - Mode live: menunggu tipe sensor dan ADC dari dosen.
-- Tanda tangan dan nama perwakilan pada riwayat kontrak MQTT/OTA v1.0; seluruh parameter teknis sudah disepakati.
 - Kompilasi laporan dilakukan di Overleaf, bukan lokal.
 
 ## 6. Pernyataan [PERLU VERIFIKASI]

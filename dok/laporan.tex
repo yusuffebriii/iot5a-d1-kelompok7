@@ -220,7 +220,7 @@ Model dilatih di Python, diekspor ke Rust, lalu dijalankan pada papan ESP32-S3.
 \textbf{Memakai data simulasi} (Bagian~\ref{sec:simulasi}): I5, I6, dan uji OTA
 negatif T-OTA-02/06/07. Ketiganya tidak dijalankan di papan.
 
-\textbf{Yang belum}: mode \emph{live} dengan sensor gas dan pembekuan resmi kontrak
+\textbf{Yang belum}: mode \emph{live} dengan sensor gas
 (Bagian~\ref{sec:keterbatasan}).
 
 % =====================================================================
@@ -389,8 +389,8 @@ berkas & data & 0x820000 & 7{,}875 MB \\
 Kontrak ada di \berkas{kontrak/kontrak_mqtt_v1.0.md} dan \berkas{kontrak/kontrak_ota_v1.0.md}.
 Seluruh parameter teknis telah disepakati dengan 5C: tenant \texttt{kel-07}, \texttt{device\_id}
 \texttt{g07-b01}, topik \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}}, broker tanpa TLS, muatan maksimum 4096 byte, laju inferensi 1/detik, potongan OTA 2048 byte, \emph{timeout}
-unduh 300 detik dan \emph{self-test} 90 detik, serta alarm \texttt{inferensi\_lambat}. Yang tersisa
-adalah pengisian nama perwakilan dan pembekuan resmi kontrak.
+unduh 300 detik dan \emph{self-test} 90 detik, serta alarm \texttt{inferensi\_lambat}. Kedua kontrak
+v1.0 telah dicetak dan ditandatangani perwakilan kelas 5A dan 5C.
 
 Broker 5C semula berada di Azure (\texttt{85.211.192.117:1883}). Pada 17-12-2026 kredit Azure 5C habis
 dan platform dipindah ke Railway (\texttt{caboose.proxy.rlwy.net:13537}). Topik, muatan, dan kontrak
@@ -748,7 +748,6 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
   \item I5, I6, dan T-OTA-02/06/07 belum diuji di papan; laporan memakai data simulasi
         (Bagian~\ref{sec:simulasi}).
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
-  \item Pengisian nama perwakilan dan pembekuan resmi kontrak; seluruh parameter teknis sudah disepakati.
 \end{enumerate}
 
 \subsection{Daftar pernyataan [PERLU VERIFIKASI]}
