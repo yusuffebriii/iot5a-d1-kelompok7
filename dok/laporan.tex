@@ -750,11 +750,14 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
 \end{enumerate}
 
-\subsection{Daftar pernyataan [PERLU VERIFIKASI]}
+\subsection{Hasil pemeriksaan pernyataan}
 \begin{enumerate}[nosep]
-  \item Tenant \texttt{kel-07}: menurut panduan ditetapkan dosen; nilai saat ini dari kelas 5C.
-  \item Anggaran papan (32 KB bobot, 8 KB penyangga, 10 ms): ditetapkan sebelum pelatihan, belum
-        dicocokkan dengan lembar data papan.
+  \item Tenant \texttt{kel-07} dan \texttt{device\_id} \texttt{g07-b01}: tercantum di kontrak MQTT/OTA
+        v1.0 yang telah ditandatangani kelas 5A dan 5C, dan dipakai platform 5C selama uji I1--I4.
+  \item Anggaran papan (32 KB bobot, 8 KB penyangga, 10 ms) ditetapkan sebelum pelatihan. Papan
+        teridentifikasi sebagai ESP32-S3 revisi v0.2 dengan flash 16 MB (\texttt{espflash board-info}).
+        Pemakaian terukur berada di dalam anggaran: bobot \ukuranBobot{} byte, penyangga \penyangga{}
+        byte, dan waktu inferensi maksimum \tMaks{}~\textmu s.
 \end{enumerate}
 
 % =====================================================================

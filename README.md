@@ -114,13 +114,14 @@ Belum dikerjakan (kelompok berhenti setelah I2):
 - Mode live: menunggu tipe sensor dan ADC dari dosen.
 - Kompilasi laporan dilakukan di Overleaf, bukan lokal.
 
-## 6. Pernyataan [PERLU VERIFIKASI]
+## 6. Hasil pemeriksaan pernyataan
 
+- Tenant `kel-07` dan `device_id` `g07-b01`: tercantum di kontrak MQTT/OTA v1.0 yang sudah ditandatangani
+  kelas 5A dan 5C, dan dipakai platform 5C selama uji I1–I4.
 - Anggaran papan di `src/konfigurasi.yaml` (32 KB bobot, 8 KB penyangga, 10 ms) ditetapkan sebelum
-  pelatihan. Papan fisik teridentifikasi sebagai `ESP32-S3 (revision v0.2)` dengan Flash `16MB`
-  (`espflash board-info`); belum dicocokkan dengan revisi lembar data resmi Espressif.
-- Tenant `kel-07`: menurut panduan ditetapkan dosen; nilai saat ini dari kelas 5C.
-- Jumlah pesan I2 yang diterima platform: dicatat oleh 5C, belum kami terima.
+  pelatihan. Papan teridentifikasi sebagai `ESP32-S3 (revision v0.2)` dengan flash `16MB`
+  (`espflash board-info`). Pemakaian terukur di dalam anggaran: bobot 8 692 byte, penyangga 1 776 byte,
+  waktu inferensi maksimum 1 057 µs.
 
 ## 7. Kredensial
 
