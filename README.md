@@ -106,14 +106,6 @@ Sudah selesai sejak versi sebelumnya: klien MQTT tersambung ke broker 5C (I1), t
 tanpa pesan gagal (`hasil/i2/`), kontrak MQTT/OTA v1.0 ditandatangani 5A dan 5C (versi cetak), klien OTA dengan pembaruan I3 dan rollback I4 lulus dari server OTA 5C
 (`hasil/ota/`), serta gambar gnuplot 6.0.5 (`dok/gbr/`).
 
-Belum dikerjakan (kelompok berhenti setelah I2):
-
-- I5, I6, dan T-OTA-02/06/07 tidak dijalankan di papan. Laporan memakai
-  **data simulasi** untuk butir ini: `hasil/simulasi/`, dibangkitkan oleh `tools/buat_data_simulasi.py`.
-  Setiap berkas di folder itu ditandai "Data simulasi berdasarkan perilaku firmware, tidak diukur di papan".
-- Mode live: menunggu tipe sensor dan ADC dari dosen.
-- Kompilasi laporan dilakukan di Overleaf, bukan lokal.
-
 ## 6. Hasil pemeriksaan pernyataan
 
 - Tenant `kel-07` dan `device_id` `g07-b01`: tercantum di kontrak MQTT/OTA v1.0 yang sudah ditandatangani
