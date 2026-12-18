@@ -5,6 +5,7 @@ set style data histograms
 set style histogram clustered gap 1
 set style fill solid 0.85 border -1
 set ylabel "Detik"
+set xtics noenhanced
 set yrange [0:*]
 set key top right
 set label 1 "DATA DUMMY" at graph 0.02, graph 0.93 tc rgb "#a50021" font "Arial,12"
