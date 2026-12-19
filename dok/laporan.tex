@@ -85,7 +85,8 @@
 % ---------- Penanda ----------
 \newcommand{\isi}[1]{\textcolor{red}{\textbf{[ISI: #1]}}}
 \newcommand{\pv}{\textbf{[PERLU VERIFIKASI]}}
-\newcommand{\berkas}[1]{\texttt{\detokenize{#1}}}
+% Nama berkas boleh turun baris setelah / . atau _ supaya tidak keluar dari halaman.
+\DeclareUrlCommand\berkas{\urlstyle{tt}}
 
 % =====================================================================
 %  NILAI. Setiap angka hasil di laporan diambil dari makro di bawah.
