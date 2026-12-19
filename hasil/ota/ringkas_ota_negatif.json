@@ -249,5 +249,34 @@
     "nomor": 648
    }
   ]
+ },
+ {
+  "kampanye": "ota-20261219-08",
+  "keadaan": [
+   {
+    "jam": "22:56:56",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "22:56:57",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   },
+   {
+    "jam": "22:58:58",
+    "ke": "FAILED",
+    "alasan": "unduh_tidak_lengkap"
+   },
+   {
+    "jam": "22:58:58",
+    "ke": "IDLE",
+    "alasan": "kampanye_dibatalkan"
+   }
+  ],
+  "versi": "1.2.2-bootfail",
+  "ukuran_byte": 427120,
+  "potongan": 209,
+  "potongan_diterima": 112
  }
 ]

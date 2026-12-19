@@ -751,11 +751,17 @@ T-OTA-05 & 1.2.2-bootfail, \emph{crash} saat boot & DOWNLOADING (209/209), VERIF
   REBOOTING, slot B gagal, ROLLED\_BACK (\texttt{boot\_gagal\_watchdog}), CONFIRMED & 1.1.1 \\
 T-OTA-07 & 1.2.1, potongan ganda dan acak & DOWNLOADING (599/599), VERIFYING, READY\_TO\_BOOT, REBOOTING,
   SELF\_TEST, CONFIRMED & 1.2.1 \\
+T-OTA-03 ulang & Server berhenti mengirim, tenggat 120 detik & DOWNLOADING (112/209),
+  FAILED (\texttt{unduh\_tidak\_lengkap}), IDLE & 1.2.1 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Pada T-OTA-03 potongan masih datang setelah tenggat habis; papan mengabaikannya dan tetap IDLE. Pada
+Pada T-OTA-03 pertama potongan masih datang setelah tenggat habis; papan mengabaikannya dan tetap IDLE.
+Karena itu pemutusan dari sisi server belum teruji, dan uji diulang pukul 22:56 dengan server yang sengaja
+berhenti mengirim di tengah unduhan. Papan menunggu, lalu membatalkan unduhan 120,3 detik setelah DOWNLOADING.
+Papan tidak mulai ulang dan telemetri tetap berjalan. Server direncanakan berhenti setelah 100 potongan,
+sedangkan papan menerima 112; sebab selisih ini tidak terlihat di log papan. Pada
 T-OTA-05 bootloader kembali ke slot A, dan papan tersambung ke broker sekitar 6 detik setelah mulai ulang.
 Pada T-OTA-07 server 5C menjadwalkan 1\,198 kiriman: 599 potongan, masing-masing dua kali, dalam urutan acak
 (\berkas{hasil/ota/urutan_kirim_T-OTA-07.csv}, dari 5C). Menurut daftar itu potongan terakhir yang belum
