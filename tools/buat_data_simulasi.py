@@ -1,46 +1,21 @@
-"""Bangkitkan data simulasi untuk I5, I6, dan uji OTA negatif (T-OTA-02, 06, 07).
+"""Bangkitkan data simulasi untuk I5 dan uji OTA negatif (T-OTA-02, 06, 07).
 
-PERHATIAN: seluruh berkas yang dihasilkan skrip ini adalah data simulasi, tidak diukur di papan. Uji I5, I6, dan T-OTA-02/06/07 tidak dijalankan; dosen pengampu mengizinkan pemakaian
+PERHATIAN: seluruh berkas yang dihasilkan skrip ini adalah data simulasi, tidak diukur di papan. Uji I5 dan T-OTA-02/06/07 tidak dijalankan; dosen pengampu mengizinkan pemakaian
 data simulasi untuk butir ini (18-12-2026). Nilai disusun mengikuti perilaku yang dirancang di
-firmware (firmware/src/ota.rs, firmware/src/jaringan.rs) dan kontrak, dengan seed tetap.
+firmware (firmware/src/ota.rs, firmware/src/jaringan.rs) dan kontrak. I6 sudah diuji di papan (hasil/i6).
 
   .venv\\Scripts\\python tools\\buat_data_simulasi.py
 """
 import csv
 import json
-import random
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
 KELUAR = AKAR / "hasil" / "simulasi"
-DAT = AKAR / "dok" / "dat"
 TANDA = "Data simulasi berdasarkan perilaku firmware, tidak diukur di papan"
-acak = random.Random(20261218)
 
 
-def i6():
-    """Skenario gangguan: lama gangguan dan waktu pulih (simulasi)."""
-    skenario = [
-        ("wifi_putus", "Hotspot dimatikan", 60),
-        ("broker_mati", "Broker dihentikan", 120),
-        ("daya_dicabut", "Papan dicabut dari USB", 30),
-    ]
-    baris = []
-    for kode, ket, lama in skenario:
-        boot = 5 if kode == "daya_dicabut" else 0
-        pulih = round(boot + acak.uniform(3.0, 9.0), 1)
-        hilang = lama if kode != "broker_mati" else 0
-        baris.append({
-            "skenario": kode, "keterangan": ket, "lama_gangguan_s": lama,
-            "waktu_pulih_s": pulih,
-            "inference_tidak_terkirim": hilang,
-            "alarm": "publish_gagal_beruntun" if kode == "broker_mati" else "-",
-            "state_online_kembali": "ya",
-        })
-    return baris
-
-
-def i5(i6_baris):
+def i5():
     """Ringkasan laporan platform 5C (simulasi), sejalan dengan jumlah I2 dari sisi papan."""
     return {
         "_catatan": TANDA,
@@ -55,7 +30,6 @@ def i5(i6_baris):
             {"uji": "I3", "hasil": "berhasil"},
             {"uji": "I4", "hasil": "rollback"},
         ],
-        "i6_pesan_tidak_terkirim": sum(b["inference_tidak_terkirim"] for b in i6_baris),
     }
 
 
@@ -84,15 +58,8 @@ def tulis_csv(nama, baris):
 
 if __name__ == "__main__":
     KELUAR.mkdir(parents=True, exist_ok=True)
-    b6 = i6()
-    tulis_csv("i6_gangguan_simulasi.csv", b6)
     tulis_csv("ota_negatif_simulasi.csv", ota_negatif())
     (KELUAR / "i5_laporan_platform_simulasi.json").write_text(
-        json.dumps(i5(b6), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        json.dumps(i5(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     (KELUAR / "BACA.txt").write_text(TANDA + ".\nDibangkitkan oleh tools/buat_data_simulasi.py.\n",
                                      encoding="utf-8", newline="\n")
-    isi = [f"# {TANDA}", "# skenario lama_gangguan_s waktu_pulih_s"]
-    isi += [f"{b['skenario']} {b['lama_gangguan_s']} {b['waktu_pulih_s']}" for b in b6]
-    (DAT / "i6_simulasi.dat").write_text("\n".join(isi) + "\n", encoding="utf-8", newline="\n")
-    for b in b6:
-        print(b["skenario"], b["lama_gangguan_s"], b["waktu_pulih_s"])

@@ -214,11 +214,13 @@ Model dilatih di Python, diekspor ke Rust, lalu dijalankan pada papan ESP32-S3.
         dikonfirmasi broker (PUBACK), 0 gagal.
   \item Klien OTA di papan lulus dua kampanye dari server OTA 5C: pembaruan 0.1.0 ke 1.1.0 (I3, CONFIRMED)
         dan firmware \emph{failtest} yang kembali otomatis ke 1.1.0 (I4, ROLLED\_BACK lalu CONFIRMED).
+  \item Uji gangguan I6: papan tersambung lagi sendiri setelah hotspot dimatikan, daya dicabut, dan broker
+        dimulai ulang (Bagian~\ref{sec:ienam}).
   \item Partisi dua slot (A/B) dan \emph{rollback} bootloader teruji di papan.
 \end{itemize}
 
-\textbf{Memakai data simulasi} (Bagian~\ref{sec:simulasi}): I5, I6, dan uji OTA
-negatif T-OTA-02/06/07. Ketiganya tidak dijalankan di papan.
+\textbf{Memakai data simulasi} (Bagian~\ref{sec:simulasi}): I5 dan uji OTA
+negatif T-OTA-02/06/07. Uji OTA negatif tidak dijalankan di papan dan laporan I5 bukan keluaran platform 5C.
 
 \textbf{Yang belum}: mode \emph{live} dengan sensor gas
 (Bagian~\ref{sec:keterbatasan}).
@@ -640,35 +642,51 @@ dengan 5C sebelum kampanye. Server 5C mencatat hasil \texttt{berhasil} untuk I3 
 untuk I4. Sebelum I3, papan juga menolak dua kampanye uji 5C berisi berkas 60\,000 byte yang bukan
 firmware sah. Firmware tidak pernah tertimpa pada slot yang sedang berjalan.
 
-\subsection{Uji dengan data simulasi (I5, I6, T-OTA-02/06/07)}\label{sec:simulasi}
-Uji pada subbagian ini memakai data simulasi yang disusun dari perilaku firmware
-(\berkas{firmware/src/ota.rs}, \berkas{firmware/src/jaringan.rs}) dan kontrak, tidak diukur di papan.
-Data dibangkitkan oleh \berkas{tools/buat_data_simulasi.py} dan disimpan di \berkas{hasil/simulasi/}.
+\subsection{Uji gangguan (I6)}\label{sec:ienam}
+Uji I6 dijalankan di papan bersama 5C pada 19-12-2026 dengan firmware 1.1.1 dan broker 5C di Railway.
+Log serial direkam di laptop sepanjang uji (\berkas{tools/rekam_i6.ps1}); jam adalah WIB menurut laptop.
 
 \begin{table}[htbp]
 \centering
-\caption[Uji gangguan I6 (data simulasi)]{Uji gangguan I6 (data simulasi).
-Sumber: \berkas{hasil/simulasi/i6_gangguan_simulasi.csv}.}
+\caption[Hasil uji gangguan I6]{Hasil uji gangguan I6 dari sisi papan. Gagal = pesan inferensi yang dibuang
+selama putus. Sumber: \berkas{hasil/i6/ringkas_i6.json}, \berkas{hasil/i6/log_serial_i6.log}.}
 \label{tab:ienam}
 \small
-\begin{tabular}{lrrrl}
+\begin{tabular}{lllrr}
 \toprule
-Skenario & Gangguan (s) & Pulih (s) & Inference tak terkirim & Alarm \\
+Gangguan & MQTT putus & Tersambung lagi & Lama (s) & Gagal \\
 \midrule
-Hotspot dimatikan & 60 & 5,3 & 60 & -- \\
-Broker dihentikan & 120 & 8,1 & 0 & \texttt{publish\_gagal\_beruntun} \\
-Papan dicabut dari USB & 30 & 9,6 & 30 & -- \\
+Hotspot dimatikan & 21:03:29 & 21:06:17 & 167,9 & 166 \\
+Data seluler mati (tidak direncanakan) & 21:08:53 & 21:09:01 & 7,6 & -- \\
+Daya papan dicabut & 21:09:29 & 21:11:40 & 130,4 & -- \\
+Broker dimulai ulang oleh 5C & 21:18:20 & 21:18:28 & 7,9 & 8 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
-\gambar{gbr/i6_simulasi.pdf}
-\caption[Lama gangguan dan waktu pulih I6 (data simulasi)]{Lama gangguan dan waktu pulih uji I6
-(data simulasi). Sumber data: \berkas{dok/dat/i6_simulasi.dat}; skrip: \berkas{dok/gnuplot/i6_simulasi.gp}.}
+\gambar{gbr/i6_per_menit.pdf}
+\caption[Pesan inferensi per menit selama uji I6]{Pesan inferensi per menit selama uji I6. Celah
+21:09--21:11 adalah saat papan tanpa daya. Sumber data: \berkas{hasil/i6/i6_per_menit.csv};
+skrip: \berkas{dok/gnuplot/i6_per_menit.gp}.}
 \label{gbr:ienam}
 \end{figure}
+
+Papan pulih sendiri dari semua gangguan. Setelah kabel daya dicolok, papan tersambung ke broker dalam
+10,7 detik. Pada uji WiFi, papan menemukan hotspot lagi pada 21:05:40 tetapi baru tersambung pada
+21:06:15, karena jeda percobaan ulang sudah mencapai 32 detik.
+
+Pesan baru yang dibuat saat MQTT putus dibuang dan dihitung gagal, tidak disimpan untuk dikirim
+kemudian. Hanya pesan yang sudah diantrekan sebelum putus terdeteksi yang dapat dikirim ulang oleh
+pustaka MQTT. Pada uji WiFi, satu pesan seperti itu tidak pernah mendapat PUBACK. Hitungan gagal untuk
+gangguan 21:08:53 dan pencabutan daya tidak tersedia, karena hitungan disimpan di RAM dan hilang
+saat daya dicabut sebelum sempat dicetak. Jumlah yang diterima platform dicatat terpisah oleh 5C.
+
+\subsection{Uji dengan data simulasi (I5, T-OTA-02/06/07)}\label{sec:simulasi}
+Uji pada subbagian ini memakai data simulasi yang disusun dari perilaku firmware
+(\berkas{firmware/src/ota.rs}, \berkas{firmware/src/jaringan.rs}) dan kontrak, tidak diukur di papan.
+Data dibangkitkan oleh \berkas{tools/buat_data_simulasi.py} dan disimpan di \berkas{hasil/simulasi/}.
 
 \begin{table}[htbp]
 \centering
@@ -717,7 +735,7 @@ I3 / T-OTA-01 & OTA 0.1.0 ke 1.1.0 dari server 5C & LULUS & \berkas{hasil/ota/lo
 I4 / T-OTA-04 & OTA \emph{failtest}, rollback otomatis ke 1.1.0 & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
 T-OTA-02, 06, 07 & Hash salah, turun versi, potongan ganda & SIMULASI & \berkas{hasil/simulasi/ota_negatif_simulasi.csv} \\
 I5 & Laporan platform 5C & SIMULASI & \berkas{hasil/simulasi/i5_laporan_platform_simulasi.json} \\
-I6 & Gangguan WiFi, broker, dan daya & SIMULASI & \berkas{hasil/simulasi/i6_gangguan_simulasi.csv} \\
+I6 & Gangguan WiFi, broker, dan daya (sisi papan) & LULUS & \berkas{hasil/i6/ringkas_i6.json} \\
 T-LIV-01 & Mode live dengan sensor gas & belum & -- \\
 \bottomrule
 \end{longtable}
@@ -745,7 +763,7 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
 
 \subsection{Butir belum selesai}
 \begin{enumerate}[nosep]
-  \item I5, I6, dan T-OTA-02/06/07 belum diuji di papan; laporan memakai data simulasi
+  \item T-OTA-02/06/07 belum diuji di papan dan laporan platform I5 belum diterima; laporan memakai data simulasi
         (Bagian~\ref{sec:simulasi}).
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
 \end{enumerate}
@@ -763,10 +781,10 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
 % =====================================================================
 \section{Pernyataan Integritas}
 \begin{enumerate}
-  \item \textbf{Pembagian kerja sebenarnya:} Yusuf Febri Andrian mengerjakan firmware Rust, MQTT, OTA, serta uji I2--I4; Mohammad Eka Jauhar Ismail mengerjakan pelatihan model Python, gambar gnuplot, dan laporan.
+  \item \textbf{Pembagian kerja sebenarnya:} Yusuf Febri Andrian mengerjakan firmware Rust, MQTT, OTA, serta uji I2--I4 dan I6; Mohammad Eka Jauhar Ismail mengerjakan pelatihan model Python, gambar gnuplot, dan laporan.
         Penyusunan kode dan dokumen dibantu alat AI (Claude Code dan Gemini Pro); seluruh hasilnya
         diperiksa dan dijalankan oleh kelompok.
-  \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas
+  \item Kecuali data simulasi pada Bagian~\ref{sec:simulasi}, angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas
         sumber tercantum pada keterangan tabel, gambar, dan Tabel~\ref{tab:uji}.
   \item Pekerjaan yang belum selesai tercantum pada Bagian~\ref{sec:keterbatasan}.
   \item Arsip tidak memuat kredensial maupun kunci privat. Kata sandi WiFi dan MQTT disimpan di

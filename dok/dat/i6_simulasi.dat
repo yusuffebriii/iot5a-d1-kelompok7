@@ -1,5 +1,0 @@
-# Data simulasi berdasarkan perilaku firmware, tidak diukur di papan
-# skenario lama_gangguan_s waktu_pulih_s
-wifi_putus 60 5.3
-broker_mati 120 8.1
-daya_dicabut 30 9.6
