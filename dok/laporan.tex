@@ -757,7 +757,10 @@ T-OTA-07 & 1.2.1, potongan ganda dan acak & DOWNLOADING (599/599), VERIFYING, RE
 
 Pada T-OTA-03 potongan masih datang setelah tenggat habis; papan mengabaikannya dan tetap IDLE. Pada
 T-OTA-05 bootloader kembali ke slot A, dan papan tersambung ke broker sekitar 6 detik setelah mulai ulang.
-Pada T-OTA-07 papan sudah mengirim 975 \texttt{ota/ack} pada 22:23:41, melebihi 599 potongan, sehingga
+Pada T-OTA-07 server 5C menjadwalkan 1\,198 kiriman: 599 potongan, masing-masing dua kali, dalam urutan acak
+(\berkas{hasil/ota/urutan_kirim_T-OTA-07.csv}, dari 5C). Menurut daftar itu potongan terakhir yang belum
+diterima ada pada kiriman ke-1\,139. Kemajuan di log papan sesuai dengan daftar pada laju sekitar 5 kiriman
+per detik. Papan sudah mengirim 975 \texttt{ota/ack} pada 22:23:41, melebihi 599 potongan, sehingga
 potongan ganda memang sampai dan tidak merusak hasil.
 
 T-OTA-04 juga dicoba ulang dua kali pada malam yang sama dan tidak selesai. Percobaan pertama berhenti
