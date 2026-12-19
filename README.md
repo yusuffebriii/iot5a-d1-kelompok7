@@ -98,18 +98,24 @@ tanpa pustaka tambahan.
 | Hash berkas bobot dan biner firmware M4 | `hasil/model_rs.sha256`, `hasil/firmware_m4.sha256` |
 | Mode replay: hasil per sampel dan ringkasan | `hasil/replay_hasil.csv`, `hasil/replay_ringkasan.json` |
 | Uji bootloader rollback, **bukan** bukti T-OTA-04/05 | `hasil/uji_rollback_bootloader.log` |
+| I2: hitungan papan dan penerimaan 5C | `hasil/i2/hitung_i2.json`, `hasil/i2/diterima_5c.json` |
+| I3, I4: OTA dan rollback | `hasil/ota/log_serial_I3_I4.log` |
+| I5: laporan otomatis platform 5C | `hasil/i5/laporan_platform_I5_20261217.pdf` |
+| I6: gangguan WiFi, daya, dan broker | `hasil/i6/ringkas_i6.json`, `hasil/i6/i6_per_menit.csv` |
+| T-OTA-02, 03, 05, 06, 07 | `hasil/ota/ringkas_ota_negatif.json`, `hasil/ota/log_serial_ota_negatif.log` |
 | Bukti reproduktibilitas dua jalan (`T-VAL-04`) | `hasil/uji_reproduktibilitas.json` |
 
 ## 5. Status pekerjaan
 
 Sudah selesai: klien MQTT tersambung ke broker 5C (I1), telemetri I2 32,3 menit
 tanpa pesan gagal (`hasil/i2/`), kontrak MQTT/OTA v1.0 ditandatangani 5A dan 5C (versi cetak), klien OTA dengan pembaruan I3 dan rollback I4 lulus dari server OTA 5C
-(`hasil/ota/`), serta gambar gnuplot 6.0.5 (`dok/gbr/`).
+(`hasil/ota/`), laporan platform I5 (`hasil/i5/`), uji gangguan I6 (`hasil/i6/`), uji OTA T-OTA-02/03/05/06/07
+di papan (`hasil/ota/`), serta gambar gnuplot 6.0.5 (`dok/gbr/`).
 
 ## 6. Hasil pemeriksaan pernyataan
 
 - Tenant `kel-07` dan `device_id` `g07-b01`: tercantum di kontrak MQTT/OTA v1.0 yang sudah ditandatangani
-  kelas 5A dan 5C, dan dipakai platform 5C selama uji I1–I4.
+  kelas 5A dan 5C, dan dipakai platform 5C selama uji I1–I6.
 - Anggaran papan di `src/konfigurasi.yaml` (32 KB bobot, 8 KB penyangga, 10 ms) ditetapkan sebelum
   pelatihan. Papan teridentifikasi sebagai `ESP32-S3 (revision v0.2)` dengan flash `16MB`
   (`espflash board-info`). Pemakaian terukur di dalam anggaran: bobot 8 692 byte, penyangga 1 776 byte,
@@ -117,7 +123,7 @@ tanpa pesan gagal (`hasil/i2/`), kontrak MQTT/OTA v1.0 ditandatangani 5A dan 5C 
 
 ## 7. Kredensial
 
-Pemindaian 18-12-2026 sebelum penyerahan, atas seluruh 33 commit di semua cabang:
+Pemindaian 19-12-2026 sebelum penyerahan, atas berkas kerja dan seluruh 50 commit yang ada saat itu:
 
 - Nilai kata sandi WiFi dan MQTT dari `firmware/rahasia.toml` dicari di setiap commit: 0 temuan
   (pencocokan dilakukan tanpa mencetak nilainya).

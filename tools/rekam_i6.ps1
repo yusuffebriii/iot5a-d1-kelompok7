@@ -1,10 +1,12 @@
 # Uji I6 (gangguan): rekam log serial, tetap jalan walau USB papan dicabut lalu dicolok lagi.
 #   powershell -ExecutionPolicy Bypass -File tools\rekam_i6.ps1
+#   ... -Uji ota_negatif -Folder ota     (dipakai juga untuk uji OTA 02/06/07)
 # Ctrl+C untuk berhenti. Hasil: hasil\i6\log_serial_i6_<tanggal-jam>.log
 # Tiap baris diberi jam laptop. Baris "## " ditulis perekam, bukan papan.
 # Membaca port dilakukan proses anak, sebab .NET bisa ikut mati saat port USB hilang mendadak.
 # Catatan: membuka port kadang membuat papan mulai ulang; cek uptime_s di baris HITUNG.
-param([int]$Menit = 60, [string]$Port = 'COM4', [string]$Log = '', [switch]$Anak)
+param([int]$Menit = 60, [string]$Port = 'COM4', [string]$Log = '',
+    [string]$Uji = 'i6', [string]$Folder = 'i6', [switch]$Anak)
 
 function Write-Log([string]$teks) {
     for ($i = 0; $i -lt 20; $i++) {
@@ -40,7 +42,7 @@ if ($Anak) {
             # Nama jaringan WiFi tidak ikut disimpan.
             if (-not $b -or $b -match 'connected with|ssid') { continue }
             [void]$isi.Append("$cap $b`n")
-            if ($b -match '^HITUNG|WiFi (tersambung|terputus|gagal)|MQTT ter') {
+            if ($b -match '^HITUNG|WiFi (tersambung|terputus|gagal)|MQTT ter|OTA: |boot ke-') {
                 Write-Host "$($cap.Substring(11, 8)) $b"
             }
         }
@@ -49,9 +51,9 @@ if ($Anak) {
 }
 
 $akar = Split-Path $PSScriptRoot -Parent
-New-Item -ItemType Directory -Force "$akar\hasil\i6" | Out-Null
-$Log = "$akar\hasil\i6\log_serial_i6_$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
-Write-Peristiwa "Uji I6 papan g07-b01 mulai, rencana $Menit menit, zona waktu $([TimeZoneInfo]::Local.BaseUtcOffset)"
+New-Item -ItemType Directory -Force "$akar\hasil\$Folder" | Out-Null
+$Log = "$akar\hasil\$Folder\log_serial_${Uji}_$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
+Write-Peristiwa "Uji $Uji papan g07-b01 mulai, rencana $Menit menit, zona waktu $([TimeZoneInfo]::Local.BaseUtcOffset)"
 $jam = [Diagnostics.Stopwatch]::StartNew()
 $ada = $true
 $pakaiGagal = $false

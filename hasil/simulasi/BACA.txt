@@ -1,2 +1,0 @@
-Data simulasi berdasarkan perilaku firmware, tidak diukur di papan.
-Dibangkitkan oleh tools/buat_data_simulasi.py.

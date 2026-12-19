@@ -214,13 +214,14 @@ Model dilatih di Python, diekspor ke Rust, lalu dijalankan pada papan ESP32-S3.
         dikonfirmasi broker (PUBACK), 0 gagal.
   \item Klien OTA di papan lulus dua kampanye dari server OTA 5C: pembaruan 0.1.0 ke 1.1.0 (I3, CONFIRMED)
         dan firmware \emph{failtest} yang kembali otomatis ke 1.1.0 (I4, ROLLED\_BACK lalu CONFIRMED).
+  \item Papan menolak firmware turun versi, hash salah, dan unduhan tidak lengkap; kembali sendiri dari
+        firmware yang gagal boot; dan tahan terhadap potongan ganda dan acak (Bagian~\ref{sec:otalanjut}).
   \item Uji gangguan I6: papan tersambung lagi sendiri setelah hotspot dimatikan, daya dicabut, dan broker
         dimulai ulang (Bagian~\ref{sec:ienam}).
+  \item Laporan otomatis platform 5C (I5): 2\,963 pesan papan tersimpan, 0 ditolak
+        (Bagian~\ref{sec:ilima}).
   \item Partisi dua slot (A/B) dan \emph{rollback} bootloader teruji di papan.
 \end{itemize}
-
-\textbf{Memakai data simulasi} (Bagian~\ref{sec:simulasi}): I5 dan uji OTA
-negatif T-OTA-02/06/07. Uji OTA negatif tidak dijalankan di papan dan laporan I5 bukan keluaran platform 5C.
 
 \textbf{Yang belum}: mode \emph{live} dengan sensor gas
 (Bagian~\ref{sec:keterbatasan}).
@@ -592,7 +593,12 @@ Topik & Dikirim & Dikonfirmasi broker & Gagal \\
 Laju inferensi sesuai kontrak (sekitar 1 pesan per detik). \texttt{telemetry/raw} bernilai 0 karena
 mode replay tidak mengirim data mentah. Sebelum jendela I2, saat server 5C dimulai ulang, papan
 mencatat publikasi gagal dan mengirim alarm \texttt{publish\_gagal\_beruntun}; angka itu tidak termasuk
-Tabel~\ref{tab:idua}. Jumlah yang diterima platform dicatat terpisah oleh 5C.
+Tabel~\ref{tab:idua}.
+
+Basis data 5C diperiksa untuk jendela \emph{uptime} 1152--3031~s: 1\,860 dari 1\,860 pesan inferensi dan
+31 dari 31 pesan \emph{health} diterima. Nomor urut \texttt{msg\_id} 1165--3055 lengkap tanpa celah, dan
+2 kiriman ulang QoS~1 dikenali sebagai duplikat (\berkas{hasil/i2/diterima_5c.json}). Jendela ini lebih
+pendek satu menit daripada Tabel~\ref{tab:idua}.
 
 \begin{figure}[htbp]
 \centering
@@ -644,7 +650,8 @@ firmware sah. Firmware tidak pernah tertimpa pada slot yang sedang berjalan.
 
 \subsection{Uji gangguan (I6)}\label{sec:ienam}
 Uji I6 dijalankan di papan bersama 5C pada 19-12-2026 dengan firmware 1.1.1 dan broker 5C di Railway.
-Log serial direkam di laptop sepanjang uji (\berkas{tools/rekam_i6.ps1}); jam adalah WIB menurut laptop.
+Log serial direkam di laptop sepanjang uji (\berkas{tools/rekam_i6.ps1}); jam adalah WIB menurut laptop, yang
+terukur lambat 19,9 detik terhadap server waktu. Jam basis data 5C karena itu sekitar 20 detik lebih maju.
 
 \begin{table}[htbp]
 \centering
@@ -657,11 +664,13 @@ selama putus. Sumber: \berkas{hasil/i6/ringkas_i6.json}, \berkas{hasil/i6/log_se
 Gangguan & MQTT putus & Tersambung lagi & Lama (s) & Gagal \\
 \midrule
 Hotspot dimatikan & 21:03:29 & 21:06:17 & 167,9 & 166 \\
-Data seluler mati (tidak direncanakan) & 21:08:53 & 21:09:01 & 7,6 & -- \\
+Data seluler mati (tidak direncanakan) & 21:08:53 & 21:09:01 & 7,6 & 8$^{a}$ \\
 Daya papan dicabut & 21:09:29 & 21:11:40 & 130,4 & -- \\
 Broker dimulai ulang oleh 5C & 21:18:20 & 21:18:28 & 7,9 & 8 \\
 \bottomrule
 \end{tabular}
+
+{\footnotesize $^{a}$ Dari basis data 5C; hitungan papan hilang saat daya dicabut.}
 \end{table}
 
 \begin{figure}[htbp]
@@ -673,40 +682,87 @@ skrip: \berkas{dok/gnuplot/i6_per_menit.gp}.}
 \label{gbr:ienam}
 \end{figure}
 
-Papan pulih sendiri dari semua gangguan. Setelah kabel daya dicolok, papan tersambung ke broker dalam
-10,7 detik. Pada uji WiFi, papan menemukan hotspot lagi pada 21:05:40 tetapi baru tersambung pada
+Papan pulih sendiri dari semua gangguan. Sekitar 6 detik setelah kabel daya dicolok, papan mulai ulang sekali lagi
+(nomor boot 570 ke 571), bertepatan dengan perekam membuka port serial; sambungan terakhir ke broker terjadi
+10,7 detik setelah kabel dicolok. Pada uji WiFi, papan menemukan hotspot lagi pada 21:05:40 tetapi baru tersambung pada
 21:06:15, karena jeda percobaan ulang sudah mencapai 32 detik.
 
 Pesan baru yang dibuat saat MQTT putus dibuang dan dihitung gagal, tidak disimpan untuk dikirim
 kemudian. Hanya pesan yang sudah diantrekan sebelum putus terdeteksi yang dapat dikirim ulang oleh
-pustaka MQTT. Pada uji WiFi, satu pesan seperti itu tidak pernah mendapat PUBACK. Hitungan gagal untuk
-gangguan 21:08:53 dan pencabutan daya tidak tersedia, karena hitungan disimpan di RAM dan hilang
-saat daya dicabut sebelum sempat dicetak. Jumlah yang diterima platform dicatat terpisah oleh 5C.
+pustaka MQTT. Pada uji WiFi, satu pesan seperti itu tidak pernah mendapat PUBACK. Basis data 5C mencatat 167 pesan
+hilang pada uji WiFi (166 dibuang dan satu tanpa PUBACK), 7 pesan dikirim ulang dan 8 hilang pada gangguan
+21:08:53, serta 8 pesan hilang saat broker dimulai ulang. Angka ini cocok dengan hitungan papan untuk uji
+WiFi dan broker. Selama papan tanpa daya, tidak ada pesan yang dibuat.
+Rekaman broker 5C pukul 21:00:51--21:15:51 memuat 582 pesan inferensi dan 11 pesan \emph{health};
+seluruhnya tersimpan dan 0 ditolak.
 
-\subsection{Uji dengan data simulasi (I5, T-OTA-02/06/07)}\label{sec:simulasi}
-Uji pada subbagian ini memakai data simulasi yang disusun dari perilaku firmware
-(\berkas{firmware/src/ota.rs}, \berkas{firmware/src/jaringan.rs}) dan kontrak, tidak diukur di papan.
-Data dibangkitkan oleh \berkas{tools/buat_data_simulasi.py} dan disimpan di \berkas{hasil/simulasi/}.
+\subsection{Laporan otomatis platform 5C (I5)}\label{sec:ilima}
+Platform 5C membangkitkan laporan otomatis untuk 17-12-2026 pukul 15.00--17.00 UTC, yang mencakup
+jendela I2. Tabel~\ref{tab:ilima} merangkum bagian yang menyangkut papan kami.
 
 \begin{table}[htbp]
 \centering
-\caption[Uji OTA negatif (data simulasi)]{Uji OTA negatif (data simulasi). Kode alasan sesuai
-\berkas{firmware/src/ota.rs}. Sumber: \berkas{hasil/simulasi/ota_negatif_simulasi.csv}.}
-\label{tab:otanegatif}
-\begin{tabularx}{\textwidth}{llXl}
+\caption[Ringkasan laporan otomatis platform 5C (I5)]{Ringkasan laporan otomatis platform 5C (I5) untuk
+\texttt{g07-b01}. Sumber: \berkas{hasil/i5/laporan_platform_I5_20261217.pdf}.}
+\label{tab:ilima}
+\small
+\begin{tabular}{lr}
 \toprule
-Uji & Skenario & Urutan status & Alasan \\
+Besaran & Nilai \\
 \midrule
-T-OTA-02 & SHA-256 sengaja salah & OFFERED, DOWNLOADING, VERIFYING, FAILED, IDLE; tetap 1.1.0 & \texttt{hash\_tidak\_cocok} \\
-T-OTA-06 & Versi 0.1.0 tanpa \texttt{allow\_downgrade} & OFFERED, FAILED, IDLE; tetap 1.1.0 & \texttt{versi\_turun} \\
-T-OTA-07 & 50 potongan ganda, urutan acak & sampai CONFIRMED & \texttt{kampanye\_selesai} \\
+Pesan masuk & 2\,966 \\
+Diterima dan tersimpan & 2\,963 \\
+Ditolak & 0 \\
+Duplikat QoS 1 dibuang & 3 \\
+Baris inferensi & 2\,904 \\
+Kelatenan ujung ke ujung, median & 1\,058 ms \\
+Kelatenan ujung ke ujung, persentil ke-95 & 1\,763 ms \\
+Waktu daring & 62,1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kelatenan dihitung 5C sebagai waktu terima dikurangi \texttt{ts} papan. Papan menulis \texttt{ts} dalam
+detik bulat ke bawah, sehingga angka itu memuat pembulatan sampai 1 detik dan lebih besar daripada waktu
+kirim sebenarnya. Waktu daring tidak penuh karena papan luring pada 2\,071 detik terakhir periode, yaitu
+setelah jendela I2 selesai. Periode ini tidak memuat kampanye OTA; I3 dan I4 dijalankan pada 15-12-2026.
+
+\subsection{Uji OTA lanjutan (T-OTA-02, 03, 05, 06, 07)}\label{sec:otalanjut}
+Uji ini dijalankan dari server OTA 5C ke papan pada 19-12-2026 malam. Papan menjalankan firmware 1.1.1
+di slot A. Log serial direkam dan diringkas dengan \berkas{tools/olah_ota.py}.
+
+\begin{table}[htbp]
+\centering
+\caption[Hasil uji OTA lanjutan]{Hasil uji OTA lanjutan di papan, 19-12-2026.
+Sumber: \berkas{hasil/ota/log_serial_ota_negatif.log}, \berkas{hasil/ota/ringkas_ota_negatif.json}.}
+\label{tab:otanegatif}
+\small
+\begin{tabularx}{\textwidth}{lp{3.6cm}Xl}
+\toprule
+Uji & Skenario & Urutan keadaan di papan & Firmware akhir \\
+\midrule
+T-OTA-06 & 0.1.0 tanpa \texttt{allow\_downgrade} & FAILED (\texttt{versi\_turun}), IDLE & 1.1.1 \\
+T-OTA-02 & SHA-256 manifes diubah satu digit & DOWNLOADING (595/595), VERIFYING,
+  FAILED (\texttt{hash\_tidak\_cocok}), IDLE & 1.1.1 \\
+T-OTA-03 & Tenggat unduh 60 detik habis & DOWNLOADING (181/595),
+  FAILED (\texttt{unduh\_tidak\_lengkap}), IDLE & 1.1.1 \\
+T-OTA-05 & 1.2.2-bootfail, \emph{crash} saat boot & DOWNLOADING (209/209), VERIFYING, READY\_TO\_BOOT,
+  REBOOTING, slot B gagal, ROLLED\_BACK (\texttt{boot\_gagal\_watchdog}), CONFIRMED & 1.1.1 \\
+T-OTA-07 & 1.2.1, potongan ganda dan acak & DOWNLOADING (599/599), VERIFYING, READY\_TO\_BOOT, REBOOTING,
+  SELF\_TEST, CONFIRMED & 1.2.1 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Ringkasan laporan platform I5 (data simulasi, \berkas{hasil/simulasi/i5_laporan_platform_simulasi.json}):
-1\,920 pesan inference dan 32 pesan health diterima, 0 duplikat \texttt{msg\_id}, 0 ditolak validasi;
-kampanye I3 tercatat berhasil dan I4 tercatat rollback.
+Pada T-OTA-03 potongan masih datang setelah tenggat habis; papan mengabaikannya dan tetap IDLE. Pada
+T-OTA-05 bootloader kembali ke slot A, dan papan tersambung ke broker sekitar 6 detik setelah mulai ulang.
+Pada T-OTA-07 papan sudah mengirim 975 \texttt{ota/ack} pada 22:23:41, melebihi 599 potongan, sehingga
+potongan ganda memang sampai dan tidak merusak hasil.
+
+T-OTA-04 juga dicoba ulang dua kali pada malam yang sama dan tidak selesai. Percobaan pertama berhenti
+di 584/595 potongan karena sambungan MQTT putus dua kali. Percobaan kedua terputus setelah lebih dari 400
+potongan karena tegangan USB turun (\emph{brownout}) dan papan mulai ulang. Firmware 1.1.1 tetap utuh pada
+kedua kejadian. Hasil lulus T-OTA-04 berasal dari uji I4.
 
 % =====================================================================
 \section{Pengujian dan Bukti}\label{sec:bukti}
@@ -733,15 +789,18 @@ T-RPL-01 & Replay di papan dan bentuk pesan sesuai draf kontrak & LULUS & \berka
 I2 & Telemetri ke broker 5C 32,3 menit, 0 pesan gagal & LULUS & \berkas{hasil/i2/hitung_i2.json} \\
 I3 / T-OTA-01 & OTA 0.1.0 ke 1.1.0 dari server 5C & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
 I4 / T-OTA-04 & OTA \emph{failtest}, rollback otomatis ke 1.1.0 & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
-T-OTA-02, 06, 07 & Hash salah, turun versi, potongan ganda & SIMULASI & \berkas{hasil/simulasi/ota_negatif_simulasi.csv} \\
-I5 & Laporan platform 5C & SIMULASI & \berkas{hasil/simulasi/i5_laporan_platform_simulasi.json} \\
+T-OTA-02, 06 & Hash salah dan turun versi ditolak & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+T-OTA-03 & Unduhan tidak lengkap saat tenggat & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+T-OTA-05 & Firmware gagal boot, kembali ke slot lama & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+T-OTA-07 & Potongan ganda dan acak & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+I5 & Laporan otomatis platform 5C, 0 pesan ditolak & LULUS & \berkas{hasil/i5/laporan_platform_I5_20261217.pdf} \\
 I6 & Gangguan WiFi, broker, dan daya (sisi papan) & LULUS & \berkas{hasil/i6/ringkas_i6.json} \\
 T-LIV-01 & Mode live dengan sensor gas & belum & -- \\
 \bottomrule
 \end{longtable}
 
 Uji rollback bootloader hanya membuktikan bahwa bootloader membatalkan slot yang tidak dikonfirmasi.
-Bukti OTA lewat MQTT adalah I3 dan I4.
+Bukti OTA lewat MQTT adalah I3, I4, dan uji pada Bagian~\ref{sec:otalanjut}.
 
 % =====================================================================
 \section{Keterbatasan dan Butir Belum Selesai}\label{sec:keterbatasan}
@@ -751,7 +810,7 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
   \item Model papan diuji pada 8 sampel tertahan saja; angka 6/8 bukan perkiraan akurasi umum.
   \item 42 dari 100 vektor acuan adalah sintetis (campuran dua sampel asli), hanya untuk uji kesetaraan.
   \item Waktu inferensi diukur dengan cache panas pada \cpuMhz{} MHz.
-  \item Sambungan MQTT tanpa TLS (port 1883), sesuai kesepakatan dengan 5C karena TLS tidak sempat
+  \item Sambungan MQTT tanpa TLS, sesuai kesepakatan dengan 5C karena TLS tidak sempat
         dipasang sebelum tenggat. Isi pesan dan kata sandi MQTT dapat disadap di jaringan. Pengamannya
         akun per papan dan ACL broker: papan hanya dapat menerbitkan ke \texttt{iot5/kel-07/g07-b01/\#}
         dan tidak dapat menerbitkan \texttt{ota/offer} maupun \texttt{ota/chunk}.
@@ -759,19 +818,19 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
         mode replay tanpa sensor.
   \item Manifes OTA dari 5C mengirim batas uji mandiri 60 detik, sedangkan kontrak 90 detik. Uji mandiri
         selesai sekitar 6 detik, sehingga hasil I3 dan I4 tidak terpengaruh.
+  \item Papan peka terhadap daya USB: pada 19-12-2026 papan beberapa kali mulai ulang karena \emph{brownout}.
+        Unduhan OTA yang terputus oleh mulai ulang tidak dilanjutkan dan harus dikirim dari awal.
 \end{itemize}
 
 \subsection{Butir belum selesai}
 \begin{enumerate}[nosep]
-  \item T-OTA-02/06/07 belum diuji di papan dan laporan platform I5 belum diterima; laporan memakai data simulasi
-        (Bagian~\ref{sec:simulasi}).
   \item Mode \emph{live}: menunggu tipe sensor dan ADC dari dosen.
 \end{enumerate}
 
 \subsection{Hasil pemeriksaan pernyataan}
 \begin{enumerate}[nosep]
   \item Tenant \texttt{kel-07} dan \texttt{device\_id} \texttt{g07-b01}: tercantum di kontrak MQTT/OTA
-        v1.0 yang telah ditandatangani kelas 5A dan 5C, dan dipakai platform 5C selama uji I1--I4.
+        v1.0 yang telah ditandatangani kelas 5A dan 5C, dan dipakai platform 5C selama uji I1--I6.
   \item Anggaran papan (32 KB bobot, 8 KB penyangga, 10 ms) ditetapkan sebelum pelatihan. Papan
         teridentifikasi sebagai ESP32-S3 revisi v0.2 dengan flash 16 MB (\texttt{espflash board-info}).
         Pemakaian terukur berada di dalam anggaran: bobot \ukuranBobot{} byte, penyangga \penyangga{}
@@ -781,10 +840,10 @@ Bukti OTA lewat MQTT adalah I3 dan I4.
 % =====================================================================
 \section{Pernyataan Integritas}
 \begin{enumerate}
-  \item \textbf{Pembagian kerja sebenarnya:} Yusuf Febri Andrian mengerjakan firmware Rust, MQTT, OTA, serta uji I2--I4 dan I6; Mohammad Eka Jauhar Ismail mengerjakan pelatihan model Python, gambar gnuplot, dan laporan.
+  \item \textbf{Pembagian kerja sebenarnya:} Yusuf Febri Andrian mengerjakan firmware Rust, MQTT, OTA, serta uji I2--I6; Mohammad Eka Jauhar Ismail mengerjakan pelatihan model Python, gambar gnuplot, dan laporan.
         Penyusunan kode dan dokumen dibantu alat AI (Claude Code dan Gemini Pro); seluruh hasilnya
         diperiksa dan dijalankan oleh kelompok.
-  \item Kecuali data simulasi pada Bagian~\ref{sec:simulasi}, angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas
+  \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas
         sumber tercantum pada keterangan tabel, gambar, dan Tabel~\ref{tab:uji}.
   \item Pekerjaan yang belum selesai tercantum pada Bagian~\ref{sec:keterbatasan}.
   \item Arsip tidak memuat kredensial maupun kunci privat. Kata sandi WiFi dan MQTT disimpan di

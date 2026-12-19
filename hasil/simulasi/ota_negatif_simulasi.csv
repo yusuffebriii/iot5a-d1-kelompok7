@@ -1,5 +1,0 @@
-# Data simulasi berdasarkan perilaku firmware, tidak diukur di papan
-uji,skenario,urutan_status,alasan,slot_aktif_setelah,hasil
-T-OTA-02,SHA-256 firmware sengaja salah,OFFERED>DOWNLOADING>VERIFYING>FAILED>IDLE,hash_tidak_cocok,B (1.1.0),ditolak
-T-OTA-06,Tawaran versi 0.1.0 tanpa allow_downgrade,OFFERED>FAILED>IDLE,versi_turun,B (1.1.0),ditolak
-T-OTA-07,"50 potongan dikirim ganda, urutan diacak",OFFERED>DOWNLOADING>VERIFYING>READY_TO_BOOT>REBOOTING>SELF_TEST>CONFIRMED,kampanye_selesai,A (1.1.0),berhasil

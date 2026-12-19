@@ -13,6 +13,8 @@ test = false
 rahasia = []
 # Biner uji OTA: uji mandiri sengaja gagal supaya papan kembali ke firmware lama (T-OTA).
 failtest = []
+# Biner uji T-OTA-05: crash saat boot supaya bootloader kembali ke slot lama. JANGAN dipasang lewat USB.
+bootfail = []
 
 [[bin]]
 name = "simpul-p1"

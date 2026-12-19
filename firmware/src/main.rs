@@ -41,6 +41,9 @@ fn main() -> Result<(), EspError> {
         telemetri::FW_VERSION,
         telemetri::slot_aktif()
     );
+    if cfg!(feature = "bootfail") {
+        panic!("firmware bootfail: sengaja gagal sebelum uji mandiri (T-OTA-05)");
+    }
 
     cetak_replay();
 

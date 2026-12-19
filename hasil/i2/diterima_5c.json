@@ -1,0 +1,10 @@
+{
+  "sumber": "Basis data platform 5C, disampaikan 5C lewat chat 19-12-2026",
+  "boot": 567,
+  "jendela_uptime_s": [1152, 3031],
+  "inference": {"terbit": 1860, "diterima": 1860},
+  "health": {"terbit": 31, "diterima": 31},
+  "nomor_urut_msg_id": [1165, 3055],
+  "hilang": 0,
+  "kirim_ulang_qos1_terdeduplikasi": 2
+}
