@@ -1,0 +1,5 @@
+{
+ "sumber": "hitungan server OTA 5C, disampaikan lewat chat 19-12-2026",
+ "T-OTA-07": {"kampanye": "ota-20261219-07", "kiriman_rencana": 1198, "kiriman_nyata": "1139 sampai 1198 (counter tiap 50, terakhir 1101)", "ack": 1139, "seq_unik": 599, "ganda_di_ack": 540, "ditolak": 0, "hash_salah": 0, "putaran": 1},
+ "T-OTA-04": {"kampanye": "ota-20261219-04", "kiriman": 794, "putaran": 3, "ack": 584, "seq_unik": 584, "seq_tidak_sampai": "400-410"}
+}

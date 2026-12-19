@@ -102,7 +102,7 @@ tanpa pustaka tambahan.
 | I3, I4: OTA dan rollback | `hasil/ota/log_serial_I3_I4.log` |
 | I5: laporan otomatis platform 5C | `hasil/i5/laporan_platform_I5_20261217.pdf` |
 | I6: gangguan WiFi, daya, dan broker | `hasil/i6/ringkas_i6.json`, `hasil/i6/i6_per_menit.csv` |
-| T-OTA-02, 03, 05, 06, 07 | `hasil/ota/ringkas_ota_negatif.json`, `hasil/ota/log_serial_ota_negatif.log`, `hasil/ota/urutan_kirim_T-OTA-07.csv` (dari 5C) |
+| T-OTA-02, 03, 05, 06, 07 | `hasil/ota/ringkas_ota_negatif.json`, `hasil/ota/log_serial_ota_negatif.log`, `hasil/ota/urutan_kirim_T-OTA-07.csv` dan `hasil/ota/diterima_5c.json` (dari 5C) |
 | Bukti reproduktibilitas dua jalan (`T-VAL-04`) | `hasil/uji_reproduktibilitas.json` |
 
 ## 5. Status pekerjaan
