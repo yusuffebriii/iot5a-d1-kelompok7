@@ -157,6 +157,11 @@
     \fbox{\parbox[c][5cm][c]{0.75\textwidth}{\centering\small
       Gambar belum dibangkitkan.\\ Jalankan gnuplot lalu unggah \berkas{#1}.}}}}
 
+% ---------- Tangkapan layar: {lebar}{berkas} ----------
+\newcommand{\layar}[2]{%
+  \IfFileExists{#2}{\includegraphics[width=#1\textwidth]{#2}}{%
+    \fbox{\parbox[c][3cm][c]{#1\textwidth}{\centering\small Unggah \berkas{#2}.}}}}
+
 % =====================================================================
 \begin{document}
 
@@ -697,6 +702,28 @@ WiFi dan broker. Selama papan tanpa daya, tidak ada pesan yang dibuat.
 Rekaman broker 5C pukul 21:00:51--21:15:51 memuat 582 pesan inferensi dan 11 pesan \emph{health};
 seluruhnya tersimpan dan 0 ditolak.
 
+Gambar~\ref{gbr:layarienam} adalah tampilan perekam di laptop selama uji WiFi dan daya.
+Gambar~\ref{gbr:dasborienam} adalah dasbor 5C sesudah papan pulih. Lama daring di dasbor cocok dengan jam
+tersambung lagi pada Tabel~\ref{tab:ienam}, setelah selisih jam sekitar 20 detik diperhitungkan.
+
+\begin{figure}[htbp]
+\centering
+\layar{0.55}{gbr/layar_i6_terminal.jpg}
+\caption[Tangkapan layar perekam serial saat uji I6]{Tangkapan layar perekam serial saat uji I6, 19-12-2026:
+WiFi mati 21:03--21:06 dan daya dicabut 21:09--21:11. Jeda percobaan ulang WiFi naik dari 2 sampai 32 detik.}
+\label{gbr:layarienam}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\layar{0.95}{gbr/layar_i6_daya.jpg}\\[0.6em]
+\layar{0.95}{gbr/layar_i6_broker.jpg}
+\caption[Dasbor platform 5C sesudah gangguan]{Dasbor platform 5C sesudah gangguan. Atas: 21.13.14, papan daring
+1 menit 11 detik sejak daya kembali. Bawah: 21.20.54, papan daring 2 menit 6 detik sejak broker dimulai ulang.
+Baris \texttt{t07} adalah perangkat tiruan milik 5C yang tidak aktif.}
+\label{gbr:dasborienam}
+\end{figure}
+
 \subsection{Laporan otomatis platform 5C (I5)}\label{sec:ilima}
 Platform 5C membangkitkan laporan otomatis untuk 17-12-2026 pukul 15.00--17.00 UTC, yang mencakup
 jendela I2. Tabel~\ref{tab:ilima} merangkum bagian yang menyangkut papan kami.
@@ -773,7 +800,28 @@ T-OTA-04 juga dicoba ulang dua kali pada malam yang sama dan tidak selesai. Perc
 di 584/595 potongan saat tenggat habis; sambungan MQTT putus dua kali selama unduhan. Hitungan 5C juga
 584 potongan, dari 794 kiriman dalam 3 putaran, dan yang tidak pernah sampai adalah seq 400--410. Percobaan kedua terputus setelah lebih dari 400
 potongan karena tegangan USB turun (\emph{brownout}) dan papan mulai ulang. Firmware 1.1.1 tetap utuh pada
-kedua kejadian. Hasil lulus T-OTA-04 berasal dari uji I4.
+kedua kejadian. Hasil lulus T-OTA-04 berasal dari uji I4. Log kedua percobaan itu tampak pada
+Gambar~\ref{gbr:layarota}, sedangkan Gambar~\ref{gbr:serverota} menunjukkan uji T-OTA-02 dan T-OTA-05
+dari sisi server 5C.
+
+\begin{figure}[htbp]
+\centering
+\layar{0.95}{gbr/layar_ota02_dasbor.jpg}\\[0.6em]
+\layar{0.95}{gbr/layar_ota05_server.jpg}
+\caption[Uji OTA dari sisi server 5C]{Uji OTA dari sisi server 5C. Atas: T-OTA-02 sedang berjalan, 280 dari 595
+potongan, di bawahnya T-OTA-06 sudah tercatat gagal seperti yang diharapkan. Bawah: T-OTA-05, hasil
+\emph{rollback} dengan alasan \texttt{boot\_gagal\_watchdog}.}
+\label{gbr:serverota}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\layar{0.55}{gbr/layar_ota04_terminal.jpg}
+\caption[Tangkapan layar perekam serial saat T-OTA-04 diulang]{Tangkapan layar perekam serial saat T-OTA-04
+diulang, 19-12-2026. Percobaan pertama berhenti di 584/595; percobaan kedua baru mencapai 400/595 saat
+gambar diambil.}
+\label{gbr:layarota}
+\end{figure}
 
 % =====================================================================
 \section{Pengujian dan Bukti}\label{sec:bukti}
