@@ -1,0 +1,186 @@
+% =====================================================================
+%  Cara menjalankan D1 (kelas 5A, kelompok 7). Berkas terpisah dari laporan.
+%  Di Overleaf: buka berkas ini, lalu klik Recompile.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{mathptmx}\usepackage[scaled=0.90]{helvet}\usepackage{courier}
+\usepackage{textcomp}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs,tabularx,array,float}
+\usepackage[table]{xcolor}\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{url}\usepackage[colorlinks,urlcolor=blue,linkcolor=black]{hyperref}
+
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\DeclareUrlCommand\berkas{\urlstyle{tt}}
+% Kotak abu-abu = perintah yang diketik. Satu baris = satu perintah. Perintah pendek ada di berkas .cmd di folder proyek.
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,upquote=true,
+  backgroundcolor=\color{gray!12},frame=single,rulecolor=\color{gray!50},
+  aboveskip=0.5em,belowskip=0.5em,showstringspaces=false}
+
+\begin{document}
+\begin{center}
+{\Large\textbf{Cara Menjalankan: Telemetri, OTA, Kirim, dan Terima}}\\[0.3em]
+Tugas D1, Kelas 5A, Kelompok 7
+\end{center}
+
+\section{Tautan dan tempat menjalankan}
+\begin{tabularx}{\textwidth}{L{4.2cm}Y}
+\toprule
+Untuk apa & Tautan atau alamat \\
+\midrule
+Melihat data yang diterima (dasbor 5C) & \url{https://e-nose-kopi-production.up.railway.app/} \\
+Kode proyek (GitHub) & \url{https://github.com/yusuffebriii/iot5a-d1-kelompok7} \\
+Alamat broker MQTT 5C & \berkas{caboose.proxy.rlwy.net}, port \texttt{13537} (bukan halaman web) \\
+Unduh VS Code & \url{https://code.visualstudio.com/Download} \\
+Data D1 (UCI) & \url{https://archive.ics.uci.edu/dataset/308/gas+sensor+array+under+flow+modulation} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5em}
+\begin{tabularx}{\textwidth}{L{4.2cm}L{4.6cm}Y}
+\toprule
+Kegiatan & Dijalankan di & Siapa \\
+\midrule
+Mengirim data & Papan ESP32-S3, otomatis & 5A \\
+Melihat pengiriman & Terminal VS Code atau PowerShell & 5A \\
+Melihat penerimaan & Browser, dasbor 5C & 5A dan 5C \\
+Mengirim firmware OTA & Dasbor atau server 5C & 5C (perlu token admin) \\
+Menerima firmware OTA & Papan, dilihat di terminal & 5A \\
+\bottomrule
+\end{tabularx}
+
+\section{Persiapan}
+\begin{enumerate}[nosep]
+  \item Nyalakan hotspot HP (2,4~GHz) yang sudah disimpan di papan.
+  \item Colok papan ke laptop lewat port USB berlabel \textbf{COM} atau \textbf{UART}.
+  \item Buka terminal. Pilih salah satu; perintahnya sama:
+  \begin{itemize}[nosep]
+    \item \textbf{VS Code:} \emph{File} $\to$ \emph{Open Folder} $\to$ \berkas{F:\iot5a}, lalu \emph{Terminal} $\to$
+          \emph{New Terminal}.
+    \item \textbf{PowerShell:} buka folder \berkas{F:\iot5a} di File Explorer, klik kolom alamat, ketik
+          \texttt{powershell}, tekan Enter.
+  \end{itemize}
+  \item Pastikan terminal berada di folder proyek:
+\end{enumerate}
+\begin{lstlisting}
+cd F:\iot5a
+\end{lstlisting}
+Cek nomor port papan:
+\begin{lstlisting}
+.\port
+\end{lstlisting}
+Biasanya muncul \texttt{COM4}. Bila nomornya lain, misalnya \texttt{COM5}, tambahkan \texttt{-Port COM5} di akhir
+perintah, contohnya \texttt{.\textbackslash telemetri -Port COM5} (ketik sendiri, pakai spasi). Bila tidak muncul apa-apa, papan belum terbaca: ganti kabel atau port USB.
+
+\section{Uji telemetri: mengirim dan menerima}
+\subsection{Mengirim (papan ke broker 5C)}
+Papan mengirim sendiri begitu mendapat daya dan WiFi. Perintah ini hanya menampilkan dan merekam prosesnya:
+\begin{lstlisting}
+.\telemetri
+\end{lstlisting}
+Tunggu sampai muncul \texttt{WiFi tersambung} dan \texttt{MQTT tersambung}. Setiap menit muncul satu baris
+\texttt{HITUNG}, contohnya:
+\begin{lstlisting}
+HITUNG uptime_s=2061 inference=2006/2000/10 raw=0/0/0 health=34/34/0 ...
+\end{lstlisting}
+Tiga angka itu berarti \textbf{dikirim / dikonfirmasi broker / gagal}. Berhasil bila angka kedua terus naik.
+Tekan \textbf{Ctrl+C} untuk berhenti merekam; papan tetap mengirim selama tercolok.
+Rekaman tersimpan di \berkas{hasil\demo}.
+
+\subsection{Menerima (dasbor 5C)}
+Buka \url{https://e-nose-kopi-production.up.railway.app/}, lalu periksa menu berikut:
+
+\begin{tabularx}{\textwidth}{L{2.6cm}Y}
+\toprule
+Menu & Yang dilihat \\
+\midrule
+Perangkat & \texttt{g07-b01} berstatus \textbf{Daring}, dan \emph{Terakhir terlihat} menunjukkan jam sekarang \\
+Inferensi & pilih \texttt{g07-b01} dan 15 menit; hasil tebakan baru muncul setiap detik \\
+Penerimaan & jumlah Masuk dan Diterima naik, Ditolak 0 \\
+Alarm & peringatan dari papan, misalnya setelah sambungan sempat putus \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Merekam uji I2 penuh (33 menit)}
+Hanya bila uji resmi harus diulang, karena perintah ini \textbf{menimpa} bukti lama di \berkas{hasil\i2}.
+Ketik sendiri, jangan disalin dari PDF, karena spasinya bisa hilang:
+\begin{lstlisting}
+powershell -ExecutionPolicy Bypass -File tools\rekam_i2.ps1
+\end{lstlisting}
+
+\section{Uji OTA: menerima firmware dari 5C}
+Firmware dikirim oleh 5C. Tugas kita menyiapkan papan dan menunjukkan prosesnya.
+\begin{enumerate}
+  \item Pasang firmware awal 1.1.1 lewat USB. Tunggu sampai muncul tulisan \texttt{SHA-256}:
+\begin{lstlisting}
+.\pasang
+\end{lstlisting}
+  \item Mulai merekam:
+\begin{lstlisting}
+.\ota
+\end{lstlisting}
+  \item Setelah \texttt{MQTT tersambung} muncul, minta 5C memulai kampanye. Contoh pesannya: ``Papan siap di 1.1.1,
+        tolong kirim 1.2.1.''
+  \item Lihat hasilnya di terminal, dan di dasbor 5C menu \textbf{OTA}.
+\end{enumerate}
+
+\begin{tabularx}{\textwidth}{L{4.6cm}Y}
+\toprule
+Yang dikirim 5C & Urutan yang benar di terminal \\
+\midrule
+1.2.1 (pembaruan normal) & DOWNLOADING, VERIFYING, READY\_TO\_BOOT, REBOOTING, SELF\_TEST, \textbf{CONFIRMED} \\
+1.2.0-failtest (sengaja gagal) & sama sampai SELF\_TEST, lalu \textbf{ROLLED\_BACK}, kembali ke versi lama \\
+0.1.0 tanpa izin turun versi & \textbf{FAILED} (\texttt{versi\_turun}), versi tidak berubah \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5em}
+Jangan cabut papan atau matikan hotspot selama OTA. Unduhan sekitar 600 potongan biasanya perlu 1,5 sampai 2 menit.
+Uji 1.2.0-failtest harus dilakukan \textbf{sebelum} 1.2.1. Kalau papan sudah di 1.2.1, ulangi langkah 1.
+
+\section{Uji gangguan (I6)}
+Biarkan perekam di Bagian 3.1 tetap berjalan, lalu:
+\begin{itemize}[nosep]
+  \item \textbf{WiFi:} matikan hotspot sekitar 1 menit, nyalakan lagi. Papan tersambung sendiri; jeda percobaannya
+        bisa sampai 32 detik.
+  \item \textbf{Daya:} cabut USB papan, colok lagi. Perekam melanjutkan sendiri.
+  \item \textbf{Broker:} minta 5C memulai ulang brokernya.
+\end{itemize}
+
+\section{Kalau bermasalah}
+\begin{tabularx}{\textwidth}{L{5.4cm}Y}
+\toprule
+Yang terjadi & Yang dilakukan \\
+\midrule
+\emph{is not recognized} & Pastikan terminal di \berkas{F:/iot5a}, dan perintah diawali titik dan garis miring terbalik: \texttt{.\textbackslash telemetri} \\
+Port belum bisa dibuka & Tutup Serial Monitor, Arduino IDE, atau terminal lain yang membaca papan \\
+Gagal mengisi papan & Tahan \textbf{BOOT}, tekan \textbf{RST}, lepas BOOT, ulangi perintahnya \\
+WiFi gagal tersambung & Pastikan hotspot 2,4~GHz dan nama serta sandinya sama dengan yang disimpan \\
+Papan sering mulai ulang & Daya USB kurang; ganti kabel atau port USB \\
+Dasbor tidak terbuka & Server 5C mati; hubungi 5C \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5em}
+\textbf{Ganti WiFi atau sandi broker.} Isi berkas \berkas{firmware\rahasia.toml} di laptop sendiri, simpan, lalu
+jalankan perintah di bawah. Perintah ini juga memasang lagi firmware 1.1.1. Jangan kirim atau unggah berkas itu.
+\begin{lstlisting}
+.\wifi
+\end{lstlisting}
+
+\textbf{Tanpa papan.} Pesan tiruan bisa dikirim dari laptop. Pakai hanya saat papan tidak menyala, karena pesan ini
+memakai nama \texttt{g07-b01} dan mengubah statusnya di dasbor menjadi luring. Di dasbor, centang ``tampilkan data sintetis''
+untuk melihatnya. Ini bukan data dari papan.
+Ketik sendiri, jangan disalin dari PDF:
+\begin{lstlisting}
+.venv\Scripts\python tools\penerbit_tiruan.py --kirim --jumlah 5
+\end{lstlisting}
+
+\end{document}
