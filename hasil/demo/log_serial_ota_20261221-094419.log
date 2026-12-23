@@ -1,0 +1,5 @@
+2026-12-21 09:44:19.674 ## Uji ota papan g07-b01 mulai, rencana 60 menit, zona waktu 07:00:00
+2026-12-21 09:44:21.044 ## COM4 dibuka
+2026-12-21 09:44:22.923 I (33278) simpul_p1::jaringan: Jam sudah sinkron (SNTP)
+2026-12-21 09:44:51.031 HITUNG uptime_s=60 inference=55/55/1 raw=0/0/0 health=1/1/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-21 09:45:07.304 ## Perekaman selesai

@@ -1,0 +1,27 @@
+2026-12-21 13:45:55.431 ## Uji ota papan g07-b01 mulai, rencana 60 menit, zona waktu 07:00:00
+2026-12-21 13:45:56.970 ## COM4 dibuka
+2026-12-21 13:46:15.413 I (33650) simpul_p1::jaringan: Jam sudah sinkron (SNTP)
+2026-12-21 13:46:43.156 HITUNG uptime_s=60 inference=55/54/1 raw=0/0/0 health=1/1/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-21 13:47:22.412 W (100590) simpul_p1::ota: OTA: manifes ota-20261221-07 ditolak (versi_turun)
+2026-12-21 13:47:22.412 I (100590) simpul_p1::ota: OTA: IDLE > FAILED (versi_turun)
+2026-12-21 13:47:22.412 I (100590) simpul_p1::ota: OTA: FAILED > IDLE (kampanye_dibatalkan)
+2026-12-21 13:47:43.841 HITUNG uptime_s=121 inference=115/115/1 raw=0/0/0 health=2/2/0 alarm=0/0/0 online=1/1/0 status=3/3/0 ack=0/0/0
+2026-12-21 13:48:44.449 HITUNG uptime_s=182 inference=175/175/1 raw=0/0/0 health=3/3/0 alarm=0/0/0 online=1/1/0 status=3/3/0 ack=0/0/0
+2026-12-21 13:49:15.039 I (213230) simpul_p1::ota: OTA: IDLE > OFFERED
+2026-12-21 13:49:19.483 I (217650) simpul_p1::ota: OTA: kampanye ota-20261221-08, versi 1.2.0-failtest, 1218096 byte dalam 595 potongan ke ota_1
+2026-12-21 13:49:19.483 I (217660) simpul_p1::ota: OTA: OFFERED > DOWNLOADING
+2026-12-21 13:49:40.659 I (238860) simpul_p1::ota: OTA: 100/595 potongan diterima
+2026-12-21 13:49:44.697 HITUNG uptime_s=242 inference=231/231/1 raw=0/0/0 health=4/4/0 alarm=0/0/0 online=1/1/0 status=5/5/0 ack=121/119/0
+2026-12-21 13:50:00.522 I (258740) simpul_p1::ota: OTA: 200/595 potongan diterima
+2026-12-21 13:50:20.454 I (278690) simpul_p1::ota: OTA: 300/595 potongan diterima
+2026-12-21 13:50:40.507 I (298720) simpul_p1::ota: OTA: 400/595 potongan diterima
+2026-12-21 13:50:45.433 HITUNG uptime_s=303 inference=291/291/1 raw=0/0/0 health=5/5/0 alarm=0/0/0 online=1/1/0 status=5/5/0 ack=424/422/0
+2026-12-21 13:51:01.136 I (319340) simpul_p1::ota: OTA: 500/595 potongan diterima
+2026-12-21 13:51:19.597 I (337790) simpul_p1::ota: OTA: 595/595 potongan diterima
+2026-12-21 13:51:19.597 I (337800) simpul_p1::ota: OTA: DOWNLOADING > VERIFYING
+2026-12-21 13:51:19.818 W (337990) simpul_p1::ota: OTA: SHA-256 firmware tidak cocok dengan manifes
+2026-12-21 13:51:19.818 I (337990) simpul_p1::ota: OTA: VERIFYING > FAILED (hash_tidak_cocok)
+2026-12-21 13:51:19.818 I (337990) simpul_p1::ota: OTA: FAILED > IDLE (kampanye_dibatalkan)
+2026-12-21 13:51:46.087 HITUNG uptime_s=363 inference=351/351/1 raw=0/0/0 health=6/6/0 alarm=0/0/0 online=1/1/0 status=8/8/0 ack=595/595/0
+2026-12-21 13:52:46.709 HITUNG uptime_s=424 inference=411/411/1 raw=0/0/0 health=7/7/0 alarm=0/0/0 online=1/1/0 status=8/8/0 ack=595/595/0
+2026-12-21 13:53:41.967 ## Perekaman selesai

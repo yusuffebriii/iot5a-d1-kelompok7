@@ -1,0 +1,521 @@
+2026-12-21 11:54:25.388 ## Uji ota papan g07-b01 mulai, rencana 60 menit, zona waktu 07:00:00
+2026-12-21 11:54:26.734 ## COM4 dibuka
+2026-12-21 11:54:28.480 I (11201) simpul_p1::ota: OTA: IDLE > OFFERED
+2026-12-21 11:54:29.969 E BOD: Brownout detector was triggered
+2026-12-21 11:54:29.969 ESP-ROM:esp32s3-20210327
+2026-12-21 11:54:29.969 Build:Mar 27 2021
+2026-12-21 11:54:29.969 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:54:29.969 Saved PC:0x40376ab5
+2026-12-21 11:54:29.969 invalid header: 0xffffff7f
+2026-12-21 11:54:29.969 invalid header: 0xffffff7f
+2026-12-21 11:54:29.969 invalid header: 0xffffff7f
+2026-12-21 11:54:29.969 invalid header: 0xffffff7f
+2026-12-21 11:54:29.969 invalid header: 0xffffff7f
+2026-12-21 11:54:29.969 invalid header: 0xffffff7f
+2026-12-21 11:54:29.969 SPIWP:0xee
+2026-12-21 11:54:29.969 mode:DIO, clock div:2
+2026-12-21 11:54:29.969 load:0x3fce2820,len:0x14f0
+2026-12-21 11:54:29.969 load:0x403c8700,len:0xd24
+2026-12-21 11:54:29.969 load:0x403cb700,len:0x2f44
+2026-12-21 11:54:29.969 entry 0x403c8924
+2026-12-21 11:54:29.969 I (46) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:54:29.969 I (46) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:54:29.969 I (46) boot: Multicore bootloader
+2026-12-21 11:54:29.969 I (46) boot: chip revision: v0.2
+2026-12-21 11:54:29.969 I (49) boot: efuse block revision: v1.4
+2026-12-21 11:54:29.969 I (53) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:54:29.969 I (56) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:54:29.969 I (60) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:54:29.969 I (64) boot: Enabling RNG early entropy source...
+2026-12-21 11:54:29.969 I (69) boot: Partition Table:
+2026-12-21 11:54:29.969 I (71) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:54:29.969 I (77) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:54:30.097 I (84) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:54:30.097 I (91) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:54:30.097 I (97) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:54:30.097 I (104) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:54:30.097 I (110) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:54:30.097 I (117) boot: End of partition table
+2026-12-21 11:54:30.097 I (120) esp_image: segment 0: paddr=00020020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:54:30.097 I (180) esp_image: segment 1: paddr=00052f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:54:30.097 I (186) esp_image: segment 2: paddr=00058328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:54:30.097 I (196) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:54:30.322 I (425) esp_image: segment 4: paddr=0013e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:54:30.322 I (441) esp_image: segment 5: paddr=0014b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:54:30.322 I (450) boot: Loaded app from partition at offset 0x20000
+2026-12-21 11:54:30.434 I (450) boot: Disabling RNG early entropy source...
+2026-12-21 11:54:30.434 I (460) cpu_start: Multicore app
+2026-12-21 11:54:30.434 I (469) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:54:30.434 I (470) cpu_start: Pro cpu start user code
+2026-12-21 11:54:30.434 I (470) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:54:30.434 I (471) app_init: Application information:
+2026-12-21 11:54:30.434 I (475) app_init: Project name:     libespidf
+2026-12-21 11:54:30.434 I (479) app_init: App version:      dd1f612-dirty
+2026-12-21 11:54:30.434 I (484) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:54:30.434 I (489) app_init: ELF file SHA256:  ef65e58a7...
+2026-12-21 11:54:30.434 I (493) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:54:30.434 I (497) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:54:30.434 I (501) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:54:30.434 I (505) efuse_init: Chip rev:         v0.2
+2026-12-21 11:54:30.434 I (509) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:54:30.434 I (515) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:54:30.434 I (520) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:54:30.434 I (525) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:54:30.434 I (530) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:54:30.434 I (537) spi_flash: detected chip: generic
+2026-12-21 11:54:30.434 I (539) spi_flash: flash io: dio
+2026-12-21 11:54:30.434 W (543) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:54:30.545 I (552) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:54:30.545 I (559) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:54:30.545 I (566) main_task: Started on CPU0
+2026-12-21 11:54:30.545 I (586) main_task: Calling app_main()
+2026-12-21 11:54:30.545 I (616) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:54:30.545 I (616) simpul_p1: g07-b01 fw 1.1.1 slot A boot ke-2681
+2026-12-21 11:54:30.545 ===MULAI_REPLAY===
+2026-12-21 11:54:30.545 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:54:30.545 167,day-4-afternoon,ace-0.3,ace-0.3,1,1446,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:54:30.545 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:54:30.672 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:54:30.672 171,day-4-afternoon,ace-0.1,ace-0.1,1,787,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:54:30.672 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:54:30.672 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:54:30.672 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:54:30.672 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:54:30.672 ===SELESAI_REPLAY===
+2026-12-21 11:54:30.672 I (746) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:54:30.672 I (746) pp: pp rom version: e7ae62f
+2026-12-21 11:54:30.672 I (746) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:54:30.672 I (756) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:54:30.784 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":760,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"1970-01-01T00:00:12Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:54:30.784 I (766) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:54:30.784 I (816) wifi:wifi firmware version: b9f67df
+2026-12-21 11:54:30.784 I (816) wifi:wifi certification version: v7.0
+2026-12-21 11:54:30.784 I (826) wifi:config NVS flash: disabled
+2026-12-21 11:54:30.784 I (826) wifi:config nano formatting: disabled
+2026-12-21 11:54:30.784 I (826) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:54:30.784 I (836) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:54:30.784 I (836) wifi:Init management short buffer num: 32
+2026-12-21 11:54:30.784 I (846) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:54:30.784 I (846) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:54:30.784 I (856) wifi:Init static rx buffer size: 1600
+2026-12-21 11:54:30.784 I (856) wifi:Init static rx buffer num: 10
+2026-12-21 11:54:30.784 I (856) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:54:30.784 I (866) wifi_init: rx ba win: 6
+2026-12-21 11:54:30.784 I (866) wifi_init: accept mbox: 6
+2026-12-21 11:54:30.784 I (866) wifi_init: tcpip mbox: 32
+2026-12-21 11:54:30.784 I (876) wifi_init: udp mbox: 6
+2026-12-21 11:54:30.784 I (876) wifi_init: tcp mbox: 6
+2026-12-21 11:54:30.784 I (876) wifi_init: tcp tx win: 5760
+2026-12-21 11:54:30.784 I (886) wifi_init: tcp rx win: 5760
+2026-12-21 11:54:30.784 I (886) wifi_init: tcp mss: 1440
+2026-12-21 11:54:30.784 I (886) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:54:30.784 I (886) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:54:30.784 I (896) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:54:30.897 I (956) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:54:30.897 I (956) wifi:enable tsf
+2026-12-21 11:54:30.897 I (956) esp_idf_svc::sntp: Initializing
+2026-12-21 11:54:30.897 I (956) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:54:31.795 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":821,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000002","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"1970-01-01T00:00:13Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":1227}
+2026-12-21 11:54:32.804 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1-eth-0.3","label_idx":2,"latensi_inferensi_us":773,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000003","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.003396,0.820418,0.003766,0.0,0.000567,0.0,0.000851,0.0,0.0,0.121777,0.049225],"sumber_cuplikan":"D1:day-4-afternoon:exp169","synthetic":false,"ts":"1970-01-01T00:00:14Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":2237}
+2026-12-21 11:54:33.364 I (3436) wifi:state: init -> auth (0xb0)
+2026-12-21 11:54:33.364 I (3446) wifi:state: auth -> assoc (0x0)
+2026-12-21 11:54:33.364 I (3466) wifi:state: assoc -> run (0x10)
+2026-12-21 11:54:33.476 I (3486) wifi:security: WPA2-PSK, phy: bgn, rssi: -20, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-12-21 11:54:33.476 I (3496) wifi:pm start, type: 1
+2026-12-21 11:54:33.476 I (3496) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-12-21 11:54:33.476 I (3506) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+2026-12-21 11:54:33.476 I (3536) wifi:<ba-add>idx:0 (ifx:0, 0e:c7:61:65:82:e7), tid:0, ssn:0, winSize:64
+2026-12-21 11:54:33.476 I (3536) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+2026-12-21 11:54:33.476 I (3546) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+2026-12-21 11:54:33.811 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1","label_idx":0,"latensi_inferensi_us":813,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000004","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.538941,0.452483,8e-6,0.0,0.00835,0.000018,5e-6,1e-6,0.000013,0.000157,0.000023,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp171","synthetic":false,"ts":"1970-01-01T00:00:15Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":3247}
+2026-12-21 11:54:34.485 I (4566) esp_netif_handlers: sta ip: 10.181.29.91, mask: 255.255.255.0, gw: 10.181.29.209
+2026-12-21 11:54:34.485 I (4566) simpul_p1::jaringan: WiFi tersambung, sinyal -20 dBm
+2026-12-21 11:54:34.709 I (4806) simpul_p1::jaringan: Klien MQTT dimulai ke caboose.proxy.rlwy.net:13537 (tanpa TLS)
+2026-12-21 11:54:34.821 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":797,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000006","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.009977,0.000037,0.0,0.000125,0.124385,0.863813,0.0,0.0,0.0,0.001663],"sumber_cuplikan":"D1:day-4-afternoon:exp172","synthetic":false,"ts":"1970-01-01T00:00:16Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":4270}
+2026-12-21 11:54:34.821 I (4886) simpul_p1::jaringan: Jam sudah sinkron (SNTP)
+2026-12-21 11:54:34.821 I (4926) simpul_p1::jaringan: MQTT tersambung ke broker
+2026-12-21 11:54:35.828 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":774,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000007","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,9e-6,0.000479,0.001,3e-6,0.112539,0.158885,0.726022,0.0,0.0,0.0,0.001064],"sumber_cuplikan":"D1:day-4-afternoon:exp178","synthetic":false,"ts":"2026-12-21T04:54:58Z","ts_sync":true,"tugas":"klasifikasi","uptime_ms":5277}
+2026-12-21 11:54:35.828 I (5866) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-21 11:54:35.828 I (5866) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-21 11:54:35.828 I (5876) simpul_p1::ota: OTA: IDLE > IDLE
+2026-12-21 11:54:36.840 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":787,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000011","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.000052,0.00001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.999938],"sumber_cuplikan":"D1:day-4-afternoon:exp179","synthetic":false,"ts":"2026-12-21T04:54:59Z","ts_sync":true,"tugas":"klasifikasi","uptime_ms":6287}
+2026-12-21 11:54:37.850 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":778,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002681-000000012","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.031518,0.00004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.968442],"sumber_cuplikan":"D1:day-4-afternoon:exp181","synthetic":false,"ts":"2026-12-21T04:55:00Z","ts_sync":true,"tugas":"klasifikasi","uptime_ms":7297}
+2026-12-21 11:54:37.850 ===SELESAI_SIKLUS_PESAN===
+2026-12-21 11:55:01.980 E BOD: Brownout detector was triggered
+2026-12-21 11:55:01.980 ESP-ROM:esp32s3-20210327
+2026-12-21 11:55:01.980 Build:Mar 27 2021
+2026-12-21 11:55:01.980 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:55:01.980 Saved PC:0x40376ab5
+2026-12-21 11:55:01.980 SPIWP:0xee
+2026-12-21 11:55:01.980 mode:DIO, clock div:2
+2026-12-21 11:55:01.980 load:0x3fce2820,len:0x14f0
+2026-12-21 11:55:01.980 load:0x403c8700,len:0xd24
+2026-12-21 11:55:01.980 load:0x403cb700,len:0x2f44
+2026-12-21 11:55:01.980 entry 0x403c8924
+2026-12-21 11:55:02.091 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:55:02.091 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:55:02.091 I (31) boot: Multicore bootloader
+2026-12-21 11:55:02.091 I (32) boot: chip revision: v0.2
+2026-12-21 11:55:02.091 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:55:02.091 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:55:02.091 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:55:02.091 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:55:02.091 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:55:02.091 I (54) boot: Partition Table:
+2026-12-21 11:55:02.091 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:55:02.091 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:55:02.091 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:55:02.091 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:55:02.091 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:55:02.091 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:55:02.091 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:55:02.091 I (102) boot: End of partition table
+2026-12-21 11:55:02.091 I (106) esp_image: segment 0: paddr=00020020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:55:02.204 I (165) esp_image: segment 1: paddr=00052f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:55:02.204 I (172) esp_image: segment 2: paddr=00058328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:55:02.204 I (182) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:55:02.426 I (411) esp_image: segment 4: paddr=0013e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:55:02.426 I (427) esp_image: segment 5: paddr=0014b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:55:02.426 I (435) boot: Loaded app from partition at offset 0x20000
+2026-12-21 11:55:02.426 I (435) boot: Disabling RNG early entropy source...
+2026-12-21 11:55:02.426 I (446) cpu_start: Multicore app
+2026-12-21 11:55:02.426 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:55:02.426 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:55:02.426 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:55:02.426 I (457) app_init: Application information:
+2026-12-21 11:55:02.426 I (460) app_init: Project name:     libespidf
+2026-12-21 11:55:02.537 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:55:02.537 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:55:02.537 I (474) app_init: ELF file SHA256:  ef65e58a7...
+2026-12-21 11:55:02.537 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:55:02.537 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:55:02.537 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:55:02.537 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:55:02.537 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:55:02.537 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:55:02.537 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:55:02.537 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:55:02.537 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:55:02.537 I (523) spi_flash: detected chip: generic
+2026-12-21 11:55:02.537 I (525) spi_flash: flash io: dio
+2026-12-21 11:55:02.537 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:55:02.537 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:55:02.537 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:55:02.537 I (551) main_task: Started on CPU0
+2026-12-21 11:55:02.537 I (571) main_task: Calling app_main()
+2026-12-21 11:55:02.650 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:55:02.650 I (601) simpul_p1: g07-b01 fw 1.1.1 slot A boot ke-2682
+2026-12-21 11:55:02.650 ===MULAI_REPLAY===
+2026-12-21 11:55:02.650 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:55:02.650 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:55:02.650 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:55:02.650 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:55:02.650 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:55:02.650 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,784,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:55:02.761 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:55:02.761 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:55:02.761 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:55:02.761 ===SELESAI_REPLAY===
+2026-12-21 11:55:02.761 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:55:02.761 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:55:02.761 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:55:02.761 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:55:02.761 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":760,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:55:25Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:55:02.761 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:55:02.873 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:55:02.873 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:55:02.873 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:55:02.873 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:55:02.873 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:55:02.873 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:55:02.873 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:55:02.873 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:55:02.873 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:55:02.873 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:55:02.873 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:55:02.873 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:55:02.873 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:55:02.873 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:55:02.873 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:55:02.873 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:55:02.873 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:55:02.873 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:55:02.873 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:55:02.873 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:55:02.873 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:55:02.873 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:55:02.873 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:55:02.986 I (941) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:55:02.986 I (941) wifi:enable tsf
+2026-12-21 11:55:02.986 I (941) esp_idf_svc::sntp: Initializing
+2026-12-21 11:55:02.986 I (941) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:55:03.770 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":827,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000002","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"2026-12-21T04:55:26Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":1227}
+2026-12-21 11:55:04.782 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1-eth-0.3","label_idx":2,"latensi_inferensi_us":773,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000003","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.003396,0.820418,0.003766,0.0,0.000567,0.0,0.000851,0.0,0.0,0.121777,0.049225],"sumber_cuplikan":"D1:day-4-afternoon:exp169","synthetic":false,"ts":"2026-12-21T04:55:27Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":2237}
+2026-12-21 11:55:05.455 I (3421) wifi:state: init -> auth (0xb0)
+2026-12-21 11:55:05.455 I (3431) wifi:state: auth -> assoc (0x0)
+2026-12-21 11:55:05.455 I (3451) wifi:state: assoc -> run (0x10)
+2026-12-21 11:55:05.566 I (3501) wifi:security: WPA2-PSK, phy: bgn, rssi: -24, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-12-21 11:55:05.566 I (3501) wifi:pm start, type: 1
+2026-12-21 11:55:05.566 I (3511) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-12-21 11:55:05.566 I (3511) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+2026-12-21 11:55:05.566 I (3521) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+2026-12-21 11:55:05.566 I (3531) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+2026-12-21 11:55:05.566 I (3541) wifi:<ba-add>idx:0 (ifx:0, 0e:c7:61:65:82:e7), tid:0, ssn:0, winSize:64
+2026-12-21 11:55:05.791 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1","label_idx":0,"latensi_inferensi_us":811,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000004","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.538941,0.452483,8e-6,0.0,0.00835,0.000018,5e-6,1e-6,0.000013,0.000157,0.000023,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp171","synthetic":false,"ts":"2026-12-21T04:55:28Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":3247}
+2026-12-21 11:55:06.577 I (4601) esp_netif_handlers: sta ip: 10.181.29.91, mask: 255.255.255.0, gw: 10.181.29.209
+2026-12-21 11:55:06.577 I (4601) simpul_p1::jaringan: WiFi tersambung, sinyal -22 dBm
+2026-12-21 11:55:06.801 I (4781) simpul_p1::jaringan: Klien MQTT dimulai ke caboose.proxy.rlwy.net:13537 (tanpa TLS)
+2026-12-21 11:55:06.801 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":801,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000006","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.009977,0.000037,0.0,0.000125,0.124385,0.863813,0.0,0.0,0.0,0.001663],"sumber_cuplikan":"D1:day-4-afternoon:exp172","synthetic":false,"ts":"2026-12-21T04:55:29Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":4266}
+2026-12-21 11:55:06.914 I (4951) simpul_p1::jaringan: MQTT tersambung ke broker
+2026-12-21 11:55:07.809 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":775,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000007","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,9e-6,0.000479,0.001,3e-6,0.112539,0.158885,0.726022,0.0,0.0,0.0,0.001064],"sumber_cuplikan":"D1:day-4-afternoon:exp178","synthetic":false,"ts":"2026-12-21T04:55:30Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":5267}
+2026-12-21 11:55:07.809 I (5841) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-21 11:55:07.809 I (5841) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-21 11:55:07.809 I (5851) simpul_p1::ota: OTA: IDLE > IDLE
+2026-12-21 11:55:08.816 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":783,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000011","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.000052,0.00001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.999938],"sumber_cuplikan":"D1:day-4-afternoon:exp179","synthetic":false,"ts":"2026-12-21T04:55:31Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":6277}
+2026-12-21 11:55:09.824 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":779,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002682-000000012","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.031518,0.00004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.968442],"sumber_cuplikan":"D1:day-4-afternoon:exp181","synthetic":false,"ts":"2026-12-21T04:55:32Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":7287}
+2026-12-21 11:55:09.824 ===SELESAI_SIKLUS_PESAN===
+2026-12-21 11:56:03.302 HITUNG uptime_s=60 inference=55/54/1 raw=0/0/0 health=1/1/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-21 11:56:18.701 I (76691) simpul_p1::jaringan: Jam sudah sinkron (SNTP)
+2026-12-21 11:57:03.975 HITUNG uptime_s=121 inference=115/114/1 raw=0/0/0 health=2/2/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-21 11:58:04.549 HITUNG uptime_s=182 inference=175/174/1 raw=0/0/0 health=3/3/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-21 11:59:05.243 HITUNG uptime_s=242 inference=235/235/1 raw=0/0/0 health=4/4/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-21 11:59:51.201 I (289221) simpul_p1::ota: OTA: IDLE > OFFERED
+2026-12-21 11:59:52.884 I (290871) simpul_p1::ota: OTA: kampanye ota-20261221-04, versi 1.2.2-bootfail, 427120 byte dalam 209 potongan ke ota_1
+2026-12-21 11:59:52.884 I (290881) simpul_p1::ota: OTA: OFFERED > DOWNLOADING
+2026-12-21 12:00:06.002 HITUNG uptime_s=303 inference=294/294/1 raw=0/0/0 health=5/5/0 alarm=0/0/0 online=1/1/0 status=3/3/0 ack=59/58/0
+2026-12-21 12:00:14.970 I (312991) simpul_p1::ota: OTA: 100/209 potongan diterima
+2026-12-21 12:00:34.248 I (332301) simpul_p1::ota: OTA: 200/209 potongan diterima
+2026-12-21 12:00:36.040 I (334081) simpul_p1::ota: OTA: 209/209 potongan diterima
+2026-12-21 12:00:36.040 I (334081) simpul_p1::ota: OTA: DOWNLOADING > VERIFYING
+2026-12-21 12:00:36.152 I (334151) esp_image: segment 0: paddr=00420020 vaddr=3c050020 size=13050h ( 77904) map
+2026-12-21 12:00:36.152 I (334171) esp_image: segment 1: paddr=00433078 vaddr=3fc91600 size=03568h ( 13672)
+2026-12-21 12:00:36.152 I (334171) esp_image: segment 2: paddr=004365e8 vaddr=40374000 size=09a30h ( 39472)
+2026-12-21 12:00:36.152 I (334181) esp_image: segment 3: paddr=00440020 vaddr=42000020 size=4492ch (280876) map
+2026-12-21 12:00:36.263 I (334231) esp_image: segment 4: paddr=00484954 vaddr=4037da30 size=03ac4h ( 15044)
+2026-12-21 12:00:36.263 I (334241) esp_image: segment 5: paddr=00488420 vaddr=50000000 size=00020h (    32)
+2026-12-21 12:00:36.263 I (334241) esp_image: segment 0: paddr=00420020 vaddr=3c050020 size=13050h ( 77904) map
+2026-12-21 12:00:36.263 I (334261) esp_image: segment 1: paddr=00433078 vaddr=3fc91600 size=03568h ( 13672)
+2026-12-21 12:00:36.263 I (334261) esp_image: segment 2: paddr=004365e8 vaddr=40374000 size=09a30h ( 39472)
+2026-12-21 12:00:36.263 I (334271) esp_image: segment 3: paddr=00440020 vaddr=42000020 size=4492ch (280876) map
+2026-12-21 12:00:36.376 I (334331) esp_image: segment 4: paddr=00484954 vaddr=4037da30 size=03ac4h ( 15044)
+2026-12-21 12:00:36.376 I (334331) esp_image: segment 5: paddr=00488420 vaddr=50000000 size=00020h (    32)
+2026-12-21 12:00:36.376 I (334371) simpul_p1::ota: OTA: VERIFYING > READY_TO_BOOT
+2026-12-21 12:00:36.376 I (334381) simpul_p1::ota: OTA: READY_TO_BOOT > REBOOTING
+2026-12-21 12:00:36.376 I (334381) simpul_p1::ota: OTA: firmware 1.2.2-bootfail sah, mulai ulang ke ota_1
+2026-12-21 12:00:39.419 I (337391) wifi:state: run -> init (0x0)
+2026-12-21 12:00:39.419 I (337391) wifi:pm stop, total sleep time: 239633571 us / 333881103 us
+2026-12-21 12:00:39.419 I (337391) wifi:<ba-del>idx:0, tid:0
+2026-12-21 12:00:39.419 E (337391) transport_base: tcp_read error, errno=Software caused connection abort
+2026-12-21 12:00:39.419 E (337401) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read() error: errno=113
+2026-12-21 12:00:39.419 W (337411) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 0, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-21 12:00:39.419 E (337421) mqtt_client: mqtt_process_receive: mqtt_message_receive() returned -2
+2026-12-21 12:00:39.419 I (337431) wifi:flush txq
+2026-12-21 12:00:39.419 W (337431) simpul_p1::jaringan: MQTT terputus
+2026-12-21 12:00:39.419 I (337431) wifi:stop sw txq
+2026-12-21 12:00:39.419 I (337441) wifi:lmac stop hw txq
+2026-12-21 12:00:39.419 xxESP-ROM:esp32s3-20210327
+2026-12-21 12:00:39.419 Build:Mar 27 2021
+2026-12-21 12:00:39.419 rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 12:00:39.419 Saved PC:0x4037b205
+2026-12-21 12:00:39.419 SPIWP:0xee
+2026-12-21 12:00:39.419 mode:DIO, clock div:2
+2026-12-21 12:00:39.419 load:0x3fce2820,len:0x14f0
+2026-12-21 12:00:39.419 load:0x403c8700,len:0xd24
+2026-12-21 12:00:39.419 load:0x403cb700,len:0x2f44
+2026-12-21 12:00:39.419 entry 0x403c8924
+2026-12-21 12:00:39.547 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 12:00:39.547 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 12:00:39.547 I (31) boot: Multicore bootloader
+2026-12-21 12:00:39.547 I (32) boot: chip revision: v0.2
+2026-12-21 12:00:39.547 I (34) boot: efuse block revision: v1.4
+2026-12-21 12:00:39.547 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 12:00:39.547 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 12:00:39.547 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 12:00:39.547 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 12:00:39.547 I (54) boot: Partition Table:
+2026-12-21 12:00:39.547 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 12:00:39.547 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 12:00:39.547 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 12:00:39.547 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 12:00:39.547 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 12:00:39.547 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 12:00:39.547 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 12:00:39.547 I (102) boot: End of partition table
+2026-12-21 12:00:39.547 I (134) esp_image: segment 0: paddr=00420020 vaddr=3c050020 size=13050h ( 77904) map
+2026-12-21 12:00:39.659 I (154) esp_image: segment 1: paddr=00433078 vaddr=3fc91600 size=03568h ( 13672) load
+2026-12-21 12:00:39.659 I (158) esp_image: segment 2: paddr=004365e8 vaddr=40374000 size=09a30h ( 39472) load
+2026-12-21 12:00:39.659 I (170) esp_image: segment 3: paddr=00440020 vaddr=42000020 size=4492ch (280876) map
+2026-12-21 12:00:39.659 I (241) esp_image: segment 4: paddr=00484954 vaddr=4037da30 size=03ac4h ( 15044) load
+2026-12-21 12:00:39.659 I (246) esp_image: segment 5: paddr=00488420 vaddr=50000000 size=00020h (    32) load
+2026-12-21 12:00:39.659 I (252) boot: Loaded app from partition at offset 0x420000
+2026-12-21 12:00:39.659 I (252) boot: Disabling RNG early entropy source...
+2026-12-21 12:00:39.659 I (267) cpu_start: Multicore app
+2026-12-21 12:00:39.771 I (275) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 12:00:39.771 I (276) cpu_start: Pro cpu start user code
+2026-12-21 12:00:39.771 I (276) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 12:00:39.771 I (278) app_init: Application information:
+2026-12-21 12:00:39.771 I (281) app_init: Project name:     libespidf
+2026-12-21 12:00:39.771 I (285) app_init: App version:      dd1f612-dirty
+2026-12-21 12:00:39.771 I (290) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 12:00:39.771 I (295) app_init: ELF file SHA256:  d1afb4699...
+2026-12-21 12:00:39.771 I (299) app_init: ESP-IDF:          v5.5.5
+2026-12-21 12:00:39.771 I (303) efuse_init: Min chip rev:     v0.0
+2026-12-21 12:00:39.771 I (307) efuse_init: Max chip rev:     v0.99
+2026-12-21 12:00:39.771 I (311) efuse_init: Chip rev:         v0.2
+2026-12-21 12:00:39.771 I (315) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 12:00:39.771 I (321) heap_init: At 3FC95510 len 00054200 (336 KiB): RAM
+2026-12-21 12:00:39.771 I (326) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 12:00:39.771 I (331) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 12:00:39.771 I (336) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 12:00:39.771 I (343) spi_flash: detected chip: generic
+2026-12-21 12:00:39.771 I (345) spi_flash: flash io: dio
+2026-12-21 12:00:39.771 W (349) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 12:00:39.771 I (359) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 12:00:39.771 I (365) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 12:00:39.771 I (372) main_task: Started on CPU0
+2026-12-21 12:00:39.884 I (392) main_task: Calling app_main()
+2026-12-21 12:00:39.884 I (432) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 12:00:39.884 I (432) simpul_p1: g07-b01 fw 1.2.2-bootfail slot B boot ke-2683
+2026-12-21 12:00:39.884 thread 'main' (1) panicked at src\main.rs:45:9:
+2026-12-21 12:00:39.884 firmware bootfail: sengaja gagal sebelum uji mandiri (T-OTA-05)
+2026-12-21 12:00:39.884 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-21 12:00:39.996 abort() was called at PC 0x42010e52 on core 0
+2026-12-21 12:00:39.996 Backtrace: 0x40378dfd:0x3fc99ee0 0x40378dc5:0x3fc99f00 0x4037ea5a:0x3fc99f20 0x42010e52:0x3fc99f90 0x42010566:0x3fc99fb0 0x4200fe76:0x3fc99fd0 0x420214d2:0x3fc99ff0 0x4201a79e:0x3fc9a010 0x4201ab13:0x3fc9a050 0x4200fdab:0x3fc9a0a0 0x4200fc40:0x3fc9a0d0 0x4201a7eb:0x3fc9a0f0 0x4202b9d1:0x3fc9a120 0x42002e14:0x3fc9a160 0x4204088b:0x3fc9a1d0 0x42002cf4:0x3fc9a1f0 0x42010391:0x3fc9a220 0x42002e2f:0x3fc9a240 0x420045cd:0x3fc9a270 0x42044334:0x3fc9a290
+2026-12-21 12:00:39.996 ELF file SHA256: d1afb4699
+2026-12-21 12:00:39.996 Rebooting...
+2026-12-21 12:00:39.996 ESP-ROM:esp32s3-20210327
+2026-12-21 12:00:39.996 Build:Mar 27 2021
+2026-12-21 12:00:39.996 rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 12:00:39.996 Saved PC:0x40378f51
+2026-12-21 12:00:39.996 SPIWP:0xee
+2026-12-21 12:00:39.996 mode:DIO, clock div:2
+2026-12-21 12:00:39.996 load:0x3fce2820,len:0x14f0
+2026-12-21 12:00:39.996 load:0x403c8700,len:0xd24
+2026-12-21 12:00:39.996 load:0x403cb700,len:0x2f44
+2026-12-21 12:00:39.996 entry 0x403c8924
+2026-12-21 12:00:39.996 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 12:00:39.996 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 12:00:39.996 I (31) boot: Multicore bootloader
+2026-12-21 12:00:39.996 I (32) boot: chip revision: v0.2
+2026-12-21 12:00:39.996 I (34) boot: efuse block revision: v1.4
+2026-12-21 12:00:39.996 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 12:00:39.996 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 12:00:39.996 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 12:00:40.125 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 12:00:40.125 I (54) boot: Partition Table:
+2026-12-21 12:00:40.125 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 12:00:40.125 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 12:00:40.125 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 12:00:40.125 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 12:00:40.125 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 12:00:40.125 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 12:00:40.125 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 12:00:40.125 I (102) boot: End of partition table
+2026-12-21 12:00:40.125 I (134) esp_image: segment 0: paddr=00020020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 12:00:40.125 I (187) esp_image: segment 1: paddr=00052f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 12:00:40.238 I (193) esp_image: segment 2: paddr=00058328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 12:00:40.238 I (203) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 12:00:40.461 I (432) esp_image: segment 4: paddr=0013e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 12:00:40.461 I (448) esp_image: segment 5: paddr=0014b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 12:00:40.461 I (457) boot: Loaded app from partition at offset 0x20000
+2026-12-21 12:00:40.461 I (457) boot: Disabling RNG early entropy source...
+2026-12-21 12:00:40.461 I (467) cpu_start: Multicore app
+2026-12-21 12:00:40.461 I (476) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 12:00:40.461 I (477) cpu_start: Pro cpu start user code
+2026-12-21 12:00:40.461 I (477) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 12:00:40.461 I (478) app_init: Application information:
+2026-12-21 12:00:40.461 I (482) app_init: Project name:     libespidf
+2026-12-21 12:00:40.461 I (486) app_init: App version:      dd1f612-dirty
+2026-12-21 12:00:40.461 I (490) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 12:00:40.461 I (495) app_init: ELF file SHA256:  ef65e58a7...
+2026-12-21 12:00:40.461 I (500) app_init: ESP-IDF:          v5.5.5
+2026-12-21 12:00:40.461 I (503) efuse_init: Min chip rev:     v0.0
+2026-12-21 12:00:40.461 I (507) efuse_init: Max chip rev:     v0.99
+2026-12-21 12:00:40.461 I (511) efuse_init: Chip rev:         v0.2
+2026-12-21 12:00:40.578 I (515) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 12:00:40.578 I (522) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 12:00:40.578 I (527) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 12:00:40.578 I (532) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 12:00:40.578 I (537) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 12:00:40.578 I (544) spi_flash: detected chip: generic
+2026-12-21 12:00:40.578 I (546) spi_flash: flash io: dio
+2026-12-21 12:00:40.578 W (549) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 12:00:40.578 I (559) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 12:00:40.578 I (565) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 12:00:40.578 I (572) main_task: Started on CPU0
+2026-12-21 12:00:40.578 I (592) main_task: Calling app_main()
+2026-12-21 12:00:40.578 I (632) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 12:00:40.578 I (632) simpul_p1: g07-b01 fw 1.1.1 slot A boot ke-2684
+2026-12-21 12:00:40.578 ===MULAI_REPLAY===
+2026-12-21 12:00:40.689 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 12:00:40.689 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 12:00:40.689 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 12:00:40.689 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 12:00:40.689 171,day-4-afternoon,ace-0.1,ace-0.1,1,787,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 12:00:40.689 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 12:00:40.689 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 12:00:40.689 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 12:00:40.800 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 12:00:40.800 ===SELESAI_REPLAY===
+2026-12-21 12:00:40.800 W (842) simpul_p1::ota: OTA: firmware baru dibatalkan (boot_gagal_watchdog), papan kembali ke slot lama
+2026-12-21 12:00:40.800 I (842) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 12:00:40.800 I (842) pp: pp rom version: e7ae62f
+2026-12-21 12:00:40.800 I (852) net80211: net80211 rom version: e7ae62f
+2026-12-21 12:00:40.800 I (852) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 12:00:40.912 I (862) wifi:wifi driver task: 3fca2f64, prio:23, stack:6656, core=0
+2026-12-21 12:00:40.912 I (862) wifi:wifi firmware version: b9f67df
+2026-12-21 12:00:40.912 I (862) wifi:wifi certification version: v7.0
+2026-12-21 12:00:40.912 I (872) wifi:config NVS flash: disabled
+2026-12-21 12:00:40.912 I (872) wifi:config nano formatting: disabled
+2026-12-21 12:00:40.912 I (872) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 12:00:40.912 I (882) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 12:00:40.912 I (882) wifi:Init management short buffer num: 32
+2026-12-21 12:00:40.912 I (892) wifi:Init dynamic tx buffer num: 32
+2026-12-21 12:00:40.912 I (892) wifi:Init static tx FG buffer num: 2
+2026-12-21 12:00:40.912 I (892) wifi:Init static rx buffer size: 1600
+2026-12-21 12:00:40.912 I (902) wifi:Init static rx buffer num: 10
+2026-12-21 12:00:40.912 I (902) wifi:Init dynamic rx buffer num: 32
+2026-12-21 12:00:40.912 I (912) wifi_init: rx ba win: 6
+2026-12-21 12:00:40.912 I (912) wifi_init: accept mbox: 6
+2026-12-21 12:00:40.912 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":1429,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T05:01:03Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":314}
+2026-12-21 12:00:40.912 I (912) wifi_init: tcpip mbox: 32
+2026-12-21 12:00:41.026 I (972) wifi_init: udp mbox: 6
+2026-12-21 12:00:41.026 I (972) wifi_init: tcp mbox: 6
+2026-12-21 12:00:41.026 I (982) wifi_init: tcp tx win: 5760
+2026-12-21 12:00:41.026 I (982) wifi_init: tcp rx win: 5760
+2026-12-21 12:00:41.026 I (982) wifi_init: tcp mss: 1440
+2026-12-21 12:00:41.026 I (982) wifi_init: WiFi IRAM OP enabled
+2026-12-21 12:00:41.026 I (992) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 12:00:41.026 I (1002) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 12:00:41.026 I (1052) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 12:00:41.026 I (1062) wifi:enable tsf
+2026-12-21 12:00:41.026 I (1062) esp_idf_svc::sntp: Initializing
+2026-12-21 12:00:41.026 I (1062) esp_idf_svc::sntp: Initialization complete
+2026-12-21 12:00:41.925 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":829,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000002","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"2026-12-21T05:01:04Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":1327}
+2026-12-21 12:00:42.935 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1-eth-0.3","label_idx":2,"latensi_inferensi_us":831,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000003","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.003396,0.820418,0.003766,0.0,0.000567,0.0,0.000851,0.0,0.0,0.121777,0.049225],"sumber_cuplikan":"D1:day-4-afternoon:exp169","synthetic":false,"ts":"2026-12-21T05:01:05Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":2337}
+2026-12-21 12:00:43.497 I (3542) wifi:state: init -> auth (0xb0)
+2026-12-21 12:00:43.497 I (3552) wifi:state: auth -> assoc (0x0)
+2026-12-21 12:00:43.497 I (3562) wifi:state: assoc -> run (0x10)
+2026-12-21 12:00:43.609 I (3582) wifi:security: WPA2-PSK, phy: bgn, rssi: -21, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-12-21 12:00:43.609 I (3592) wifi:pm start, type: 1
+2026-12-21 12:00:43.609 I (3592) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-12-21 12:00:43.609 I (3602) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+2026-12-21 12:00:43.609 I (3612) wifi:<ba-add>idx:0 (ifx:0, 0e:c7:61:65:82:e7), tid:0, ssn:0, winSize:64
+2026-12-21 12:00:43.722 I (3742) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+2026-12-21 12:00:43.722 I (3742) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+2026-12-21 12:00:43.946 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1","label_idx":0,"latensi_inferensi_us":850,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000004","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.538941,0.452483,8e-6,0.0,0.00835,0.000018,5e-6,1e-6,0.000013,0.000157,0.000023,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp171","synthetic":false,"ts":"2026-12-21T05:01:06Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":3347}
+2026-12-21 12:00:44.619 I (4662) esp_netif_handlers: sta ip: 10.181.29.91, mask: 255.255.255.0, gw: 10.181.29.209
+2026-12-21 12:00:44.619 I (4662) simpul_p1::jaringan: WiFi tersambung, sinyal -21 dBm
+2026-12-21 12:00:44.956 I (4902) simpul_p1::jaringan: Klien MQTT dimulai ke caboose.proxy.rlwy.net:13537 (tanpa TLS)
+2026-12-21 12:00:44.956 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":859,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000006","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.009977,0.000037,0.0,0.000125,0.124385,0.863813,0.0,0.0,0.0,0.001663],"sumber_cuplikan":"D1:day-4-afternoon:exp172","synthetic":false,"ts":"2026-12-21T05:01:07Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":4366}
+2026-12-21 12:00:45.629 I (5602) simpul_p1::jaringan: MQTT tersambung ke broker
+2026-12-21 12:00:45.967 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":855,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000007","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,9e-6,0.000479,0.001,3e-6,0.112539,0.158885,0.726022,0.0,0.0,0.0,0.001064],"sumber_cuplikan":"D1:day-4-afternoon:exp178","synthetic":false,"ts":"2026-12-21T05:01:08Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":5367}
+2026-12-21 12:00:45.967 I (5962) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-21 12:00:45.967 I (5962) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-21 12:00:45.967 I (5972) simpul_p1::ota: OTA: SELF_TEST > ROLLED_BACK (boot_gagal_watchdog)
+2026-12-21 12:00:45.967 I (5982) simpul_p1::ota: OTA: ROLLED_BACK > CONFIRMED (rollback_selesai)
+2026-12-21 12:00:45.967 I (5982) simpul_p1::ota: OTA: CONFIRMED > IDLE (kampanye_selesai)
+2026-12-21 12:00:46.989 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":845,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000013","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.000052,0.00001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.999938],"sumber_cuplikan":"D1:day-4-afternoon:exp179","synthetic":false,"ts":"2026-12-21T05:01:09Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":6377}
+2026-12-21 12:00:47.998 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":870,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002684-000000014","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.031518,0.00004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.968442],"sumber_cuplikan":"D1:day-4-afternoon:exp181","synthetic":false,"ts":"2026-12-21T05:01:10Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":7387}
+2026-12-21 12:00:47.998 ===SELESAI_SIKLUS_PESAN===
+2026-12-21 12:01:15.938 ## Perekaman selesai

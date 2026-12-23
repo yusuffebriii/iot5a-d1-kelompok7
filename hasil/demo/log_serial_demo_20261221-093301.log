@@ -1,0 +1,133 @@
+2026-12-21 09:33:02.006 ## Uji demo papan g07-b01 mulai, rencana 60 menit, zona waktu 07:00:00
+2026-12-21 09:33:03.445 ## COM4 dibuka
+2026-12-21 09:33:03.611 ESP-ROM:esp32s3-20210327
+2026-12-21 09:33:03.611 Build:Mar 27 2021
+2026-12-21 09:33:03.611 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 09:33:03.611 SPIWP:0xee
+2026-12-21 09:33:03.611 mode:DIO, clock div:2
+2026-12-21 09:33:03.611 load:0x3fce2820,len:0x14f0
+2026-12-21 09:33:03.611 load:0x403c8700,len:0xd24
+2026-12-21 09:33:03.611 load:0x403cb700,len:0x2f44
+2026-12-21 09:33:03.611 entry 0x403c8924
+2026-12-21 09:33:03.611 I (29) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 09:33:03.611 I (29) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 09:33:03.611 I (30) boot: Multicore bootloader
+2026-12-21 09:33:03.611 I (30) boot: chip revision: v0.2
+2026-12-21 09:33:03.611 I (33) boot: efuse block revision: v1.4
+2026-12-21 09:33:03.611 I (36) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 09:33:03.611 I (40) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 09:33:03.611 I (44) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 09:33:03.611 I (48) boot: Enabling RNG early entropy source...
+2026-12-21 09:33:03.611 I (52) boot: Partition Table:
+2026-12-21 09:33:03.611 I (55) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 09:33:03.611 I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 09:33:03.611 I (68) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 09:33:03.611 I (74) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 09:33:03.611 I (81) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 09:33:03.611 I (87) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 09:33:03.611 I (94) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 09:33:03.611 I (100) boot: End of partition table
+2026-12-21 09:33:03.611 I (104) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 09:33:03.749 I (164) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 09:33:03.749 I (170) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 09:33:03.749 I (180) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 09:33:03.973 I (409) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 09:33:03.973 I (425) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 09:33:03.973 I (433) boot: Loaded app from partition at offset 0x420000
+2026-12-21 09:33:03.973 I (434) boot: Disabling RNG early entropy source...
+2026-12-21 09:33:03.973 I (444) cpu_start: Multicore app
+2026-12-21 09:33:03.973 I (453) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 09:33:03.973 I (454) cpu_start: Pro cpu start user code
+2026-12-21 09:33:03.973 I (454) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 09:33:03.973 I (455) app_init: Application information:
+2026-12-21 09:33:03.973 I (459) app_init: Project name:     libespidf
+2026-12-21 09:33:03.973 I (463) app_init: App version:      dd1f612-dirty
+2026-12-21 09:33:03.973 I (467) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 09:33:03.973 I (472) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 09:33:03.973 I (477) app_init: ESP-IDF:          v5.5.5
+2026-12-21 09:33:03.973 I (480) efuse_init: Min chip rev:     v0.0
+2026-12-21 09:33:03.973 I (484) efuse_init: Max chip rev:     v0.99
+2026-12-21 09:33:03.973 I (488) efuse_init: Chip rev:         v0.2
+2026-12-21 09:33:03.973 I (492) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 09:33:03.973 I (498) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 09:33:03.973 I (504) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 09:33:04.085 I (509) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 09:33:04.085 I (514) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 09:33:04.085 I (521) spi_flash: detected chip: generic
+2026-12-21 09:33:04.085 I (523) spi_flash: flash io: dio
+2026-12-21 09:33:04.085 W (526) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 09:33:04.085 I (536) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 09:33:04.085 I (542) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 09:33:04.085 I (549) main_task: Started on CPU0
+2026-12-21 09:33:04.085 I (569) main_task: Calling app_main()
+2026-12-21 09:33:04.085 I (599) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 09:33:04.085 I (599) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-1595
+2026-12-21 09:33:04.085 ===MULAI_REPLAY===
+2026-12-21 09:33:04.085 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 09:33:04.085 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 09:33:04.197 168,day-4-afternoon,eth-0.1,eth-0.1,1,787,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 09:33:04.197 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,785,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 09:33:04.197 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 09:33:04.197 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 09:33:04.197 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,787,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 09:33:04.197 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 09:33:04.197 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 09:33:04.197 ===SELESAI_REPLAY===
+2026-12-21 09:33:04.197 I (729) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 09:33:04.197 I (729) pp: pp rom version: e7ae62f
+2026-12-21 09:33:04.197 I (729) net80211: net80211 rom version: e7ae62f
+2026-12-21 09:33:04.309 I (739) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 09:33:04.309 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"1970-01-01T00:00:00Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 09:33:04.309 I (749) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 09:33:04.309 I (799) wifi:wifi firmware version: b9f67df
+2026-12-21 09:33:04.309 I (799) wifi:wifi certification version: v7.0
+2026-12-21 09:33:04.309 I (809) wifi:config NVS flash: disabled
+2026-12-21 09:33:04.309 I (809) wifi:config nano formatting: disabled
+2026-12-21 09:33:04.309 I (809) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 09:33:04.309 I (819) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 09:33:04.309 I (819) wifi:Init management short buffer num: 32
+2026-12-21 09:33:04.309 I (829) wifi:Init dynamic tx buffer num: 32
+2026-12-21 09:33:04.309 I (829) wifi:Init static tx FG buffer num: 2
+2026-12-21 09:33:04.309 I (839) wifi:Init static rx buffer size: 1600
+2026-12-21 09:33:04.309 I (839) wifi:Init static rx buffer num: 10
+2026-12-21 09:33:04.309 I (839) wifi:Init dynamic rx buffer num: 32
+2026-12-21 09:33:04.309 I (849) wifi_init: rx ba win: 6
+2026-12-21 09:33:04.421 I (849) wifi_init: accept mbox: 6
+2026-12-21 09:33:04.421 I (849) wifi_init: tcpip mbox: 32
+2026-12-21 09:33:04.421 I (859) wifi_init: udp mbox: 6
+2026-12-21 09:33:04.421 I (859) wifi_init: tcp mbox: 6
+2026-12-21 09:33:04.421 I (859) wifi_init: tcp tx win: 5760
+2026-12-21 09:33:04.421 I (869) wifi_init: tcp rx win: 5760
+2026-12-21 09:33:04.421 I (869) wifi_init: tcp mss: 1440
+2026-12-21 09:33:04.421 I (869) wifi_init: WiFi IRAM OP enabled
+2026-12-21 09:33:04.421 I (869) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 09:33:04.421 I (879) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 09:33:04.421 I (929) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 09:33:04.421 I (929) wifi:enable tsf
+2026-12-21 09:33:04.421 I (939) esp_idf_svc::sntp: Initializing
+2026-12-21 09:33:04.421 I (939) esp_idf_svc::sntp: Initialization complete
+2026-12-21 09:33:05.349 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":827,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000002","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"1970-01-01T00:00:01Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":1227}
+2026-12-21 09:33:06.358 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.1-eth-0.3","label_idx":2,"latensi_inferensi_us":773,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000003","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.003396,0.820418,0.003766,0.0,0.000567,0.0,0.000851,0.0,0.0,0.121777,0.049225],"sumber_cuplikan":"D1:day-4-afternoon:exp169","synthetic":false,"ts":"1970-01-01T00:00:02Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":2237}
+2026-12-21 09:33:06.917 I (3419) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+2026-12-21 09:33:06.917 I (3419) wifi:state: init -> auth (0xb0)
+2026-12-21 09:33:06.917 I (3429) wifi:state: auth -> assoc (0x0)
+2026-12-21 09:33:06.917 I (3439) wifi:state: assoc -> run (0x10)
+2026-12-21 09:33:06.917 I (3449) wifi:state: run -> init (0x2c0)
+2026-12-21 09:33:07.365 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.1","label_idx":0,"latensi_inferensi_us":784,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000004","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.538941,0.452483,8e-6,0.0,0.00835,0.000018,5e-6,1e-6,0.000013,0.000157,0.000023,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp171","synthetic":false,"ts":"1970-01-01T00:00:03Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":3247}
+2026-12-21 09:33:08.372 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":762,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000005","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.009977,0.000037,0.0,0.000125,0.124385,0.863813,0.0,0.0,0.0,0.001663],"sumber_cuplikan":"D1:day-4-afternoon:exp172","synthetic":false,"ts":"1970-01-01T00:00:04Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":4256}
+2026-12-21 09:33:09.381 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":763,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000006","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,9e-6,0.000479,0.001,3e-6,0.112539,0.158885,0.726022,0.0,0.0,0.0,0.001064],"sumber_cuplikan":"D1:day-4-afternoon:exp178","synthetic":false,"ts":"1970-01-01T00:00:05Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":5266}
+2026-12-21 09:33:10.389 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":769,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000007","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.000052,0.00001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.999938],"sumber_cuplikan":"D1:day-4-afternoon:exp179","synthetic":false,"ts":"1970-01-01T00:00:06Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":6277}
+2026-12-21 09:33:11.414 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":768,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000008","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.031518,0.00004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.968442],"sumber_cuplikan":"D1:day-4-afternoon:exp181","synthetic":false,"ts":"1970-01-01T00:00:07Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":7286}
+2026-12-21 09:33:11.414 ===SELESAI_SIKLUS_PESAN===
+2026-12-21 09:33:12.424 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":779,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000009","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"1970-01-01T00:00:08Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":8296}
+2026-12-21 09:33:13.432 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":772,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000010","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"1970-01-01T00:00:09Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":9306}
+2026-12-21 09:33:14.441 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.1-eth-0.3","label_idx":2,"latensi_inferensi_us":767,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000011","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.003396,0.820418,0.003766,0.0,0.000567,0.0,0.000851,0.0,0.0,0.121777,0.049225],"sumber_cuplikan":"D1:day-4-afternoon:exp169","synthetic":false,"ts":"1970-01-01T00:00:10Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":10317}
+2026-12-21 09:33:15.446 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.1","label_idx":0,"latensi_inferensi_us":758,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000012","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.538941,0.452483,8e-6,0.0,0.00835,0.000018,5e-6,1e-6,0.000013,0.000157,0.000023,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp171","synthetic":false,"ts":"1970-01-01T00:00:11Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":11326}
+2026-12-21 09:33:16.455 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":763,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000013","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.009977,0.000037,0.0,0.000125,0.124385,0.863813,0.0,0.0,0.0,0.001663],"sumber_cuplikan":"D1:day-4-afternoon:exp172","synthetic":false,"ts":"1970-01-01T00:00:12Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":12336}
+2026-12-21 09:33:17.463 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":766,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000014","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,9e-6,0.000479,0.001,3e-6,0.112539,0.158885,0.726022,0.0,0.0,0.0,0.001064],"sumber_cuplikan":"D1:day-4-afternoon:exp178","synthetic":false,"ts":"1970-01-01T00:00:13Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":13346}
+2026-12-21 09:33:18.472 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":768,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000015","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.000052,0.00001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.999938],"sumber_cuplikan":"D1:day-4-afternoon:exp179","synthetic":false,"ts":"1970-01-01T00:00:14Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":14357}
+2026-12-21 09:33:19.483 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":756,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000016","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.031518,0.00004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.968442],"sumber_cuplikan":"D1:day-4-afternoon:exp181","synthetic":false,"ts":"1970-01-01T00:00:15Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":15366}
+2026-12-21 09:33:20.492 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000017","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"1970-01-01T00:00:16Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":16376}
+2026-12-21 09:33:21.499 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":756,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-001595-000000018","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"1970-01-01T00:00:17Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":17386}
+2026-12-21 09:33:21.947 W (18459) simpul_p1::jaringan: WiFi gagal tersambung (ESP_ERR_TIMEOUT), coba lagi 2 detik
+2026-12-21 09:33:22.201 ## Perekaman selesai

@@ -1,0 +1,1809 @@
+% =====================================================================
+%  Laporan Akhir Gabungan Teknologi IoT
+%  Kelas 5A Kelompok 7 (sisi tepi) dan Kelas 5C Kelompok 17 (platform)
+%  Laporan per kelas tetap ada di berkas terpisah; berkas ini tidak menggantinya.
+%  Kompilasi: pdfLaTeX. Daftar pustaka ditulis otomatis ke referensi.bib.
+% =====================================================================
+\begin{filecontents*}[overwrite]{referensi.bib}
+@misc{uci_d1,
+  author       = {Ziyatdinov, Andrey and Fonollosa, Jordi},
+  title        = {Gas Sensor Array Under Flow Modulation},
+  howpublished = {UCI Machine Learning Repository},
+  year         = {2014},
+  doi          = {10.24432/C5BG7G},
+  note         = {Lisensi CC BY 4.0, diakses 2026-12-10}
+}
+@article{ziyatdinov2015,
+  author  = {Ziyatdinov, Andrey and Fonollosa, Jordi and Fern{\'a}ndez, Luis and Guti{\'e}rrez-G{\'a}lvez, Agust{\'\i}n and Marco, Santiago and Perera, Alexandre},
+  title   = {Bioinspired Early Detection through Gas Flow Modulation in Chemo-Sensory Systems},
+  journal = {Sensors and Actuators B: Chemical},
+  volume  = {206},
+  pages   = {538--547},
+  year    = {2015}
+}
+@article{sklearn,
+  author  = {Pedregosa, Fabian and others},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+@misc{espidf,
+  author       = {{Espressif Systems}},
+  title        = {{ESP-IDF} Programming Guide v5.5: Over The Air Updates (OTA) dan Partition Tables},
+  howpublished = {\url{https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/}},
+  note         = {Diakses 2026-12-11}
+}
+@misc{espidfsvc,
+  author       = {{esp-rs}},
+  title        = {esp-idf-svc 0.54: Type-Safe {R}ust Wrappers for {ESP-IDF} Services},
+  howpublished = {\url{https://github.com/esp-rs/esp-idf-svc}},
+  note         = {Diakses 2026-12-11}
+}
+@misc{mqtt311,
+  author       = {{OASIS}},
+  title        = {{MQTT} Version 3.1.1},
+  howpublished = {OASIS Standard},
+  year         = {2014},
+  note         = {\url{https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html}}
+}
+@misc{gnuplot,
+  author       = {{gnuplot development team}},
+  title        = {gnuplot Documentation},
+  howpublished = {\url{http://www.gnuplot.info/documentation.html}},
+  note         = {Diakses 2026-12-12}
+}
+@techreport{laporan5c,
+  author      = {Armediansyah, Reksa Putra and Holili, Faris Ahmad},
+  title       = {Platform Cloud {IoT} untuk Inferensi Larik Sensor Gas {D1}: Penerimaan {MQTT} Tervalidasi, Dasbor, Distribusi Firmware {OTA}, dan Pelaporan Statistik Otomatis},
+  institution = {Kelas 5C Kelompok 17, Departemen Teknik Instrumentasi, Institut Teknologi Sepuluh Nopember},
+  year        = {2026}
+}
+@misc{repo5a,
+  author       = {{Kelompok 7 Kelas 5A}},
+  title        = {Repositori sisi tepi {D1}},
+  howpublished = {\url{https://github.com/yusuffebriii/iot5a-d1-kelompok7}},
+  year         = {2026}
+}
+@misc{repo5c,
+  author       = {{Kelompok 17 Kelas 5C}},
+  title        = {Repositori platform {IoT5}, cabang penyesuaian-panduan-iot5},
+  howpublished = {\url{https://github.com/reksarmdinsyh-sketch/e-nose-kopi}},
+  year         = {2026}
+}
+@techreport{panduan,
+  author      = {Radhy, Ahmad},
+  title       = {Sistem {IoT} Terintegrasi untuk Inferensi Sensor Gas: Dokumen Penugasan Kolaboratif Kelas 5A dan 5C},
+  institution = {Departemen Teknik Instrumentasi, Institut Teknologi Sepuluh Nopember},
+  year        = {2026}
+}
+@book{cramer,
+  author    = {Cram{\'e}r, Harald},
+  title     = {Mathematical Methods of Statistics},
+  publisher = {Princeton University Press},
+  year      = {1946}
+}
+@article{kunsch,
+  author  = {K{\"u}nsch, Hans R.},
+  title   = {The Jackknife and the Bootstrap for General Stationary Observations},
+  journal = {The Annals of Statistics},
+  volume  = {17},
+  number  = {3},
+  pages   = {1217--1241},
+  year    = {1989}
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{mathptmx}\usepackage[scaled=0.90]{helvet}\usepackage{courier}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,longtable,array}
+\usepackage[table]{xcolor}\usepackage{caption}\usepackage{enumitem}
+\usepackage{listings}\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\usepackage{pdfpages}
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,columns=fullflexible,keepspaces=true}
+\AtBeginDocument{\renewcommand{\lstlistingname}{Listing}}
+\usepackage[section]{placeins}   % gambar dan tabel tidak lewat ke bab berikutnya
+
+% Tabel: kolom rata kiri supaya jarak antarkata tidak renggang.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Gambar dan tabel boleh mengisi halaman bersama teks, tanpa halaman setengah kosong.
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{1.5em}
+
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Teknologi IoT -- 5A Kelompok 7 dan 5C Kelompok 17}
+\fancyhead[R]{\small Laporan Akhir Gabungan D1}
+\fancyfoot[C]{\thepage}
+
+% ---------- Penanda ----------
+\newcommand{\isi}[1]{\textcolor{red}{\textbf{[ISI: #1]}}}
+\newcommand{\pv}{\textbf{[PERLU VERIFIKASI]}}
+% Nama berkas boleh turun baris setelah / . atau _ supaya tidak keluar dari halaman.
+\DeclareUrlCommand\berkas{\urlstyle{tt}}
+
+% =====================================================================
+%  NILAI. Setiap angka hasil di laporan diambil dari makro di bawah.
+%  Komentar di kanan = berkas sumbernya (folder hasil/ di repositori).
+% =====================================================================
+% --- Data (data/kartu_data_D1.md, hasil/manifes_uji.json)
+\newcommand{\nSampel}{58}
+\newcommand{\nFitur}{432}
+\newcommand{\nSensor}{16}
+\newcommand{\nKelas}{12}
+\newcommand{\nBatch}{5}
+\newcommand{\shaManifes}{eeb05aff\ldots 2fd57c1}  % hasil/metrik_P1.json: sha256_manifes
+\newcommand{\shaFitur}{2bb992ad\ldots 94f7a7}    % data/kartu_data_D1.md
+\newcommand{\seed}{20262027}                      % src/konfigurasi.yaml
+% --- Validasi silang (hasil/metrik_P1.json, ringkasan lingkar luar)
+\newcommand{\fMaj}{0{,}016 $\pm$ 0{,}016}
+\newcommand{\fLR}{0{,}732 $\pm$ 0{,}174}
+\newcommand{\fMLP}{0{,}818 $\pm$ 0{,}146}
+\newcommand{\baMaj}{0{,}060 $\pm$ 0{,}056}
+\newcommand{\baLR}{0{,}779 $\pm$ 0{,}137}
+\newcommand{\baMLP}{0{,}833 $\pm$ 0{,}159}
+\newcommand{\akMaj}{0{,}090 $\pm$ 0{,}091}
+\newcommand{\akLR}{0{,}778 $\pm$ 0{,}145}
+\newcommand{\akMLP}{0{,}809 $\pm$ 0{,}197}
+% --- Model papan (hasil/model_P1.json, firmware/src/model.rs)
+\newcommand{\modelC}{10}
+\newcommand{\nLatihPapan}{50}
+\newcommand{\ukuranBobot}{8\,692}
+\newcommand{\anggaranBobot}{32\,768}
+\newcommand{\penyangga}{1\,776}
+\newcommand{\anggaranPenyangga}{8\,192}
+% --- Kesetaraan papan vs Python (hasil/uji_acuan_papan_ringkasan.json)
+\newcommand{\selisihMaks}{0{,}0217}
+\newcommand{\selisihRerata}{0{,}00018}
+\newcommand{\ambangSelisih}{0{,}05}
+\newcommand{\selisihInt}{0{,}0}
+% --- Waktu inferensi (hasil/waktu_inferensi_ringkasan.json)
+\newcommand{\nUlang}{1\,000}
+\newcommand{\cpuMhz}{160}
+\newcommand{\tMin}{772}
+\newcommand{\tMed}{778}
+\newcommand{\tRerata}{807{,}4}
+\newcommand{\tPsembilanlima}{993{,}1}
+\newcommand{\tPsembilansembilan}{1\,043}
+\newcommand{\tMaks}{1\,057}
+\newcommand{\tDingin}{1\,449}
+\newcommand{\anggaranWaktu}{10}
+\newcommand{\shaFwMempat}{dbeb3c4e\ldots 229b43af0}  % hasil/firmware_m4.sha256
+% --- Replay (hasil/replay_ringkasan.json)
+\newcommand{\nReplay}{8}
+\newcommand{\benarReplay}{6}
+\newcommand{\selisihReplay}{0{,}0051}
+% --- Uji I2 telemetri (hasil/i2/hitung_i2.json, hasil/i2/log_serial_i2.log)
+\newcommand{\iduaDetik}{1\,939}
+\newcommand{\iduaMenit}{32{,}3}
+\newcommand{\iduaInf}{1\,920}
+\newcommand{\iduaHealth}{32}
+% --- OTA (hasil/ota/biner_ota.json, hasil/ota/log_serial_I3_I4.log)
+\newcommand{\otaUkuran}{1\,218\,416}
+\newcommand{\otaUkuranGagal}{1\,218\,096}
+\newcommand{\otaPotongan}{595}
+\newcommand{\shaOtaSatuSatu}{6475badf\ldots 6dc55439}
+\newcommand{\shaOtaGagal}{43ab56a4\ldots ba0f45e8}
+
+% ---------- Gambar gnuplot: kotak penanda bila PDF belum ada ----------
+\newcommand{\gambar}[2][0.72]{%
+  \IfFileExists{#2}{\includegraphics[width=#1\textwidth]{#2}}{%
+    \fbox{\parbox[c][5cm][c]{0.75\textwidth}{\centering\small
+      Gambar belum dibangkitkan.\\ Jalankan gnuplot lalu unggah \berkas{#2}.}}}}
+
+% ---------- Tangkapan layar: {lebar}{berkas} ----------
+\newcommand{\layar}[2]{%
+  \IfFileExists{#2}{\includegraphics[width=#1\textwidth]{#2}}{%
+    \fbox{\parbox[c][3cm][c]{#1\textwidth}{\centering\small Unggah \berkas{#2}.}}}}
+
+% ---------- Tanda tangan: {berkas}. Bila berkas tidak ada, tempatnya dibiarkan kosong ----------
+\newcommand{\ttd}[1]{\IfFileExists{#1}{\includegraphics[height=1.9cm,width=5cm,keepaspectratio]{#1}}{\rule{0pt}{1.9cm}}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\LARGE\textbf{LAPORAN AKHIR GABUNGAN}\\[0.4em]
+\textbf{PENUGASAN TEKNOLOGI IoT}\par}
+\vfill
+{\huge\textbf{Klasifikasi 12 Kelas Campuran Gas\\[0.3em] pada ESP32-S3 dengan Inferensi Rust,\\[0.3em]
+Telemetri MQTT, OTA, dan Platform Cloud}\par}
+\vspace{1em}
+{\Large Tugas D1 -- Himpunan Data UCI\par}
+\vfill
+\IfFileExists{logo-its.png}{\includegraphics[width=5cm]{logo-its.png}}%
+  {\fbox{\parbox[c][5cm][c]{5cm}{\centering\small Unggah\\ \berkas{logo-its.png}}}}\par
+\vfill
+{\Large Disusun oleh:\par}
+\vspace{0.6em}
+{\large
+\begin{tabular}{ll}
+\multicolumn{2}{c}{\textbf{Kelas 5A -- Kelompok 7 (Sisi Tepi)}} \\[0.3em]
+Yusuf Febri Andrian & NRP 2042241043 \\[0.2em]
+Mohammad Eka Jauhar Ismail & NRP 2042241054 \\[0.9em]
+\multicolumn{2}{c}{\textbf{Kelas 5C -- Kelompok 17 (Sisi Platform)}} \\[0.3em]
+Reksa Putra Armediansyah & NRP 2042241126 \\[0.2em]
+Faris Ahmad Holili & NRP 2042241028 \\
+\end{tabular}\par}
+\vspace{1.5em}
+{\Large Dosen Pengampu:\par}
+\vspace{0.3em}
+{\large Ahmad Radhy, S.Si., M.Si.\par}
+\vfill
+{\Large\textbf{DEPARTEMEN TEKNIK INSTRUMENTASI}\\[0.3em]
+\textbf{INSTITUT TEKNOLOGI SEPULUH NOPEMBER}\\[0.3em]
+\textbf{SURABAYA}\\[0.3em]
+\textbf{2026}\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+{\setlength{\parskip}{0pt}\tableofcontents}
+{\setlength{\parskip}{0pt}\listoftables
+\listoffigures}
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{Ringkasan}
+Laporan ini menggabungkan pekerjaan dua kelompok dalam satu sistem. Kelas 5A Kelompok 7 membangun sisi tepi:
+model klasifikasi \nKelas{} kelas campuran aseton--etanol dari himpunan data UCI
+D1~\cite{uci_d1,ziyatdinov2015}, firmware Rust pada papan ESP32-S3, dan klien pembaruan firmware jarak jauh (OTA).
+Kelas 5C Kelompok 17 membangun sisi platform: broker MQTT, penerimaan data, basis data, dasbor, server OTA, dan
+laporan PDF otomatis~\cite{laporan5c}.
+
+\textbf{Yang berhasil:}
+\begin{itemize}[nosep]
+  \item \textbf{Model.} Regresi logistik mencapai Macro-F1 \fLR{} pada validasi silang per batch; tebak
+        mayoritas hanya \fMaj{} (Bagian~\ref{sec:kinerja}).
+  \item \textbf{Papan.} Model \ukuranBobot{} byte berjalan dengan median \tMed{}~\textmu s dan 0 beda label
+        terhadap Python (Bagian~\ref{sec:papan}).
+  \item \textbf{Telemetri.} Selama uji I2, 1\,860 pesan inferensi yang diterbitkan papan tersimpan seluruhnya di basis
+        data platform, tanpa nomor urut yang hilang (Bagian~\ref{sec:idua}).
+  \item \textbf{Ketahanan.} Papan dan platform pulih sendiri dari gangguan WiFi, daya, dan broker. Jumlah pesan yang
+        hilang menurut platform cocok dengan log papan (Bagian~\ref{sec:ienam}).
+  \item \textbf{OTA.} Pembaruan berhasil, firmware yang tidak sah ditolak, dan firmware yang gagal dibatalkan otomatis
+        (Bagian~\ref{sec:ota}).
+  \item \textbf{Laporan otomatis.} Untuk periode 17--19 Desember 2026 platform mencatat 14\,605 pesan masuk dan 0 ditolak.
+        Dua kali menjalankan rantai laporan menghasilkan statistik yang identik (Bagian~\ref{sec:ilima}).
+\end{itemize}
+
+\textbf{Yang belum:} mode \emph{live} dengan sensor gas, sambungan terenkripsi (TLS), dan pembandingan
+antarperangkat yang memerlukan lebih dari satu papan (Bagian~\ref{sec:keterbatasan}).
+
+% =====================================================================
+\section{Pendahuluan}
+\subsection{Latar belakang}
+Sensor gas semikonduktor oksida logam murah dan mudah dirangkai, tetapi satu sensor merespons banyak gas sekaligus
+dan keluarannya bergeser seiring waktu. Larik beberapa sensor yang dibaca dengan model pengenalan pola dapat
+membedakan gas dan campurannya~\cite{ziyatdinov2015}. Agar berguna di lapangan, model saja tidak cukup. Hasilnya harus
+dikirim, disimpan, dan dipantau, serta firmware perangkat harus dapat diperbarui tanpa membuat perangkat mati.
+
+Penugasan ini membagi sistem tersebut menjadi dua sisi~\cite{panduan}. Keduanya bertemu hanya pada dua kontrak
+teknis, yaitu kontrak MQTT dan kontrak OTA. Gambar~\ref{gbr:arsitektur} menunjukkan pembagiannya.
+
+\begin{figure}[htbp]
+\centering
+\layar{0.8}{gbr/arsitektur.png}
+\caption[Arsitektur sistem kelas 5A dan 5C]{Arsitektur sistem. Papan mengirim telemetri ke broker 5C dan menerima
+firmware dari server OTA 5C.}
+\label{gbr:arsitektur}
+\end{figure}
+
+\subsection{Tujuan}
+\begin{enumerate}[nosep]
+  \item Melatih model klasifikasi \nKelas{} kelas yang dievaluasi tanpa kebocoran antarbatch.
+  \item Menjalankan model yang sama di ESP32-S3 dengan hasil setara Python dan waktu inferensi di bawah
+        anggaran \anggaranWaktu{}~ms.
+  \item Mengirim hasil inferensi ke platform sesuai kontrak, lalu memvalidasi dan menyimpannya tanpa duplikat.
+  \item Menampilkan keadaan perangkat, hasil inferensi, alarm, dan kemajuan OTA pada dasbor.
+  \item Memperbarui firmware dari jarak jauh dengan verifikasi hash dan \emph{rollback}.
+  \item Membangkitkan statistik dan laporan PDF yang dapat dibangun ulang.
+\end{enumerate}
+
+\subsection{Pembagian tanggung jawab}
+\begin{table}[H]
+\centering
+\caption[Pembagian tanggung jawab antarkelas]{Pembagian tanggung jawab antarkelas.}
+\label{tab:tanggung}
+\begin{tabularx}{\textwidth}{L{3.4cm}YY}
+\toprule
+Bagian & Kelas 5A Kelompok 7 & Kelas 5C Kelompok 17 \\
+\midrule
+Data dan model & Kartu data, pembagian data, pelatihan, kuantisasi & -- \\
+Perangkat & Firmware Rust, inferensi, klien MQTT dan OTA & Akun dan hak akses papan di broker \\
+Kontrak & Penerbit sesuai skema & Validasi terhadap skema \\
+Data masuk & Hitungan terbit, dikonfirmasi, dan gagal & Penerimaan, deduplikasi, surat mati, basis data \\
+OTA & Biner uji beserta SHA-256, uji mandiri, \emph{rollback} & Registri, manifes, pengiriman potongan, pemantauan \\
+Pelaporan & Gambar dan angka sisi papan & Dasbor, statistik, laporan PDF otomatis \\
+Uji I1--I6 & Dikerjakan bersama & Dikerjakan bersama \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Linimasa pekerjaan}
+\begin{table}[H]
+\centering
+\caption[Linimasa pekerjaan]{Linimasa pekerjaan, Desember 2026. Sumber: riwayat Git 5A, log uji, dan laporan
+5C~\cite{laporan5c}.}
+\label{tab:linimasa}
+\begin{tabularx}{\textwidth}{L{2.6cm}Y}
+\toprule
+Tanggal & Kegiatan \\
+\midrule
+2 Desember & Draf kontrak 5C selesai \\
+8 Desember & Platform 5C berjalan di server Azure; uji fungsional dengan muatan buatan \\
+10--12 Desember & Data D1 diunduh dan diperiksa, manifes uji dibekukan, model dilatih, nilai kontrak disepakati \\
+15 Desember & Kontrak v1.0 dibekukan (I1); OTA berhasil (I3) dan \emph{rollback} (I4) \\
+17 Desember & Platform pindah ke Railway; telemetri 30 menit (I2); laporan otomatis (I5) \\
+19 Desember & Uji gangguan (I6), uji OTA lanjutan, laporan otomatis periode penuh \\
+21 Desember & Demonstrasi langsung di kelas (Bagian~\ref{sec:demo}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Batasan}
+Angka akurasi dalam laporan ini berasal dari data arsip UCI. Angka itu \textbf{bukan} akurasi mengenali gas sungguhan di
+laboratorium. Papan berjalan dalam mode \emph{replay}, yaitu memutar ulang delapan cuplikan data, sehingga sebaran label
+di platform juga bukan ukuran akurasi. Laporan ini tidak menyatakan platform siap dipakai di lingkungan produksi.
+
+Nama berkas yang disebut sebagai sumber berada di repositori 5A~\cite{repo5a}, kecuali disebut berasal dari
+repositori 5C~\cite{repo5c}.
+
+% =====================================================================
+\section{Landasan Teori}
+\subsection{Larik sensor gas dengan modulasi aliran}
+Hambatan sensor oksida logam berubah ketika permukaannya terkena gas. Besaran yang dipakai adalah perubahan
+relatif terhadap hambatan awal $R_0$:
+\begin{equation}
+  r(t) = \frac{R(t)-R_0}{R_0}.
+\end{equation}
+Pada D1, aliran gas dimodulasi menyerupai siklus napas. Respons tiap sensor dipisah menjadi komponen frekuensi rendah dan
+tinggi, lalu diambil nilainya pada setiap siklus~\cite{ziyatdinov2015}. Setiap sensor menghasilkan 27 fitur: 1 nilai
+maksimum, 13 nilai frekuensi rendah, dan 13 nilai frekuensi tinggi. Untuk \nSensor{} sensor jumlahnya
+$16 \times 27 = \nFitur$ fitur.
+
+\subsection{Regresi logistik multikelas}
+Fitur $x_j$ distandardisasi menjadi $z_j=(x_j-\mu_j)/\sigma_j$. Skor kelas $k$ dan peluangnya adalah
+\begin{equation}
+  s_k = b_k + \sum_{j=1}^{432} w_{kj}\,z_j, \qquad
+  p_k = \frac{e^{s_k}}{\sum_{m=1}^{12} e^{s_m}}.
+\end{equation}
+Kelas yang dipilih adalah kelas dengan skor terbesar. Hiperparameter $C$ mengatur kekuatan regularisasi: makin kecil $C$,
+makin kuat bobot ditekan ke nol.
+
+\subsection{Kuantisasi int8}
+Bobot disimpan sebagai bilangan bulat 8 bit dengan satu skala $S$:
+\begin{equation}
+  q_{kj} = \mathrm{round}\!\left(\frac{w_{kj}}{S}\right), \quad q_{kj}\in[-127,127], \qquad w_{kj}\approx S\,q_{kj}.
+\end{equation}
+Satu bobot memerlukan 1 byte, bukan 4 byte seperti f32. Untuk $12 \times 432$ bobot, ukurannya turun dari 20\,736 byte
+menjadi 5\,184 byte.
+
+\subsection{Macro-F1}
+Untuk kelas $k$ dengan presisi $P_k$ dan \emph{recall} $R_k$,
+\begin{equation}
+  F_{1,k} = \frac{2P_kR_k}{P_k+R_k}, \qquad \text{Macro-F1}=\frac{1}{K}\sum_{k=1}^{K}F_{1,k}.
+\end{equation}
+Setiap kelas berbobot sama, sehingga kelas yang sampelnya sedikit tidak tertutup oleh kelas yang banyak.
+
+\subsection{MQTT dan QoS}
+MQTT adalah protokol terbit--langgan melalui broker~\cite{mqtt311}. Pada QoS~0 pesan dikirim sekali tanpa konfirmasi. Pada QoS~1
+penerima membalas PUBACK, dan pesan yang belum dikonfirmasi dikirim ulang. Akibatnya pesan QoS~1 dapat tiba lebih dari
+sekali, sehingga platform wajib membuang duplikat. Pesan \emph{retained} disimpan broker untuk pelanggan baru, sedangkan
+pesan wasiat diterbitkan broker ketika perangkat hilang kontak.
+
+\subsection{OTA dua slot dan \emph{rollback}}
+Flash papan memiliki dua slot aplikasi. Firmware baru ditulis ke slot pasif, sehingga firmware yang sedang berjalan tidak
+tersentuh. Setelah boot pertama, firmware baru harus dikonfirmasi. Bila tidak, bootloader kembali ke slot
+lama~\cite{espidf}.
+
+\subsection{Istilah}
+\begin{table}[H]
+\centering
+\caption[Daftar istilah]{Istilah yang dipakai dalam laporan ini.}
+\label{tab:istilah}
+\begin{tabularx}{\textwidth}{L{3.2cm}Y}
+\toprule
+Istilah & Arti \\
+\midrule
+Batch & Sekumpulan sampel yang diukur pada sesi hari yang sama \\
+Replay / live & Papan memutar cuplikan data arsip / membaca sensor sungguhan \\
+PUBACK & Tanda terima dari broker untuk pesan QoS~1 \\
+Surat mati & Tabel berisi pesan yang ditolak, lengkap dengan alasannya \\
+Kampanye & Satu kali pengiriman firmware dari server OTA ke papan \\
+Potongan & Bagian firmware berukuran 2048 byte \\
+Slot A / B & Dua tempat firmware di flash (\texttt{ota\_0} dan \texttt{ota\_1}) \\
+Mandek & Tanda dari server bahwa papan terlalu lama tidak maju dalam kampanye \\
+\emph{Brownout} & Papan mulai ulang karena tegangan turun \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Kontrak Bersama}\label{sec:kontrak}
+Kontrak v1.0 dibekukan pada 15 Desember 2026 dalam sesi I1 dan telah ditandatangani perwakilan kelas 5A dan 5C. Berkasnya
+\berkas{kontrak/kontrak_mqtt_v1.0.md} dan \berkas{kontrak/kontrak_ota_v1.0.md}.
+
+\subsection{Kontrak MQTT}
+Setiap topik mengikuti pola berikut, dengan tenant \texttt{kel-07} dan \texttt{device\_id} \texttt{g07-b01}:
+\begin{center}\texttt{iot5/\{tenant\}/\{device\_id\}/\{kategori\}/\{subtopik\}}\end{center}
+ Muatan berformat JSON, paling besar 4096 byte. Tabel~\ref{tab:topik} memuat topik yang disepakati.
+
+\begin{table}[H]
+\centering
+\caption[Topik, QoS, dan laju menurut kontrak]{Topik, QoS, dan laju menurut kontrak.
+Sumber: \berkas{kontrak/kontrak_mqtt_v1.0.md}.}
+\label{tab:topik}
+\begin{tabular}{lccl}
+\toprule
+Subtopik & Penerbit & QoS & Laju maksimum \\
+\midrule
+\texttt{telemetry/inference} & 5A & 1 & 1 per detik \\
+\texttt{telemetry/raw} & 5A & 0 & 10 per detik \\
+\texttt{telemetry/health} & 5A & 1 & 1 per menit \\
+\texttt{event/alarm} & 5A & 1 & jeda minimum 10 detik per jenis \\
+\texttt{state/online} (\emph{retained}) & 5A & 1 & saat sambung dan putus \\
+\texttt{ota/status} & 5A & 1 & setiap perpindahan keadaan \\
+\texttt{ota/ack} & 5A & 1 & satu per potongan \\
+\texttt{ota/offer} & 5C & 1 & satu per kampanye \\
+\texttt{ota/chunk} & 5C & 1 & diatur server, paling cepat 10 per detik \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Setiap muatan dari papan membawa sembilan medan wajib: \texttt{schema\_version}, \texttt{device\_id}, \texttt{msg\_id},
+\texttt{ts}, \texttt{ts\_sync}, \texttt{uptime\_ms}, \texttt{fw\_version}, \texttt{mode}, dan \texttt{synthetic}.
+\texttt{msg\_id} tersusun dari nama papan, nomor boot, dan nomor urut, sehingga tidak berulang setelah papan dimulai
+ulang. Listing~\ref{lst:muatan} adalah pesan asli dari papan, dengan hash dan skor dipendekkan.
+
+\begin{lstlisting}[caption={Contoh pesan \texttt{telemetry/inference} dari papan},label={lst:muatan}]
+{"schema_version":"1.0", "device_id":"g07-b01",
+ "msg_id":"g07-b01-000551-000000003",
+ "ts":"1970-01-01T00:00:02Z", "ts_sync":false, "uptime_ms":2326,
+ "fw_version":"0.1.0", "mode":"replay", "synthetic":false,
+ "model_id":"P1-v1", "model_sha256":"ad1ffc09...",
+ "tugas":"klasifikasi", "label":"ace-0.1-eth-0.3", "label_idx":2,
+ "skor":[0.0, 0.003396, 0.820418, 0.003766, ...],
+ "latensi_inferensi_us":779,
+ "sumber_cuplikan":"D1:day-4-afternoon:exp169"}
+\end{lstlisting}
+
+Pada contoh ini \texttt{ts\_sync} bernilai \texttt{false} karena jam papan belum sinkron. Platform lalu memakai waktu
+terima sebagai gantinya.
+
+\subsection{Kontrak OTA}\label{sec:kontrakota}
+Server menerbitkan manifes pada \texttt{ota/offer}. Isinya antara lain versi, SHA-256, ukuran, jumlah potongan, dan batas
+waktu. Kode versi dihitung sebagai
+\begin{equation}
+  \text{kode} = 10\,000\times\text{mayor} + 100\times\text{minor} + \text{patch},
+\end{equation}
+misalnya 1.2.1 menjadi 10201. Firmware berukuran $S$ byte dikirim dalam $\lceil S/2048\rceil$ potongan. Satu potongan 2048 byte
+menjadi 2732 karakter setelah disandikan base64, sehingga muatannya tetap di bawah 4096 byte. Batas unduh 300 detik dan
+batas uji mandiri 90 detik.
+
+Kontrak mendefinisikan sepuluh keadaan (Gambar~\ref{gbr:keadaan}). Kegagalan sebelum boot berakhir di FAILED dan tidak
+menyentuh slot aktif. Kegagalan setelah boot berakhir di ROLLED\_BACK, lalu papan kembali ke firmware lama.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  k/.style={draw,rounded corners,minimum width=2.9cm,minimum height=0.75cm,font=\scriptsize\ttfamily},
+  g/.style={k,fill=red!10}, h/.style={k,fill=green!12}, p/.style={-{Stealth},thick}, t/.style={font=\scriptsize}]
+\node[k] (idle) at (0,0) {IDLE};
+\node[k] (off) at (3.9,0) {OFFERED};
+\node[k] (dl) at (7.8,0) {DOWNLOADING};
+\node[k] (ver) at (11.7,0) {VERIFYING};
+\node[k] (rtb) at (11.7,-3.2) {READY\_TO\_BOOT};
+\node[k] (reb) at (7.8,-3.2) {REBOOTING};
+\node[k] (st) at (3.9,-3.2) {SELF\_TEST};
+\node[h] (con) at (0,-3.2) {CONFIRMED};
+\node[g] (fail) at (7.8,-1.6) {FAILED};
+\node[g] (rb) at (3.9,-4.8) {ROLLED\_BACK};
+\draw[p] (idle)--(off); \draw[p] (off)--(dl); \draw[p] (dl)--(ver); \draw[p] (ver)--(rtb);
+\draw[p] (rtb)--(reb); \draw[p] (reb)--(st); \draw[p] (st)--(con); \draw[p] (con)--(idle);
+\draw[p,red!70!black] (off)--(fail); \draw[p,red!70!black] (dl)--(fail); \draw[p,red!70!black] (ver)--(fail);
+\draw[p,red!70!black] (fail)--(idle);
+\draw[p,red!70!black] (st)--(rb); \draw[p,red!70!black] (reb)|-(rb); \draw[p] (rb)-|(con);
+\end{tikzpicture}
+\caption[Mesin keadaan klien OTA]{Mesin keadaan klien OTA. Panah hitam adalah jalur berhasil dan pemulihan; panah merah adalah
+jalur gagal. Sumber: \berkas{kontrak/kontrak_ota_v1.0.md}.}
+\label{gbr:keadaan}
+\end{figure}
+
+\subsection{Perubahan dan perbedaan tafsir}
+\begin{itemize}[nosep]
+  \item \textbf{Pola label (15 Desember).} Pola awal platform menolak tanda titik, sedangkan nama kelas D1 memuat titik,
+        misalnya \texttt{ace-0.1}. Akibatnya 1\,372 pesan inferensi ditolak. Penyebabnya terlihat di surat mati. Pola diperbaiki, lalu
+        seluruh pesan itu diproses ulang dengan waktu terima aslinya.
+  \item \textbf{Batas uji mandiri.} Manifes I3 dan I4 membawa 60 detik, bukan 90 detik, karena konfigurasi server dibuat dari
+        templat lama. Uji mandiri selesai sekitar 6 detik setelah boot, sehingga hasilnya tetap sah.
+  \item \textbf{Amandemen A1 (17 Desember).} Kredit Azure 5C habis. Broker pindah dari server Azure ke
+        \texttt{caboose.proxy.rlwy.net:13537} di Railway. Topik dan muatan tidak berubah. I3 dan I4 berjalan di server Azure,
+        sedangkan I2, I6, dan uji OTA lanjutan di Railway.
+  \item \textbf{Amandemen A2 (19 Desember).} Untuk kampanye uji: laju 5 potongan per detik, jeda antarputaran 15 detik,
+        paling banyak 6 putaran, dan batas unduh 600 detik.
+\end{itemize}
+
+% =====================================================================
+\section{Data dan Pembagiannya}
+\subsection{Kartu data}
+Tugas D1 memakai himpunan data UCI yang memuat \nSampel{} sampel dari \nSensor{} sensor gas. Identitasnya ada di
+Tabel~\ref{tab:kartu} dan sebaran kelasnya di Tabel~\ref{tab:distribusi}. Kelas tidak seimbang: 3 sampai 8
+sampel per kelas.
+
+\begin{table}[H]
+\centering
+\caption[Identitas himpunan data D1]{Identitas himpunan data D1. Sumber: \berkas{data/kartu_data_D1.md}.}
+\label{tab:kartu}
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Butir & Isi \\
+\midrule
+Nama & Gas Sensor Array Under Flow Modulation~\cite{uci_d1} \\
+DOI / lisensi & 10.24432/C5BG7G / CC BY 4.0 \\
+Jumlah sampel & \nSampel{} (satu baris per sampel di \berkas{features.csv}) \\
+Jumlah fitur & \nFitur{} (\nSensor{} sensor; turunan $(R-R_0)/R_0$) \\
+Jumlah kelas & \nKelas{} (udara, aseton, etanol, dan campurannya) \\
+Batch & \nBatch{} batch hari pengukuran \\
+Mutu & 0 nilai hilang, 0 \texttt{exp} ganda, 0 baris dibuang \\
+SHA-256 \berkas{features.csv} & \texttt{\shaFitur} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kolom \berkas{ace_conc}, \berkas{eth_conc}, \berkas{gas}, dan \berkas{col} tidak dipakai sebagai masukan
+karena membocorkan label.
+
+\begin{table}[H]
+\centering
+\caption[Distribusi kelas dan batch D1]{Distribusi kelas dan batch D1. Sumber: \berkas{data/kartu_data_D1.md}.}
+\label{tab:distribusi}
+\begin{tabular}{lr@{\hspace{3em}}lr}
+\toprule
+Kelas & Jumlah & Batch & Jumlah \\
+\midrule
+air & 8 & day-1-morning & 19 \\
+ace-0.1 & 6 & day-2-morning & 10 \\
+ace-0.3 & 6 & day-2-afternoon & 10 \\
+ace-1 & 3 & day-3-morning & 11 \\
+eth-0.1 & 6 & day-4-afternoon & 8 \\
+eth-0.3 & 4 & & \\
+eth-1 & 5 & & \\
+ace-0.1-eth-0.1 & 4 & & \\
+ace-0.1-eth-0.3 & 5 & & \\
+ace-0.1-eth-1 & 3 & & \\
+ace-0.3-eth-0.1 & 5 & & \\
+ace-1-eth-0.1 & 3 & & \\
+\midrule
+Total & 58 & Total & 58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protokol pembagian}
+Satuan pembagian adalah \textbf{batch}. Sampel dalam satu batch diukur pada hari yang sama, sehingga
+berbagi kondisi sensor (\emph{drift}). Pembagian acak akan membocorkan kondisi itu ke data uji dan
+membuat skor terlalu optimistis. Karena itu dipakai \emph{GroupKFold} per batch: setiap lipatan menguji
+satu batch utuh dan melatih dengan empat batch lainnya.
+
+Manifes uji dibekukan dan di-\emph{commit} ke Git \textbf{sebelum} skrip pelatihan ditulis
+(\berkas{hasil/manifes_uji.json}, SHA-256 \texttt{\shaManifes}). Urutan \emph{commit} ini dapat
+diperiksa dengan \texttt{git log}.
+
+% =====================================================================
+\section{Metode Sisi Tepi (Kelas 5A)}
+\subsection{Pra-pemrosesan dan model}
+Fitur distandardisasi (\emph{StandardScaler}). Penskala berada di dalam \emph{pipeline}, sehingga
+rerata dan simpangan baku hanya dihitung dari data latih setiap lipatan. Tiga model pada
+Tabel~\ref{tab:model} dibandingkan dengan scikit-learn~1.10.0~\cite{sklearn}, NumPy~2.5.5, dan Python~3.13.17
+(\berkas{hasil/lingkungan.txt}).
+
+\begin{table}[H]
+\centering
+\caption[Model dan ruang penyetelan]{Model dan ruang penyetelan. Sumber: \berkas{src/konfigurasi.yaml}.}
+\label{tab:model}
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Model & Ruang penyetelan \\
+\midrule
+Tebak mayoritas & -- (garis dasar) \\
+Regresi logistik & $C \in \{0{,}001;\ 0{,}01;\ 0{,}1;\ 1;\ 10;\ 100\}$, \texttt{max\_iter} 5000 \\
+MLP kecil & satu lapis tersembunyi 8 atau 16 neuron; $\alpha \in \{10;\ 1;\ 0{,}1;\ 0{,}01\}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validasi silang bersarang}
+Lingkar luar: 5 lipatan, satu batch uji per lipatan. Lingkar dalam: di antara batch latih, satu batch
+bergantian menjadi validasi untuk memilih hiperparameter. Metrik utama Macro-F1, karena kelas tidak
+seimbang (3 sampai 8 sampel per kelas). \emph{Seed} \seed.
+
+\textbf{Aturan pemilihan model} (ditulis sebelum melatih): model yang lebih rumit dipakai hanya bila
+rerata Macro-F1 lingkar luar lebih tinggi \emph{dan} unggul di sedikitnya 4 dari 5 batch; selain itu
+dipakai regresi logistik.
+
+\subsection{Model untuk papan}
+Model papan adalah regresi logistik ($C=\modelC$) yang dilatih dengan \nLatihPapan{} sampel. Batch
+\texttt{day-4-afternoon} (8 sampel) ditahan untuk uji \emph{replay}; batch ini dipilih karena paling
+akhir menurut waktu, bukan karena skornya. Bobot dikuantisasi int8 simetris dengan satu skala; bias,
+rerata, dan skala tetap f32. Ukuran \ukuranBobot{} byte (anggaran \anggaranBobot{} byte), penyangga kerja
+\penyangga{} byte (anggaran \anggaranPenyangga{} byte). Sumber: \berkas{firmware/src/model.rs}. Anggaran ini ditetapkan
+sebelum pelatihan. Papan yang dipakai adalah ESP32-S3 revisi v0.2 dengan flash 16 MB.
+
+\subsection{Firmware}
+Firmware ditulis dalam Rust di atas ESP-IDF v5.5~\cite{espidf} melalui \texttt{esp-idf-svc}~\cite{espidfsvc}.
+Modul dipisah sesuai fungsi; modul inferensi tidak memanggil jaringan
+(Tabel~\ref{tab:modul}). Flash 16~MB dibagi menjadi dua slot aplikasi supaya pembaruan OTA dapat dibatalkan
+(Tabel~\ref{tab:partisi}).
+
+\begin{table}[H]
+\centering
+\caption[Modul firmware]{Modul firmware. Sumber: \berkas{firmware/src/}.}
+\label{tab:modul}
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Modul & Fungsi \\
+\midrule
+\berkas{main.rs} & alur utama: replay, WiFi, pesan 1 per detik, layanan OTA di sela inferensi \\
+\berkas{model.rs} & bobot int8 dan parameter (dibangkitkan dari Python) \\
+\berkas{inferensi.rs} & perhitungan skor; tanpa heap dan tanpa jaringan \\
+\berkas{akuisisi.rs} & sumber data: cuplikan replay (mode live menyusul) \\
+\berkas{telemetri.rs} & penyusun JSON sesuai kontrak MQTT \\
+\berkas{jaringan.rs} & WiFi, sinkronisasi jam (SNTP), dan klien MQTT dengan pesan wasiat \\
+\berkas{simpanan.rs} & nomor boot serta kredensial WiFi dan MQTT di NVS \\
+\berkas{ota.rs} & klien OTA: manifes, potongan ke offset, ack, SHA-256, uji mandiri, rollback \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[Tata letak partisi flash 16 MB]{Tata letak partisi flash 16 MB. Sumber: \berkas{firmware/partisi.csv}.}
+\label{tab:partisi}
+\begin{tabular}{llrr}
+\toprule
+Nama & Jenis & Offset & Ukuran \\
+\midrule
+nvs & data & 0x9000 & 24 KB \\
+otadata & data & 0xF000 & 8 KB \\
+phy\_init & data & 0x11000 & 4 KB \\
+ota\_0 (slot A) & app & 0x20000 & 4 MB \\
+ota\_1 (slot B) & app & 0x420000 & 4 MB \\
+berkas & data & 0x820000 & 7{,}875 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Klien OTA}
+Klien OTA (\berkas{firmware/src/ota.rs}) mengikuti \berkas{kontrak/kontrak_ota_v1.0.md}:
+\begin{enumerate}[nosep]
+  \item Manifes \texttt{ota/offer} diperiksa: \texttt{device\_id}, versi harus naik kecuali
+        \texttt{allow\_downgrade}, dan ukuran firmware muat di slot pasif.
+  \item Setiap potongan \texttt{ota/chunk} (2048 byte, base64) diperiksa SHA-256-nya lalu ditulis ke
+        posisi \texttt{seq}~$\times$~2048 di slot pasif, sehingga potongan ganda atau tidak berurutan tidak
+        merusak hasil. Satu \texttt{ota/ack} dikirim per potongan.
+  \item Setelah semua potongan tiba, SHA-256 seluruh firmware dihitung dari flash. Slot baru baru ditandai
+        untuk boot bila hash cocok.
+  \item Pada boot pertama dari slot baru, papan menjalankan uji mandiri: satu cuplikan acuan harus ditebak
+        benar dan MQTT harus tersambung. Bila lulus, firmware dikonfirmasi. Bila gagal atau melewati batas
+        waktu, papan memerintahkan \emph{rollback} ke slot lama.
+\end{enumerate}
+Seluruh perpindahan keadaan dilaporkan ke \texttt{ota/status}. Biner uji dibangun dengan
+\berkas{tools/buat_biner_ota.ps1}.
+
+% =====================================================================
+\section{Metode Platform (Kelas 5C)}\label{sec:platform}
+Bagian ini merangkum rancangan platform menurut laporan akhir Kelas 5C Kelompok 17~\cite{laporan5c}. Nama berkas pada
+bagian ini berada di repositori 5C~\cite{repo5c}.
+
+\subsection{Arsitektur dan lingkungan}
+Satu proses Rust menjalankan tiga layanan: penerimaan pesan (\emph{ingestion}), server OTA, dan REST API yang juga
+menyajikan dasbor React. Penerimaan dan server OTA memakai dua identitas MQTT terpisah supaya hak aksesnya dapat
+dibatasi sendiri-sendiri. Platform berjalan di mesin virtual Azure sejak 8 Desember, lalu dipindah ke Railway pada
+17 Desember: satu kontainer berisi broker Mosquitto dan platform, ditambah layanan MySQL terpisah.
+
+\begin{table}[H]
+\centering
+\caption[Komponen platform 5C]{Komponen platform dan lokasi kodenya di repositori 5C. Sumber:~\cite{laporan5c}.}
+\label{tab:komponen}
+\begin{tabularx}{\textwidth}{YL{7.6cm}}
+\toprule
+Komponen & Berkas \\
+\midrule
+Skema muatan & \berkas{platform/skema/muatan_v1.0.json} \\
+Penerimaan pesan dan aturan validasi & \berkas{platform/ingestion/} \\
+Server OTA & \berkas{platform/ota_server/} \\
+REST API dan konfigurasi & \berkas{platform/src/} \\
+Skema dan migrasi basis data (MySQL 9.7.4) & \berkas{platform/basisdata/} \\
+Dasbor React & \berkas{platform/dasbor/src/pages/} \\
+Hak akses broker (Mosquitto 2.0.21) & \berkas{deploy/mosquitto/iot5_acl} \\
+Rantai laporan & \berkas{laporan_otomatis/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validasi dan surat mati}
+Setiap pesan diperiksa berurutan terhadap skema (Tabel~\ref{tab:validasi}). Aturan pertama yang gagal menjadi alasan
+penolakan. Pesan yang ditolak tidak dibuang, tetapi disimpan utuh di tabel \texttt{surat\_mati} beserta alasan, waktu
+terima, dan topik asalnya.
+
+\begin{table}[H]
+\centering
+\caption[Aturan validasi platform]{Aturan validasi platform. V0, V4b, dan V5b adalah tambahan
+5C. Sumber:~\cite{laporan5c}.}
+\label{tab:validasi}
+\begin{tabularx}{\textwidth}{lL{5.9cm}Y}
+\toprule
+Kode & Alasan & Pemeriksaan \\
+\midrule
+V6 & \texttt{terlalu\_besar} & lebih dari 4096 byte, diperiksa sebelum diurai \\
+V0 & \texttt{topik\_tidak\_dikenal} & topik di luar pola kontrak \\
+V1 & \texttt{json\_tidak\_sah} & bukan objek JSON yang sah \\
+V2 & \texttt{versi\_tidak\_dikenal} & \texttt{schema\_version} bukan 1.0 \\
+V3 & \texttt{medan\_hilang} & medan wajib tidak ada \\
+V4 & \texttt{tipe\_salah} & tipe medan tidak sesuai \\
+V4b & \texttt{nilai\_tidak\_diizinkan} & di luar daftar nilai atau pola karakter \\
+V5 & \texttt{id\_tidak\_cocok} & \texttt{device\_id} berbeda dengan topik \\
+V5b & \texttt{perangkat\_tidak\_terdaftar} & papan atau tenant belum terdaftar \\
+V7 & (dibuang dan dihitung) & \texttt{msg\_id} sudah ada untuk papan itu \\
+V8 & (disimpan dan ditandai) & angka di luar rentang wajar \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deduplikasi, waktu, dan basis data}
+\textbf{Deduplikasi.} Keunikan pasangan \texttt{device\_id} dan \texttt{msg\_id} ditegakkan oleh basis data, bukan hanya
+oleh kode. Dua proses penerima yang berjalan bersamaan tetap tidak dapat menyimpan pesan yang sama dua kali.
+
+\textbf{Waktu.} Waktu papan dipakai bila jam papan sudah sinkron. Bila belum, atau bila pesan itu adalah pesan wasiat,
+platform memakai waktu terima.
+
+\textbf{Tabel.} Telemetri bervolume tinggi dipisah dari tabel kejadian. Setiap baris menyimpan medan \texttt{mode},
+\texttt{synthetic}, dan \texttt{schema\_version}, sehingga data buatan dapat disaring sampai ke laporan akhir. Tabel inferensi
+memiliki tiga indeks: untuk deduplikasi, untuk deret waktu per papan, dan untuk kueri laporan per periode.
+
+\textbf{Penghitung.} Jumlah pesan masuk, diterima, ditolak, dan duplikat disimpan per jam untuk setiap papan.
+
+\subsection{Dasbor}
+Dasbor (\url{https://e-nose-kopi-production.up.railway.app}) memuat enam butir wajib pada
+Tabel~\ref{tab:dasbor}. Tindakan yang mengubah keadaan, seperti mengunggah firmware atau memulai kampanye, memerlukan
+token admin. Dasbor adalah alat pemantauan, bukan sumber angka laporan resmi.
+
+\begin{table}[H]
+\centering
+\caption[Butir wajib dasbor]{Butir wajib dasbor dan statusnya. Sumber:~\cite{laporan5c}.}
+\label{tab:dasbor}
+\begin{tabularx}{\textwidth}{lL{4cm}Yl}
+\toprule
+Kode & Butir & Isi & Status \\
+\midrule
+D1 & Keadaan perangkat & Daring, luring terberitahu, dan hilang kontak. Luring terberitahu belum pernah terjadi pada
+papan nyata & Sebagian \\
+D2 & Versi firmware & Diambil dari telemetri, bukan dari catatan unggahan & Lulus \\
+D3 & Deret inferensi & Dengan penyaring rentang waktu dan data sintetis & Lulus \\
+D4 & Kemajuan OTA & Keadaan, potongan diterima, putaran, dan tanda mandek & Lulus \\
+D5 & Kesehatan penerimaan & Masuk, diterima, ditolak, duplikat, dan isi surat mati & Lulus \\
+D6 & Alarm & Alarm aktif dan riwayatnya & Lulus \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Server OTA}
+Registri menyimpan setiap biner bersama versi, SHA-256, ukuran, dan kanalnya. Biner bertanda \texttt{-failtest} atau
+\texttt{-bootfail} hanya dapat masuk kanal uji. Sebelum manifes diterbitkan, server memeriksa bahwa berkas di disk masih
+sesuai dengan SHA-256 di registri. Tabel~\ref{tab:biner} memuat biner yang diuji.
+
+\begin{table}[H]
+\centering
+\caption[Biner firmware yang diuji]{Biner firmware yang diuji di papan. Sumber: \berkas{hasil/ota/biner_ota.json},
+\berkas{hasil/ota/biner_ota_05_07.json} (repositori 5A).}
+\label{tab:biner}
+\begin{tabular}{lrrrl}
+\toprule
+Versi & Kode & Ukuran (byte) & Potongan & SHA-256 (16 digit awal) \\
+\midrule
+0.1.0 & 100 & 1\,218\,416 & 595 & \texttt{e3cc86b2ee36cdb9} \\
+1.1.0 & 10100 & 1\,218\,416 & 595 & \texttt{6475badfacced04c} \\
+1.2.0-failtest & 10200 & 1\,218\,096 & 595 & \texttt{43ab56a45e79b719} \\
+1.2.1 & 10201 & 1\,225\,120 & 599 & \texttt{98a9eccc60bc2151} \\
+1.2.2-bootfail & 10202 & 427\,120 & 209 & \texttt{26037fff6463be51} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Potongan mulai dikirim setelah papan melapor DOWNLOADING. Potongan yang belum dikonfirmasi dikirim ulang dalam putaran
+berikutnya. Pada I3 server mengirim 20 potongan per detik, padahal papan hanya mengakui 7--8 per detik, sehingga 595
+potongan terkirim 1\,116 kali dalam tiga putaran. Setelah laju diturunkan menjadi 6 per detik, I4 cukup satu putaran
+dengan 595 kiriman.
+
+Server menandai papan \textbf{mandek} bila DOWNLOADING tanpa kemajuan lebih dari 60 detik, atau bila keadaan lain
+melewati batas waktunya.
+
+\subsection{Statistik dan laporan otomatis}\label{sec:rantai}
+Satu perintah menjalankan tujuh tahap pada Gambar~\ref{gbr:rantai}. Periode data adalah parameter perintah. Templat
+laporan tidak memuat angka; semua angka berasal dari \berkas{nilai.tex} yang dibangkitkan dari \berkas{stat.json}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[k/.style={draw,rounded corners,fill=blue!6,minimum width=3.1cm,minimum height=1.05cm,align=center,font=\scriptsize},
+  p/.style={-{Stealth},thick}]
+\node[k] (a) at (0,0) {1. Kueri\\ \texttt{query/*.sql}};
+\node[k] (b) at (3.9,0) {2. Agregasi\\ \texttt{dat/*.dat}};
+\node[k] (c) at (7.8,0) {3. Statistik\\ \texttt{stat.json}};
+\node[k] (d) at (11.7,0) {4. gnuplot\\ \texttt{gbr/*.pdf}};
+\node[k] (e) at (11.7,-1.9) {5. Nilai ke \LaTeX\\ \texttt{nilai.tex}};
+\node[k] (f) at (7.8,-1.9) {6. pdflatex\\ \texttt{laporan.pdf}};
+\node[k] (g) at (3.9,-1.9) {7. Hash dan arsip\\ \texttt{*.sha256}};
+\draw[p] (a)--(b); \draw[p] (b)--(c); \draw[p] (c)--(d); \draw[p] (d)--(e); \draw[p] (e)--(f); \draw[p] (f)--(g);
+\end{tikzpicture}
+\caption[Rantai laporan otomatis]{Rantai laporan otomatis platform 5C dan berkas yang ditinggalkan tiap tahap.
+Sumber:~\cite{laporan5c}.}
+\label{gbr:rantai}
+\end{figure}
+
+Laju penolakan dan laju duplikat dihitung terhadap jumlah pesan masuk:
+\begin{equation}
+ N_{\text{masuk}} = N_{\text{terima}}+N_{\text{tolak}}+N_{\text{dup}}, \quad
+ r_{\text{tolak}} = \frac{N_{\text{tolak}}}{N_{\text{masuk}}}\times100\%, \quad
+ r_{\text{dup}} = \frac{N_{\text{dup}}}{N_{\text{masuk}}}\times100\%.
+\end{equation}
+Kelatenan ujung ke ujung adalah selisih waktu terima platform dan waktu papan, hanya untuk pesan yang jamnya sudah
+sinkron. Perbandingan antarperangkat dirancang memakai uji $\chi^2$ dengan ukuran efek $V$ Cram\'er~\cite{cramer}. Karena
+hasil inferensi per detik saling berkorelasi, data dijarangkan dan selang kepercayaannya memakai bootstrap
+blok~\cite{kunsch}.
+
+\subsection{Keamanan}\label{sec:keamanan}
+\begin{itemize}[nosep]
+  \item \textbf{Akun dan ACL.} Setiap papan memiliki akun sendiri dan hanya dapat menulis di ruang topiknya. Hanya server
+        OTA yang dapat menerbitkan \texttt{ota/offer} dan \texttt{ota/chunk}. Uji ACL di Railway: 4 dari 4 percobaan
+        terlarang ditolak.
+  \item \textbf{Teks dari papan bukan perintah.} Medan teks dibatasi pola karakter, pesan alarm dibersihkan, dan nilai
+        yang masuk ke \LaTeX{} disandikan. \texttt{pdflatex} berjalan tanpa \emph{shell escape} dan dengan batas waktu.
+  \item \textbf{Kredensial.} Kata sandi papan disimpan di NVS lewat program terpisah, sehingga tidak ikut di firmware
+        OTA. Rahasia platform dibaca dari variabel lingkungan. Repositori hanya memuat contoh dengan nilai
+        kosong.
+  \item \textbf{TLS.} Tidak dipakai pada kontrak v1.0. Ini keputusan bersama karena tidak sempat diuji sebelum tenggat.
+\end{itemize}
+
+% =====================================================================
+\section{Hasil}
+Hasil disajikan menurut alur kerja: model di Python, model di papan, uji fungsional platform, uji integrasi I1 sampai
+I6, pembaruan OTA, lalu demonstrasi di kelas. Tangkapan layar dikumpulkan di Lampiran~\ref{sec:layar}.
+
+\subsection{Kinerja model}\label{sec:kinerja}
+Tabel~\ref{tab:metrik} merangkum ketiga model, sedangkan Tabel~\ref{tab:lipatan} dan
+Gambar~\ref{gbr:lipatan} merinci skor tiap batch uji.
+
+\begin{table}[H]
+\centering
+\caption[Ringkasan metrik lingkar luar]{Ringkasan metrik lingkar luar (rerata $\pm$ simpangan baku, 5 lipatan).
+Sumber: \berkas{hasil/metrik_P1.json}.}
+\label{tab:metrik}
+\begin{tabular}{lccc}
+\toprule
+Model & Macro-F1 & \emph{Balanced accuracy} & Akurasi \\
+\midrule
+Tebak mayoritas & \fMaj & \baMaj & \akMaj \\
+Regresi logistik & \fLR & \baLR & \akLR \\
+MLP kecil & \fMLP & \baMLP & \akMLP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[Macro-F1 per batch uji]{Macro-F1 per batch uji. Sumber: \berkas{hasil/skor_per_lipatan.csv}.}
+\label{tab:lipatan}
+\begin{tabular}{lrccc}
+\toprule
+Batch uji & $n$ & Mayoritas & Reg.\ logistik & MLP kecil \\
+\midrule
+day-1-morning & 19 & 0{,}027 & 0{,}833 & 0{,}750 \\
+day-2-afternoon & 10 & 0{,}037 & 0{,}704 & 0{,}852 \\
+day-2-morning & 10 & 0{,}000 & 0{,}852 & 1{,}000 \\
+day-3-morning & 11 & 0{,}015 & 0{,}439 & 0{,}879 \\
+day-4-afternoon & 8 & 0{,}000 & 0{,}833 & 0{,}611 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/skor_per_lipatan.pdf}
+\caption[Macro-F1 per lipatan validasi silang]{Macro-F1 per lipatan validasi silang. Sumber data:
+\berkas{dok/dat/skor_per_lipatan.dat}; skrip: \berkas{dok/gnuplot/skor_per_lipatan.gp}.}
+\label{gbr:lipatan}
+\end{figure}
+
+MLP kecil memiliki rerata lebih tinggi, tetapi hanya unggul di 3 dari 5 batch
+(Tabel~\ref{tab:lipatan}). Menurut aturan yang ditetapkan sebelumnya, model yang dipakai adalah
+\textbf{regresi logistik}. Simpangan baku yang besar dan skor rendah pada \texttt{day-3-morning}
+menunjukkan pengaruh pergeseran kondisi antarhari; dengan hanya \nSampel{} sampel, selisih antarmodel
+belum dapat disimpulkan bermakna.
+
+\begin{figure}[htbp]
+\centering
+\gambar[0.65]{gbr/matriks_kerancuan.pdf}
+\caption[Matriks kerancuan regresi logistik]{Matriks kerancuan regresi logistik, gabungan 5 lipatan luar (58 sampel). Sumber data:
+\berkas{dok/dat/matriks_kerancuan_reglog.dat}; skrip: \berkas{dok/gnuplot/matriks_kerancuan.gp}.}
+\label{gbr:kerancuan}
+\end{figure}
+
+Gambar~\ref{gbr:kerancuan} menunjukkan sebagian besar sampel berada di diagonal. Kesalahan terbanyak
+terjadi pada campuran dengan aseton 0,1\%, misalnya \texttt{ace-0.1-eth-1} yang ditebak
+\texttt{eth-1}; pola yang sama muncul pada uji replay di papan.
+
+\subsection{Model di papan}\label{sec:papan}
+\subsubsection{Kesetaraan dengan Python}
+Model papan dijalankan atas 100 vektor acuan (58 sampel asli dan 42 vektor sintetis campuran).
+Selisih peluang terbesar terhadap Python f32 adalah \selisihMaks{} (rerata \selisihRerata; ambang
+\ambangSelisih), dengan 0 beda label. Terhadap simulasi int8 di Python, selisihnya \selisihInt.
+Sumber: \berkas{hasil/uji_acuan_papan_ringkasan.json}.
+
+\begin{figure}[htbp]
+\centering
+\gambar[0.5]{gbr/kesetaraan_skor.pdf}
+\caption[Skor kelas papan terhadap Python]{Skor kelas dari papan terhadap skor dari Python untuk 100 vektor acuan dan 12 kelas (1200 titik). Sumber data:
+\berkas{dok/dat/kesetaraan_skor.dat}; skrip: \berkas{dok/gnuplot/kesetaraan_skor.gp}.}
+\label{gbr:kesetaraan}
+\end{figure}
+
+Seluruh titik pada Gambar~\ref{gbr:kesetaraan} berimpit dengan garis $y=x$, artinya kuantisasi int8
+di papan tidak menggeser skor secara berarti.
+
+\subsubsection{Waktu inferensi}
+Waktu satu inferensi diukur \nUlang{} kali di papan (Tabel~\ref{tab:waktu}). Sebaran kumulatifnya ada di
+Gambar~\ref{gbr:waktu}.
+
+\begin{table}[H]
+\centering
+\caption[Sebaran waktu inferensi di ESP32-S3]{Sebaran waktu inferensi di ESP32-S3 (\nUlang{} pengukuran,
+\cpuMhz{} MHz, cache panas). Sumber: \berkas{hasil/waktu_inferensi_ringkasan.json}.}
+\label{tab:waktu}
+\begin{tabular}{lr}
+\toprule
+Statistik & Waktu (\textmu s) \\
+\midrule
+Minimum & \tMin \\
+Median & \tMed \\
+Rerata & \tRerata \\
+Persentil ke-95 & \tPsembilanlima \\
+Persentil ke-99 & \tPsembilansembilan \\
+Maksimum & \tMaks \\
+Pemanggilan pertama (cache dingin) & \tDingin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar[0.6]{gbr/waktu_inferensi.pdf}
+\caption[CDF empiris waktu inferensi]{CDF empiris waktu inferensi di ESP32-S3. Sumber data:
+\berkas{dok/dat/waktu_inferensi_cdf.dat}; skrip: \berkas{dok/gnuplot/waktu_inferensi.gp}.}
+\label{gbr:waktu}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\gambar[0.6]{gbr/histogram_waktu.pdf}
+\caption[Histogram waktu inferensi]{Histogram waktu inferensi di ESP32-S3 (\nUlang{} pengukuran, sumbu tegak logaritmik). Sumber data:
+\berkas{dok/dat/waktu_inferensi_histogram.dat}; skrip: \berkas{dok/gnuplot/histogram_waktu.gp}.}
+\label{gbr:histogram}
+\end{figure}
+
+Sebaran waktu membentuk tiga kelompok (Gambar~\ref{gbr:histogram}): sebagian besar di sekitar
+775--850~\textmu s, lalu kelompok kecil di sekitar 930~\textmu s dan 980--1060~\textmu s, yang
+kemungkinan disebabkan interupsi sistem atau cache. Seluruh pengukuran berada jauh di bawah anggaran \anggaranWaktu{}~ms. Biner yang diuji:
+\berkas{uji_m4.bin}, SHA-256 \texttt{\shaFwMempat}.
+
+\subsubsection{Mode replay}
+Delapan cuplikan dari batch yang ditahan diputar ulang di papan (Tabel~\ref{tab:replay}).
+
+\begin{table}[H]
+\centering
+\caption[Hasil replay di papan]{Hasil replay di papan untuk batch \texttt{day-4-afternoon} yang tidak
+dipakai melatih model papan. Sumber: \berkas{hasil/replay_hasil.csv}.}
+\label{tab:replay}
+\begin{tabular}{rllcr}
+\toprule
+\texttt{exp} & Label acuan & Prediksi papan & Benar & Waktu (\textmu s) \\
+\midrule
+167 & ace-0.3 & ace-0.3 & ya & 1\,458 \\
+168 & eth-0.1 & eth-0.1 & ya & 775 \\
+169 & ace-0.1-eth-0.3 & ace-0.1-eth-0.3 & ya & 772 \\
+171 & ace-0.1 & ace-0.1 & ya & 775 \\
+172 & ace-1-eth-0.1 & ace-1-eth-0.1 & ya & 772 \\
+178 & ace-1-eth-0.1 & ace-1-eth-0.1 & ya & 775 \\
+179 & ace-0.1-eth-1 & eth-1 & tidak & 773 \\
+181 & ace-0.1-eth-1 & eth-1 & tidak & 774 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Papan menebak benar \benarReplay{} dari \nReplay{} cuplikan, dengan 0 beda label terhadap Python
+(selisih peluang maksimum \selisihReplay). Kedua kesalahan sama: campuran \texttt{ace-0.1-eth-1}
+ditebak \texttt{eth-1}, yakni komponen aseton 0,1\% tidak terdeteksi di samping etanol 1\%.
+Waktu cuplikan pertama lebih lama karena cache masih dingin. Angka ini berasal dari data arsip,
+\textbf{bukan} akurasi mengenali gas nyata.
+
+\subsection{Uji fungsional platform}\label{sec:fungsional}
+Sebelum papan tersambung, 5C menguji platform dengan muatan buatan bertanda \texttt{synthetic: true}. Uji volume dan uji hak
+akses dijalankan kemudian (Tabel~\ref{tab:fungsional}).
+
+\begin{table}[H]
+\centering
+\caption[Uji fungsional platform]{Uji fungsional platform. Berkas bukti berada di repositori 5C.
+Sumber:~\cite{laporan5c}.}
+\label{tab:fungsional}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm}YL{5.2cm}}
+\toprule
+Uji & Hasil & Berkas bukti \\
+\midrule
+Penolakan pesan dan karakter khusus & 12 dari 12 kasus lulus, termasuk label berisi perintah \LaTeX &
+\berkas{hasil/server_20261208/uji_penolakan.log} \\
+Deduplikasi QoS 1 & 300 pesan unik, 40 duplikat sengaja, dan 1 pemutusan paksa menghasilkan 300 baris &
+\berkas{hasil/server_20261208/bukti_dedup.log} \\
+Server OTA dengan simulator & 8 dari 8 skenario lulus & \berkas{hasil/server_20261208/sim_ota_ringkasan.log} \\
+Volume basis data & 200\,000 baris: jendela 1 jam paling lama 25 ms, 24 jam 291 ms, 7 hari 5,2 detik &
+\berkas{hasil/server_20261215/uji_volume_db.log} \\
+Hak akses broker & 4 dari 4 percobaan terlarang ditolak & \berkas{hasil/uji_acl.log} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Uji integrasi 5A--5C}\label{sec:integrasi}
+Tabel~\ref{tab:integrasi} merangkum enam uji integrasi. I3 dan I4 dirinci pada Bagian~\ref{sec:ota}.
+
+\begin{table}[H]
+\centering
+\caption[Ringkasan uji integrasi I1 sampai I6]{Ringkasan uji integrasi I1 sampai I6.}
+\label{tab:integrasi}
+\begin{tabularx}{\textwidth}{lL{3.4cm}Yl}
+\toprule
+Kode & Tanggal & Inti hasil & Status \\
+\midrule
+I1 & 15 Desember & Kontrak v1.0 dibekukan; muatan papan diurai platform & Lulus \\
+I2 & 17 Desember & 31 menit telemetri: 1\,860 terbit, 1\,860 tersimpan & Lulus \\
+I3 & 15 Desember & OTA 0.1.0 ke 1.1.0, CONFIRMED & Lulus \\
+I4 & 15 Desember & OTA 1.2.0-failtest, kembali otomatis ke 1.1.0 & Lulus \\
+I5 & 17 dan 19 Desember & Laporan otomatis; dua jalan identik; 28 dari 28 angka cocok dengan hitungan manual & Lulus \\
+I6 & 19 Desember & Pulih sendiri dari gangguan WiFi, daya, dan broker & Lulus \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Kontrak (I1)}
+Papan menerbitkan muatan \texttt{telemetry/inference}, lalu platform mengurainya. Sesi ini mengungkap masalah pola label
+yang menolak 1\,372 pesan. Setelah pola diperbaiki, seluruh pesan itu diproses ulang (Bagian~\ref{sec:kontrak}).
+
+\subsubsection{Telemetri (I2)}\label{sec:idua}
+Papan dibiarkan mengirim selama \iduaMenit{} menit (\iduaDetik{} detik) ke broker 5C. Firmware 1.1.1
+mencetak jumlah pesan per topik setiap menit: diantrekan, dikonfirmasi broker (PUBACK), dan gagal
+(Tabel~\ref{tab:idua}).
+
+\begin{table}[H]
+\centering
+\caption[Jumlah pesan per topik selama uji I2]{Jumlah pesan per topik dari sisi papan selama uji I2.
+Sumber: \berkas{hasil/i2/hitung_i2.json}.}
+\label{tab:idua}
+\begin{tabular}{lrrr}
+\toprule
+Topik & Dikirim & Dikonfirmasi broker & Gagal \\
+\midrule
+\texttt{telemetry/inference} & \iduaInf & \iduaInf & 0 \\
+\texttt{telemetry/health} & \iduaHealth & \iduaHealth & 0 \\
+\texttt{telemetry/raw} & 0 & 0 & 0 \\
+\texttt{event/alarm} & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Laju inferensi sesuai kontrak (sekitar 1 pesan per detik). \texttt{telemetry/raw} bernilai 0 karena
+mode replay tidak mengirim data mentah. Sebelum jendela I2, saat server 5C dimulai ulang, papan
+mencatat publikasi gagal dan mengirim alarm \texttt{publish\_gagal\_beruntun}; angka itu tidak termasuk
+Tabel~\ref{tab:idua}.
+
+Basis data 5C diperiksa untuk jendela \emph{uptime} 1152--3031~s: 1\,860 dari 1\,860 pesan inferensi dan
+31 dari 31 pesan \emph{health} diterima. Nomor urut \texttt{msg\_id} 1165--3055 lengkap tanpa celah, dan
+2 kiriman ulang QoS~1 dikenali sebagai duplikat (\berkas{hasil/i2/diterima_5c.json}). Jendela ini lebih
+pendek satu menit daripada Tabel~\ref{tab:idua}.
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/i2_kumulatif.pdf}
+\caption[Jumlah pesan kumulatif selama uji I2]{Jumlah pesan kumulatif per menit selama jendela uji I2. Sumber data:
+\berkas{dok/dat/i2_kumulatif.dat}; skrip: \berkas{dok/gnuplot/i2_kumulatif.gp}.}
+\label{gbr:idua}
+\end{figure}
+
+Garis pesan diantrekan dan dikonfirmasi broker berimpit sepanjang jendela (Gambar~\ref{gbr:idua}),
+sehingga tidak ada pesan yang tertahan atau hilang di sisi papan.
+
+\subsubsection{Laporan otomatis (I5)}\label{sec:ilima}
+Rantai laporan pada Bagian~\ref{sec:rantai} dijalankan untuk dua periode: jendela I2 pada 17 Desember, dan periode penuh
+17 Desember 15.00 sampai 19 Desember 16.00 UTC yang memuat I2, I6, dan delapan kampanye OTA. Tabel~\ref{tab:ilima}
+membandingkan keduanya.
+
+\begin{table}[H]
+\centering
+\caption[Ringkasan laporan otomatis platform (I5)]{Ringkasan laporan otomatis platform untuk \texttt{g07-b01}. Sumber:
+\berkas{hasil/i5/laporan_platform_I5_20261217.pdf} dan laporan 5C~\cite{laporan5c}.}
+\label{tab:ilima}
+\small
+\begin{tabular}{lrr}
+\toprule
+Besaran & 17 Des, 15.00--17.00 UTC & 17 Des 15.00 -- 19 Des 16.00 UTC \\
+\midrule
+Pesan masuk & 2\,966 & 14\,605 \\
+Diterima dan tersimpan & 2\,963 & 14\,243 \\
+Ditolak & 0 & 0 \\
+Duplikat QoS 1 dibuang & 3 & 362 \\
+Laju duplikat & 0,10\% & 2,48\% \\
+Baris inferensi & 2\,904 & 10\,714 \\
+Kelatenan, median & 1\,058 ms & 1\,069 ms \\
+Kelatenan, persentil ke-95 & 1\,763 ms & 1\,821 ms \\
+Kelatenan, maksimum & 5\,484 ms & 30\,611 ms \\
+Waktu daring & 62,1\% & 6,7\% \\
+Kampanye OTA & 0 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Kelatenan} dihitung sebagai waktu terima dikurangi \texttt{ts} papan. Papan menulis \texttt{ts} dalam detik bulat
+ke bawah, sehingga angka itu memuat pembulatan sampai 1 detik dan lebih besar daripada waktu kirim sebenarnya. Nilai
+maksimum sekitar 30 detik berasal dari pesan antrean yang baru terkirim setelah papan tersambung lagi.
+
+\textbf{Waktu daring} pada periode penuh rendah karena papan hanya dinyalakan pada saat sesi uji, bukan karena kegagalan.
+
+\textbf{Duplikat} hampir seluruhnya terjadi pada 19 Desember, ketika papan berulang kali putus lalu mengirim ulang pesan
+yang belum dikonfirmasi. Semua duplikat dibuang oleh basis data.
+
+\textbf{Reproduktibilitas.} Dua jalan atas periode yang sama menghasilkan \berkas{stat.json} yang identik: hash
+\texttt{cb5a9db2\ldots} untuk 17 Desember dan \texttt{e1c15bb7\ldots} untuk periode penuh.
+
+\begin{table}[H]
+\centering
+\caption[Sebaran label pada periode penuh]{Sebaran label di platform pada periode penuh dan jumlah cuplikan \emph{replay}
+yang menghasilkannya. Sumber: laporan 5C~\cite{laporan5c} dan \berkas{hasil/replay_hasil.csv}.}
+\label{tab:label}
+\begin{tabular}{lrrr}
+\toprule
+Label & Frekuensi & Proporsi & Cuplikan dari 8 \\
+\midrule
+\texttt{ace-0.1} & 1\,336 & 12,5\% & 1 \\
+\texttt{ace-0.1-eth-0.3} & 1\,338 & 12,5\% & 1 \\
+\texttt{ace-0.3} & 1\,341 & 12,5\% & 1 \\
+\texttt{eth-0.1} & 1\,340 & 12,5\% & 1 \\
+\texttt{ace-1-eth-0.1} & 2\,675 & 25,0\% & 2 \\
+\texttt{eth-1} & 2\,684 & 25,1\% & 2 \\
+\midrule
+Jumlah & 10\,714 & & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Proporsi pada Tabel~\ref{tab:label} sesuai dengan hasil papan pada Tabel~\ref{tab:replay}: delapan cuplikan diputar
+bergantian, dua di antaranya ditebak \texttt{ace-1-eth-0.1} dan dua lagi \texttt{eth-1}. Jadi yang tersimpan di platform
+sesuai dengan yang dihitung papan. Ini bukan ukuran akurasi.
+
+\begin{figure}[htbp]
+\centering
+\gambar[0.8]{gbr/penerimaan_per_jam.pdf}
+\caption[Pesan per jam di platform]{Pesan per jam di platform, hanya jam yang memiliki pesan. Sumber data:
+\berkas{hasil/gabungan/penerimaan_per_jam.csv} (penghitung platform lewat REST API, diambil 22 Desember 2026); skrip:
+\berkas{dok/gnuplot/penerimaan_per_jam.gp}.}
+\label{gbr:perjam}
+\end{figure}
+
+Gambar~\ref{gbr:perjam} memperluas rentang sampai demonstrasi 21 Desember. Dalam seluruh rentang itu platform mencatat
+25\,915 pesan masuk: 25\,493 diterima, 421 duplikat dibuang, dan 1 ditolak. Satu penolakan itu berasal dari uji hak akses
+dengan perangkat tiruan \texttt{t07-b01}, bukan dari papan. Angka setelah 19 Desember berada di luar periode laporan
+I5; untuk 21 Desember ada laporan otomatis terpisah (Tabel~\ref{tab:otomatisdemo}).
+
+\subsubsection{Uji gangguan (I6)}\label{sec:ienam}
+Uji I6 dijalankan di papan bersama 5C pada 19-12-2026 dengan firmware 1.1.1 dan broker 5C di Railway.
+Log serial direkam di laptop sepanjang uji (\berkas{tools/rekam_i6.ps1}); jam adalah WIB menurut laptop, yang
+terukur lambat 19,9 detik terhadap server waktu. Jam basis data 5C karena itu sekitar 20 detik lebih maju.
+Tabel~\ref{tab:ienam} dan Gambar~\ref{gbr:ienam} merangkum hasilnya.
+
+\begin{table}[H]
+\centering
+\caption[Hasil uji gangguan I6]{Hasil uji gangguan I6 dari sisi papan. Gagal = pesan inferensi yang dibuang
+selama putus. Sumber: \berkas{hasil/i6/ringkas_i6.json}, \berkas{hasil/i6/log_serial_i6.log}.}
+\label{tab:ienam}
+\small
+\begin{tabular}{lllrr}
+\toprule
+Gangguan & MQTT putus & Tersambung lagi & Lama (s) & Gagal \\
+\midrule
+Hotspot dimatikan & 21:03:29 & 21:06:17 & 167,9 & 166 \\
+Data seluler mati (tidak direncanakan) & 21:08:53 & 21:09:01 & 7,6 & 8$^{a}$ \\
+Daya papan dicabut & 21:09:29 & 21:11:40 & 130,4 & -- \\
+Broker dimulai ulang oleh 5C & 21:18:20 & 21:18:28 & 7,9 & 8 \\
+\bottomrule
+\end{tabular}
+
+{\footnotesize $^{a}$ Dari basis data 5C; hitungan papan hilang saat daya dicabut.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar{gbr/i6_per_menit.pdf}
+\caption[Pesan inferensi per menit selama uji I6]{Pesan inferensi per menit selama uji I6. Celah
+21:09--21:11 adalah saat papan tanpa daya. Sumber data: \berkas{hasil/i6/i6_per_menit.csv};
+skrip: \berkas{dok/gnuplot/i6_per_menit.gp}.}
+\label{gbr:ienam}
+\end{figure}
+
+\textbf{Pemulihan.} Papan pulih sendiri dari semua gangguan. Sekitar 6 detik setelah kabel daya dicolok, papan mulai ulang sekali lagi
+(nomor boot 570 ke 571), bertepatan dengan perekam membuka port serial; sambungan terakhir ke broker terjadi
+10,7 detik setelah kabel dicolok. Pada uji WiFi, papan menemukan hotspot lagi pada 21:05:40 tetapi baru tersambung pada
+21:06:15, karena jeda percobaan ulang sudah mencapai 32 detik.
+
+\textbf{Pesan yang hilang.} Pesan baru yang dibuat saat MQTT putus dibuang dan dihitung gagal, tidak disimpan untuk dikirim
+kemudian. Hanya pesan yang sudah diantrekan sebelum putus terdeteksi yang dapat dikirim ulang oleh
+pustaka MQTT. Pada uji WiFi, satu pesan seperti itu tidak pernah mendapat PUBACK. Basis data 5C mencatat 167 pesan
+hilang pada uji WiFi (166 dibuang dan satu tanpa PUBACK), 7 pesan dikirim ulang dan 8 hilang pada gangguan
+21:08:53, serta 8 pesan hilang saat broker dimulai ulang. Angka ini cocok dengan hitungan papan untuk uji
+WiFi dan broker. Selama papan tanpa daya, tidak ada pesan yang dibuat.
+
+Rekaman broker 5C pukul 21:00:51--21:15:51 memuat 582 pesan inferensi dan 11 pesan \emph{health};
+seluruhnya tersimpan dan 0 ditolak.
+Tampilan perekam dan dasbor 5C ada di Gambar~\ref{gbr:layarienam} dan~\ref{gbr:dasborienam}. Lama daring di
+dasbor cocok dengan jam tersambung lagi pada Tabel~\ref{tab:ienam}, setelah selisih jam sekitar 20 detik
+diperhitungkan.
+
+\textbf{Alarm.} Setelah sambungan pulih, papan mengirim alarm \texttt{publish\_gagal\_beruntun}. Dasbor mencatat nilai
+pemicu 166 sesudah uji WiFi, sama dengan jumlah gagal di Tabel~\ref{tab:ienam} (Gambar~\ref{gbr:alarmlima}).
+
+\textbf{Temuan 5C untuk firmware.} (1) Papan tidak menyimpan pesan selama luring. (2) Pesan \berkas{state/online} saat
+tersambung ulang selalu beralasan \texttt{boot}. (3) \texttt{msg\_id} pesan wasiat sama pada setiap sambungan dalam satu
+boot, sehingga wasiat berikutnya dibuang sebagai duplikat. Ketiganya belum diperbaiki.
+
+\subsection{Pembaruan OTA}\label{sec:ota}
+\subsubsection{Pembaruan dan \emph{rollback} (I3 dan I4)}
+Dua kampanye dijalankan dari server OTA 5C pada 15-12-2026: satu firmware sah dan satu firmware yang sengaja
+gagal uji mandiri (Tabel~\ref{tab:ota}).
+
+\begin{table}[H]
+\centering
+\caption[Hasil kampanye OTA dari server 5C]{Hasil kampanye OTA dari server 5C, 15-12-2026.
+Sumber: \berkas{hasil/ota/log_serial_I3_I4.log}, \berkas{hasil/ota/biner_ota.json}.}
+\label{tab:ota}
+\begin{tabularx}{\textwidth}{lllY}
+\toprule
+Uji & Firmware & Ukuran (byte) & Urutan keadaan di papan \\
+\midrule
+I3 (T-OTA-01) & 0.1.0 $\to$ 1.1.0 & \otaUkuran & OFFERED, DOWNLOADING (\otaPotongan/\otaPotongan), VERIFYING,
+  READY\_TO\_BOOT, REBOOTING, slot B, SELF\_TEST, CONFIRMED \\
+I4 (T-OTA-04) & 1.1.0 $\to$ 1.2.0-failtest & \otaUkuranGagal & DOWNLOADING (\otaPotongan/\otaPotongan),
+  VERIFYING, READY\_TO\_BOOT, REBOOTING, slot A, SELF\_TEST, ROLLED\_BACK (\texttt{self\_test\_gagal}),
+  kembali ke slot B (1.1.0), CONFIRMED (\texttt{rollback\_selesai}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\gambar[0.6]{gbr/ota_unduh.pdf}
+\caption[Kemajuan unduhan OTA pada I3 dan I4]{Kemajuan unduhan firmware lewat MQTT pada uji I3 dan I4. Sumber data:
+\berkas{dok/dat/ota_unduh.dat}; skrip: \berkas{dok/gnuplot/ota_unduh.gp}.}
+\label{gbr:ota}
+\end{figure}
+
+Unduhan 595 potongan berlangsung sekitar 81 detik pada I3 dan 100 detik pada I4 dengan laju hampir
+tetap (Gambar~\ref{gbr:ota}), sekitar 6--7 potongan per detik. Papan mengirim satu
+\texttt{ota/ack} untuk setiap potongan.
+
+SHA-256 biner 1.1.0 (\texttt{\shaOtaSatuSatu}) dan 1.2.0-failtest (\texttt{\shaOtaGagal}) dicocokkan
+dengan 5C sebelum kampanye. Server 5C mencatat hasil \texttt{berhasil} untuk I3 dan \texttt{rollback}
+untuk I4. Sebelum I3, papan juga menolak dua kampanye uji 5C berisi berkas 60\,000 byte yang bukan
+firmware sah. Firmware tidak pernah tertimpa pada slot yang sedang berjalan.
+
+\subsubsection{Uji OTA lanjutan}\label{sec:otalanjut}
+Uji ini dijalankan dari server OTA 5C ke papan pada 19-12-2026 malam. Papan menjalankan firmware 1.1.1
+di slot A. Log serial direkam dan diringkas dengan \berkas{tools/olah_ota.py}. Hasilnya ada
+di Tabel~\ref{tab:otanegatif}, dan tampilan dari sisi server 5C di Gambar~\ref{gbr:serverota}.
+
+\begin{table}[H]
+\centering
+\caption[Hasil uji OTA lanjutan]{Hasil uji OTA lanjutan di papan, 19-12-2026, diurutkan menurut nomor uji.
+Sumber: \berkas{hasil/ota/log_serial_ota_negatif.log}, \berkas{hasil/ota/ringkas_ota_negatif.json}.}
+\label{tab:otanegatif}
+\small
+\begin{tabularx}{\textwidth}{lL{3.6cm}Yl}
+\toprule
+Uji & Skenario & Urutan keadaan di papan & Firmware akhir \\
+\midrule
+T-OTA-02 & SHA-256 manifes diubah satu digit & DOWNLOADING (595/595), VERIFYING,
+  FAILED (\texttt{hash\_tidak\_cocok}), IDLE & 1.1.1 \\
+T-OTA-03 & Tenggat unduh 60 detik habis & DOWNLOADING (181/595),
+  FAILED (\texttt{unduh\_tidak\_lengkap}), IDLE & 1.1.1 \\
+T-OTA-03 ulang & Server berhenti mengirim, tenggat 120 detik & DOWNLOADING (112/209),
+  FAILED (\texttt{unduh\_tidak\_lengkap}), IDLE & 1.2.1 \\
+T-OTA-05 & 1.2.2-bootfail, \emph{crash} saat boot & DOWNLOADING (209/209), VERIFYING, READY\_TO\_BOOT,
+  REBOOTING, slot B gagal, ROLLED\_BACK (\texttt{boot\_gagal\_watchdog}), CONFIRMED & 1.1.1 \\
+T-OTA-06 & 0.1.0 tanpa \texttt{allow\_downgrade} & FAILED (\texttt{versi\_turun}), IDLE & 1.1.1 \\
+T-OTA-07 & 1.2.1, potongan ganda dan acak & DOWNLOADING (599/599), VERIFYING, READY\_TO\_BOOT, REBOOTING,
+  SELF\_TEST, CONFIRMED & 1.2.1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{T-OTA-03 (unduhan tidak lengkap).} Pada percobaan pertama potongan masih datang setelah tenggat habis; papan mengabaikannya dan tetap IDLE.
+Karena itu pemutusan dari sisi server belum teruji, dan uji diulang pukul 22:56 dengan server yang sengaja
+berhenti mengirim di tengah unduhan. Papan menunggu, lalu membatalkan unduhan 120,3 detik setelah DOWNLOADING.
+Papan tidak mulai ulang dan telemetri tetap berjalan. Server direncanakan berhenti setelah 100 potongan,
+sedangkan papan menerima 112; sebab selisih ini tidak terlihat di log papan.
+
+\textbf{T-OTA-05 (gagal boot).} Pada uji ini bootloader kembali ke slot A, dan papan tersambung ke broker sekitar 6 detik setelah mulai ulang.
+
+\textbf{T-OTA-07 (potongan ganda dan acak).} Server 5C menjadwalkan 1\,198 kiriman: 599 potongan, masing-masing dua kali, dalam urutan acak
+(\berkas{hasil/ota/urutan_kirim_T-OTA-07.csv}, dari 5C). Menurut daftar itu potongan terakhir yang belum
+diterima ada pada kiriman ke-1\,139. Server 5C mencatat angka yang sama: 1\,139 \texttt{ota/ack} untuk 599
+potongan, sehingga 540 potongan ganda sampai, 0 ditolak, dan 0 hash salah
+(\berkas{hasil/ota/diterima_5c.json}). Server berhenti mengirim setelah papan melapor VERIFYING.
+
+\textbf{T-OTA-04 diulang.} Uji ini dicoba ulang dua kali pada malam yang sama dan tidak selesai. Percobaan pertama berhenti
+di 584/595 potongan saat tenggat habis; sambungan MQTT putus dua kali selama unduhan. Hitungan 5C juga
+584 potongan, dari 794 kiriman dalam 3 putaran, dan yang tidak pernah sampai adalah seq 400--410. Percobaan kedua terputus setelah lebih dari 400
+potongan karena tegangan USB turun (\emph{brownout}) dan papan mulai ulang. Firmware 1.1.1 tetap utuh pada
+kedua kejadian. Hasil lulus T-OTA-04 berasal dari uji I4. Log kedua percobaan ada di Gambar~\ref{gbr:layarota}.
+
+\textbf{Tanda mandek.} Pada percobaan pertama itu dasbor menandai papan mandek setelah tiga putaran kiriman. Deteksi mandek
+dengan demikian terbukti bekerja dengan papan sungguhan.
+
+\subsection{Demonstrasi langsung, 21 Desember 2026}\label{sec:demo}
+Sistem didemonstrasikan di kelas pada 21 Desember. Server 5C menjalankan sepuluh kampanye OTA ke papan
+(Tabel~\ref{tab:demo} dan Gambar~\ref{gbr:otalima}). Hasil kampanye 02, 04, 07, 08, dan 10 juga tercatat di log serial papan.
+
+\begin{table}[H]
+\centering
+\caption[Kampanye OTA saat demonstrasi]{Kampanye OTA saat demonstrasi, 21 Desember 2026. Jam WIB menurut server.
+Kiriman = jumlah potongan yang tercatat dikirim server. Sumber: \berkas{hasil/gabungan/kampanye_ota_21des.csv} (REST API
+platform).}
+\label{tab:demo}
+\footnotesize
+\begin{tabularx}{\textwidth}{llL{3.1cm}lrY}
+\toprule
+No. & Jam & Firmware & Potongan & Kiriman & Hasil \\
+\midrule
+01 & 11.27 & 0.1.0 (turun versi) & 0/595 & 0 & Mandek, dibatalkan server \\
+02 & 11.35 & 1.2.1 (potongan ganda) & 599/599 & 1\,151 & \textbf{Berhasil}, 1.1.1 ke 1.2.1 \\
+03 & 11.54 & 1.2.2-bootfail & 0/209 & 0 & Mandek, dibatalkan server \\
+04 & 12.00 & 1.2.2-bootfail & 209/209 & 209 & \textbf{Rollback} (\texttt{boot\_gagal\_watchdog}), tetap 1.1.1 \\
+05 & 13.40 & 0.1.0 (turun versi) & 0/595 & 0 & \textbf{Ditolak} (\texttt{versi\_turun}) \\
+06 & 13.42 & 1.2.0-failtest (hash salah) & 0/595 & 0 & Mandek, dibatalkan server \\
+07 & 13.47 & 0.1.0 (turun versi) & 0/595 & 0 & \textbf{Ditolak} (\texttt{versi\_turun}) \\
+08 & 13.49 & 1.2.0-failtest (hash salah) & 595/595 & 595 & \textbf{Ditolak} (\texttt{hash\_tidak\_cocok}) \\
+09 & 13.57 & 1.2.1 & 0/599 & 1\,986 & Mandek, dibatalkan server \\
+10 & 15.08 & 1.2.1 & 599/599 & 599 & \textbf{Berhasil}, 1.1.1 ke 1.2.1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Enam kampanye berakhir sesuai skenario: dua pembaruan berhasil, satu \emph{rollback}, dan tiga penolakan. Di antara
+kampanye 02 dan 03 papan diisi ulang dengan 1.1.1 lewat USB, sehingga kampanye berikutnya kembali dimulai dari 1.1.1.
+
+\textbf{Empat kampanye tidak selesai.} Untuk dua di antaranya, log papan menunjukkan tegangan USB turun:
+\begin{itemize}[nosep]
+  \item Pada kampanye 03 papan menerima tawaran, lalu 1,5 detik kemudian mulai ulang karena \emph{brownout}
+        (\berkas{hasil/demo/log_serial_ota_20261221-115425.log}).
+  \item Selama kampanye 09 papan mulai ulang 46 kali dalam 43 detik karena \emph{brownout}
+        (\berkas{hasil/demo/log_serial_demo_20261221-140216.log}).
+  \item Untuk kampanye 01 dan 06, log papan tidak menunjukkan sebabnya.
+\end{itemize}
+
+\textbf{Telemetri.} Pada sesi yang papannya menyala terus (13.46--13.53), papan mengantrekan 411 pesan inferensi dalam
+424 detik sejak menyala. Broker mengonfirmasi semuanya, dan 1 publikasi tercatat gagal pada menit pertama
+(\berkas{hasil/demo/log_serial_ota_20261221-134555.log}). Setelah kampanye 10, dasbor menampilkan firmware 1.2.1 di
+slot B (Gambar~\ref{gbr:limaperangkat}).
+
+\textbf{Laporan otomatis 5C.} Setelah demonstrasi, platform 5C membangkitkan laporan otomatis untuk 21 Desember pukul
+11.00--15.00 WIB (04.00--08.00 UTC). Tabel~\ref{tab:otomatisdemo} merangkumnya; dokumen lengkapnya ada di
+Lampiran~\ref{sec:laporanota}.
+
+\begin{table}[H]
+\centering
+\caption[Laporan otomatis 5C saat demonstrasi]{Ringkasan laporan otomatis 5C, 21 Desember 2026 pukul 11.00--15.00 WIB.
+Sumber: \berkas{dok/gbr/laporan_OTA_20261221.pdf}.}
+\label{tab:otomatisdemo}
+\small
+\begin{tabularx}{\textwidth}{L{4.6cm}Y}
+\toprule
+Besaran & Nilai \\
+\midrule
+Pesan masuk & 7\,069: 7\,030 diterima, 0 ditolak, 39 duplikat dibuang (0,55\%) \\
+Hasil inferensi tersimpan & 4\,811 \\
+Kelatenan ujung ke ujung & Median 1\,103 ms, persentil ke-95 1\,929 ms, maksimum 10\,567 ms (4\,309 pengamatan) \\
+Ketersediaan papan & Daring 32,7\% dari periode; 34 kali hilang kontak, terlama 4\,888 detik \\
+Kampanye OTA & 9 kampanye: 1 berhasil, 1 \emph{rollback}, 7 gagal sebelum boot; 4 pernah ditandai mandek \\
+Rerata lama unduhan & 132,3 detik (3 kampanye) \\
+Rerata lama mulai ulang & 9,8 detik (2 kampanye) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Isi laporan itu cocok dengan Tabel~\ref{tab:demo}. Laporan memuat sembilan kampanye karena kampanye 10 baru dibuat pukul
+15.08, setelah periodenya berakhir. Tujuh kampanye yang tercatat gagal terdiri atas tiga penolakan yang memang diharapkan
+(05, 07, 08) dan empat kampanye mandek yang dibatalkan (01, 03, 06, 09). Jumlah pesannya juga sama dengan penghitung per
+jam pada Gambar~\ref{gbr:perjam} untuk empat jam tersebut.
+
+% =====================================================================
+\section{Pengujian dan Bukti}\label{sec:bukti}
+Tabel~\ref{tab:uji} memuat pengujian sisi tepi dan integrasi. Tabel~\ref{tab:ujic} memuat pengujian sisi platform. Kode
+uji mengikuti Lampiran C panduan penugasan~\cite{panduan}.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{2cm}L{5cm}L{1.2cm}L{6.6cm}}
+\caption[Matriks pengujian dan berkas bukti]{Matriks pengujian dan berkas bukti.}\label{tab:uji}\\
+\toprule
+Kode & Pengujian & Status & Berkas bukti \\
+\midrule
+\endfirsthead
+\toprule
+Kode & Pengujian & Status & Berkas bukti \\
+\midrule
+\endhead
+T-DAT-01 & Hash data cocok dengan catatan & LULUS & \berkas{data/checksums.sha256} \\
+-- & 22 besaran dicocokkan dengan laman UCI, 0 selisih & LULUS & \berkas{data/kartu_data_D1.md} \\
+-- & Manifes uji dibekukan sebelum pelatihan & LULUS & \berkas{hasil/manifes_uji.json.sha256}, riwayat Git \\
+T-VAL-04 & Dua kali pelatihan menghasilkan berkas identik & LULUS & \berkas{hasil/uji_reproduktibilitas.json} \\
+-- & Kode inferensi Rust di laptop setara Python & LULUS & \berkas{hasil/uji_acuan_host_ringkasan.json} \\
+M4 & 100 vektor acuan di papan, 0 beda label asli & LULUS & \berkas{hasil/uji_acuan_papan_ringkasan.json} \\
+M4 & 1000 pengukuran waktu, di bawah anggaran & LULUS & \berkas{hasil/waktu_inferensi_ringkasan.json} \\
+T-RPL-01 & Replay di papan dan bentuk pesan sesuai draf kontrak & LULUS & \berkas{hasil/replay_ringkasan.json} \\
+-- & Rollback bootloader: slot B tanpa konfirmasi dibatalkan & LULUS & \berkas{hasil/uji_rollback_bootloader.log} \\
+I2 & Telemetri ke broker 5C 32,3 menit, 0 pesan gagal & LULUS & \berkas{hasil/i2/hitung_i2.json} \\
+I3 / T-OTA-01 & OTA 0.1.0 ke 1.1.0 dari server 5C & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
+I4 / T-OTA-04 & OTA \emph{failtest}, rollback otomatis ke 1.1.0 & LULUS & \berkas{hasil/ota/log_serial_I3_I4.log} \\
+T-OTA-02, 06 & Hash salah dan turun versi ditolak & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+T-OTA-03 & Unduhan tidak lengkap saat tenggat & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+T-OTA-05 & Firmware gagal boot, kembali ke slot lama & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+T-OTA-07 & Potongan ganda dan acak & LULUS & \berkas{hasil/ota/ringkas_ota_negatif.json} \\
+I5 & Laporan otomatis platform 5C, 0 pesan ditolak & LULUS & \berkas{hasil/i5/laporan_platform_I5_20261217.pdf} \\
+I6 & Gangguan WiFi, broker, dan daya (sisi papan) & LULUS & \berkas{hasil/i6/ringkas_i6.json} \\
+T-LIV-01 & Mode live dengan sensor gas & belum & -- \\
+\bottomrule
+\end{longtable}}
+
+Uji rollback bootloader hanya membuktikan bahwa bootloader membatalkan slot yang tidak dikonfirmasi.
+Bukti OTA lewat MQTT adalah I3, I4, dan uji pada Bagian~\ref{sec:otalanjut}.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{2.5cm}L{5.3cm}L{1.7cm}L{5.3cm}}
+\caption[Matriks pengujian platform 5C]{Matriks pengujian platform 5C. Berkas bukti berada di repositori 5C.
+Sumber:~\cite{laporan5c}.}\label{tab:ujic}\\
+\toprule
+Kode & Pengujian & Status & Bukti \\
+\midrule
+\endfirsthead
+\toprule
+Kode & Pengujian & Status & Bukti \\
+\midrule
+\endhead
+T-ING-01 s.d. 05 & Pesan tidak sah ditolak beserta alasannya & LULUS & \berkas{hasil/server_20261208/uji_penolakan.log} \\
+T-MQTT-04 & Baris tersimpan sama dengan pesan unik & LULUS & \berkas{hasil/server_20261208/bukti_dedup.log} \\
+T-DB-03 & Kueri per jendela waktu, 200\,000 baris & LULUS & \berkas{hasil/server_20261215/uji_volume_db.log} \\
+T-DSH-01 & Tiga keadaan perangkat terbedakan & SEBAGIAN & Luring terberitahu belum pernah teramati \\
+T-DSH-02, 03 & Versi firmware dari telemetri; kemajuan OTA dan deteksi mandek & LULUS & Tangkapan dasbor \\
+T-STA-02 & Angka PDF cocok dengan hitungan manual, 28 dari 28 & LULUS & \berkas{hasil/laporan_resmi/periksa_manual.md} \\
+T-STA-03 & Uji hipotesis antarperangkat & BELUM & Hanya ada satu papan fisik \\
+T-REP-01, T-SEC-03 & Rantai laporan satu perintah, \texttt{pdflatex} tanpa \emph{shell escape} & LULUS & \berkas{laporan_otomatis/jalankan.sh} \\
+T-REP-02 & Dua jalan menghasilkan statistik yang sama & LULUS & \berkas{hasil/laporan_resmi/} \\
+T-SEC-01, 02 & Karakter khusus dan pola perintah tidak dieksekusi & LULUS & \berkas{hasil/server_20261208/uji_penolakan.log} \\
+T-SEC-04 & Riwayat Git bebas kredensial & GAGAL & Riwayat proyek lama; lihat Bagian~\ref{sec:keterbatasan} \\
+\bottomrule
+\end{longtable}}
+
+% =====================================================================
+\section{Pembahasan: Mencocokkan Angka Kedua Sisi}\label{sec:cocok}
+Kedua kelas mengukur kejadian yang sama dengan alat berbeda. Tabel~\ref{tab:cocok} mengumpulkan angka yang tampak berbeda
+beserta penjelasannya.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{2.6cm}L{2.7cm}L{3.1cm}L{6.4cm}}
+\caption[Perbandingan angka 5A dan 5C]{Perbandingan angka 5A dan 5C.}\label{tab:cocok}\\
+\toprule
+Besaran & Menurut 5A & Menurut 5C & Penjelasan \\
+\midrule
+\endfirsthead
+\toprule
+Besaran & Menurut 5A & Menurut 5C & Penjelasan \\
+\midrule
+\endhead
+Pesan inferensi I2 & 1\,920 & 1\,860 di basis data; 1\,841 di pencatat broker & Jendelanya berbeda. 5A menghitung seluruh
+rekaman 32,3 menit. Pada jendela \emph{uptime} yang sama (1152--3031 detik) kedua sisi mendapat 1\,860. \\
+\addlinespace
+Lama unduh I3 & 81 detik & sekitar 86 detik & 5A mengukur dari DOWNLOADING sampai VERIFYING di papan. Titik awal dan akhir
+pengukuran 5C tidak dirinci. \\
+\addlinespace
+Putus WiFi pada I6 & 167,9 detik & 169,5 detik & 5A mengukur dari saat papan mendeteksi putus, 5C dari sisi platform. Pesan
+yang hilang sama: 167. \\
+\addlinespace
+Data seluler putus & 7,6 detik & 19,8 detik & Titik awal pengukuran berbeda: papan menghitung sejak putus terdeteksi. Angka
+8 pesan hilang di Tabel~\ref{tab:ienam} berasal dari 5C. \\
+\addlinespace
+Daya dicabut & 130,4 detik & 126,0 detik & Cara mengukurnya berbeda. Papan yang mati tidak dapat mencatat waktu putusnya
+sendiri. \\
+\addlinespace
+Kiriman T-OTA-07 & 1\,139 sampai potongan baru terakhir & penghitung 1\,101; \texttt{ota/ack} 1\,139 & Penghitung server hanya
+disimpan setiap 50 kiriman, jadi 1\,101 adalah nilai terakhir yang tercatat. \\
+\addlinespace
+T-OTA-03 ulang & 112 potongan & 100 diterima, 101 dikirim & \textbf{Belum terjelaskan.} Log papan hanya mencatat setiap 100
+potongan. \\
+\addlinespace
+Jam kejadian & jam laptop & jam server & Jam laptop 5A lambat 19,9 detik terhadap server waktu. Pencocokan memakai nomor urut
+pesan. \\
+\bottomrule
+\end{longtable}}
+
+Laporan 5C mencatat dua pertanyaan yang dapat dijawab dari sisi 5A:
+\begin{itemize}[nosep]
+  \item \textbf{Bagaimana 1.1.1 terpasang di slot A} antara I4 dan I2? Firmware itu diisi lewat kabel USB pada
+        17 Desember, saat kredensial broker Railway dimasukkan ke papan. Pengisian lewat USB menghapus catatan OTA dan
+        menulis ke slot A.
+  \item \textbf{Mengapa proporsi label kelipatan 1/8?} Karena papan memutar delapan cuplikan bergantian
+        (Tabel~\ref{tab:label}).
+\end{itemize}
+
+Ada dua pemeriksaan silang lain. Jumlah penghitung per jam pada Gambar~\ref{gbr:perjam} untuk periode resmi, tanpa satu
+pesan uji dari perangkat tiruan, sama dengan Tabel~\ref{tab:ilima}: 14\,605 masuk, 14\,243 diterima, dan 362 duplikat.
+Ukuran dan 16 digit awal SHA-256 kelima biner di laporan 5C juga sama dengan berkas 5A.
+
+% =====================================================================
+\section{Keterbatasan dan Butir Belum Selesai}\label{sec:keterbatasan}
+\subsection{Keterbatasan sisi tepi}
+\begin{itemize}[nosep]
+  \item Hanya \nSampel{} sampel dan 3 sampai 8 sampel per kelas, sehingga sebaran skor antarlipatan besar.
+  \item Model papan diuji pada 8 sampel tertahan saja; angka 6/8 bukan perkiraan akurasi umum.
+  \item 42 dari 100 vektor acuan adalah sintetis (campuran dua sampel asli), hanya untuk uji kesetaraan.
+  \item Waktu inferensi diukur dengan cache panas pada \cpuMhz{} MHz. Alarm \texttt{inferensi\_lambat} tercatat sekali,
+        pada 19 Desember saat uji OTA, dengan 10,588~ms. Nilai itu sedikit di atas anggaran 10~ms.
+  \item Uji mandiri OTA belum memeriksa pembacaan ADC, karena papan berjalan tanpa sensor.
+  \item Papan tidak menyimpan pesan saat luring, sehingga pesan yang dibuat ketika sambungan putus hilang.
+  \item Papan sangat peka terhadap daya USB. Pada 21 Desember nomor boot naik dari 2\,684 menjadi 4\,588 antara pukul 12.00
+        dan 15.10, dan papan hanya daring 32,7\% selama periode laporan otomatis hari itu
+        (Tabel~\ref{tab:otomatisdemo}). Unduhan OTA yang terputus oleh mulai ulang harus dikirim dari awal.
+\end{itemize}
+
+\subsection{Keterbatasan platform}
+\begin{itemize}[nosep]
+  \item Lalu lintas MQTT tidak terenkripsi, sehingga isi pesan dan kata sandi dapat disadap. Pengamannya hanya akun per
+        papan dan ACL.
+  \item Basis data 8--15 Desember, termasuk log asli \texttt{ota/status} I3 dan I4, tertahan di server Azure yang sudah
+        nonaktif. Bukti dari sisi 5C berupa berita acara dan transkrip terminal; log serial papan tersimpan di 5A.
+  \item Server OTA belum menunda kiriman selama papan luring.
+  \item Riwayat Git proyek lama pernah memuat kata sandi contoh dan token perangkat. Kata sandinya sudah diganti, tetapi
+        pencabutan satu token lama belum dikonfirmasi. Karena itu T-SEC-04 dicatat GAGAL.
+  \item Platform berjalan pada masa uji coba Railway dan berhenti bila kreditnya habis.
+\end{itemize}
+
+\subsection{Butir belum selesai}
+\begin{enumerate}[nosep]
+  \item Mode \emph{live}: menunggu tipe sensor dan ADC.
+  \item TLS pada broker.
+  \item Pembandingan antarperangkat, karena hanya ada satu papan fisik.
+  \item Berita acara integrasi: menurut laporan 5C belum ditandatangani.
+\end{enumerate}
+
+
+% =====================================================================
+\section{Kesimpulan}
+\begin{enumerate}[nosep]
+  \item Regresi logistik dipakai sebagai model akhir dengan Macro-F1 \fLR{}. Evaluasi per batch mencegah kebocoran
+        antarhari, tetapi sebaran skornya besar karena data hanya \nSampel{} sampel.
+  \item Model di ESP32-S3 memberi label yang sama dengan Python pada 100 vektor acuan. Waktu maksimum dari \nUlang{}
+        pengukuran adalah \tMaks{}~\textmu s, jauh di bawah anggaran \anggaranWaktu{}~ms.
+  \item Platform menerima, memvalidasi, dan menyimpan telemetri sesuai kontrak. Pada I2 tidak ada pesan yang hilang antara
+        papan dan basis data.
+  \item Pembaruan OTA berhasil. Hash salah, unduhan tidak lengkap, dan turun versi ditolak. Papan kembali ke firmware lama
+        bila firmware baru gagal boot atau gagal uji mandiri.
+  \item Papan dan platform pulih sendiri dari gangguan. Jumlah pesan yang hilang pada uji WiFi dan broker cocok di kedua
+        sisi.
+  \item Laporan otomatis dapat dibangun ulang dengan satu perintah dan menghasilkan statistik yang identik.
+\end{enumerate}
+
+\textbf{Saran.} Pasang sensor gas untuk mode \emph{live}, gunakan sumber daya yang stabil untuk papan, tambahkan TLS, simpan
+pesan di papan saat luring, buat \texttt{msg\_id} wasiat unik per sambungan, dan uji dengan lebih dari satu papan. Akurasi
+pada gas sungguhan belum diukur.
+
+% =====================================================================
+\clearpage
+\section{Pernyataan Integritas}
+Kami yang bertanda tangan di bawah ini menyatakan:
+\begin{enumerate}[nosep]
+  \item \textbf{Pembagian kerja sebenarnya} tercantum pada Tabel~\ref{tab:kerja}. Penyusunan kode dan dokumen kedua kelas
+        dibantu alat AI (di sisi 5A: Claude Code dan Gemini Pro). Setiap anggota memeriksa bagian yang menjadi tanggung
+        jawabnya.
+  \item \textbf{Sumber angka.} Seluruh angka kinerja berasal dari pengujian yang tercatat, dengan berkas sumber tercantum pada
+        keterangan tabel dan gambar. Angka platform dikutip dari laporan 5C~\cite{laporan5c}.
+  \item \textbf{Pekerjaan yang belum selesai} tercantum pada Bagian~\ref{sec:keterbatasan}.
+  \item \textbf{Pernyataan yang perlu verifikasi.} Selisih 112 dan 100 potongan pada T-OTA-03 ulang, serta pengaruh
+        pembulatan \texttt{ts} terhadap median kelatenan.
+  \item \textbf{Kredensial.} Arsip tidak memuat kata sandi, token, maupun kunci privat. Kata sandi papan yang sempat
+        terlihat di tangkapan terminal pada 15 Desember sudah diganti pada 17 Desember. Status riwayat proyek lama
+        dijelaskan pada Bagian~\ref{sec:keterbatasan}.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption[Pembagian kerja]{Pembagian kerja. Sumber: \berkas{README.md} 5A dan laporan 5C~\cite{laporan5c}.}
+\label{tab:kerja}
+\small
+\begin{tabularx}{\textwidth}{L{4.8cm}lY}
+\toprule
+Nama dan NRP & Kelas & Pekerjaan \\
+\midrule
+Yusuf Febri Andrian\newline 2042241043 & 5A & Firmware Rust, MQTT, OTA, serta uji I2--I6 \\
+Mohammad Eka Jauhar Ismail\newline 2042241054 & 5A & Pelatihan model Python, gambar gnuplot, dan laporan \\
+Reksa Putra Armediansyah\newline 2042241126 & 5C & Server, broker dan hak akses, penerimaan data, basis data, server OTA dan
+kampanye, serta sesi integrasi \\
+Faris Ahmad Holili\newline 2042241028 & 5C & Dasbor, modul statistik, rantai laporan otomatis, dan laporan akhir 5C \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{0.5em}
+Surabaya, 24 Desember 2026
+
+\begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+\ttd{gbr/ttd_yusuf.png} & \ttd{gbr/ttd_eka.png} \\
+Yusuf Febri Andrian & Mohammad Eka Jauhar Ismail \\
+NRP 2042241043 & NRP 2042241054 \\[0.8em]
+\ttd{gbr/ttd_reksa.png} & \ttd{gbr/ttd_faris.png} \\
+Reksa Putra Armediansyah & Faris Ahmad Holili \\
+NRP 2042241126 & NRP 2042241028 \\
+\end{tabular}
+
+% =====================================================================
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{referensi}
+
+% =====================================================================
+\clearpage
+\appendix
+\section{Tangkapan Layar Pengujian}\label{sec:layar}
+Tangkapan layar adalah bukti bahwa antarmuka berfungsi, bukan sumber angka. Gambar~\ref{gbr:layarienam}
+sampai~\ref{gbr:layarota} diambil pada 19 Desember 2026, sedangkan Gambar~\ref{gbr:limaperangkat}
+sampai~\ref{gbr:alarmlima} pada 22 Desember 2026.
+
+\begin{figure}[H]
+\centering
+\layar{0.45}{gbr/layar_i6_terminal.jpg}
+\caption[Tangkapan layar perekam serial saat uji I6]{Tangkapan layar perekam serial saat uji I6, 19-12-2026:
+WiFi mati 21:03--21:06 dan daya dicabut 21:09--21:11. Jeda percobaan ulang WiFi naik dari 2 sampai 32 detik.}
+\label{gbr:layarienam}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\layar{0.75}{gbr/layar_i6_daya.jpg}\\[0.6em]
+\layar{0.75}{gbr/layar_i6_broker.jpg}
+\caption[Dasbor platform 5C sesudah gangguan]{Dasbor platform 5C sesudah gangguan. Atas: 21.13.14, papan daring
+1 menit 11 detik sejak daya kembali. Bawah: 21.20.54, papan daring 2 menit 6 detik sejak broker dimulai ulang.
+Baris \texttt{t07} adalah perangkat tiruan milik 5C yang tidak aktif.}
+\label{gbr:dasborienam}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\layar{0.75}{gbr/layar_ota02_dasbor.jpg}\\[0.6em]
+\layar{0.75}{gbr/layar_ota05_server.jpg}
+\caption[Uji OTA dari sisi server 5C]{Uji OTA dari sisi server 5C. Atas: T-OTA-02 sedang berjalan, 280 dari 595
+potongan, di bawahnya T-OTA-06 sudah tercatat gagal seperti yang diharapkan. Bawah: T-OTA-05, hasil
+\emph{rollback} dengan alasan \texttt{boot\_gagal\_watchdog}.}
+\label{gbr:serverota}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\layar{0.45}{gbr/layar_ota04_terminal.jpg}
+\caption[Tangkapan layar perekam serial saat T-OTA-04 diulang]{Tangkapan layar perekam serial saat T-OTA-04
+diulang, 19-12-2026. Percobaan pertama berhenti di 584/595; percobaan kedua baru mencapai 400/595 saat
+gambar diambil.}
+\label{gbr:layarota}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\layar{0.85}{gbr/layar_5c_perangkat.jpg}
+\caption[Dasbor 5C: daftar perangkat]{Dasbor 5C, daftar perangkat. Papan \texttt{g07-b01} terakhir terlihat 21 Desember
+pukul 15.19.29 dengan firmware 1.2.1 di slot B. Keadaannya \emph{hilang kontak} karena papan sudah tidak menyala.}
+\label{gbr:limaperangkat}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\layar{0.85}{gbr/layar_5c_ota.jpg}
+\caption[Dasbor 5C: riwayat kampanye OTA]{Dasbor 5C, riwayat kampanye OTA saat demonstrasi 21 Desember. Kampanye terakhir
+berhasil dengan 599 dari 599 potongan dalam satu putaran.}
+\label{gbr:otalima}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\layar{0.85}{gbr/layar_5c_alarm.jpg}
+\caption[Dasbor 5C: riwayat alarm]{Dasbor 5C, riwayat alarm papan, termasuk \texttt{inferensi\_lambat} dan
+\texttt{publish\_gagal\_beruntun}.}
+\label{gbr:alarmlima}
+\end{figure}
+
+\section{Kode Inti Inferensi}\label{sec:kode}
+Listing~\ref{lst:inferensi} adalah inti perhitungan di papan (\berkas{firmware/src/inferensi.rs}). Kode ini tidak memakai
+jaringan maupun heap, sehingga dapat diuji di laptop dan di ESP32-S3.
+
+\begin{lstlisting}[caption={Standardisasi, perhitungan skor, dan pemilihan kelas},label={lst:inferensi}]
+let mut z = [0.0f32; JUMLAH_FITUR];
+for j in 0..JUMLAH_FITUR {
+    z[j] = (fitur[j] - FITUR_RERATA[j]) / FITUR_SKALA[j];
+}
+
+let mut skor = [0.0f32; JUMLAH_KELAS];
+for k in 0..JUMLAH_KELAS {
+    let mut jumlah = 0.0f32;
+    for j in 0..JUMLAH_FITUR {
+        jumlah += BOBOT_Q[k][j] as f32 * z[j];
+    }
+    skor[k] = BIAS[k] + BOBOT_SKALA * jumlah;
+}
+
+let mut label_idx = 0;
+for k in 1..JUMLAH_KELAS {
+    if skor[k] > skor[label_idx] {
+        label_idx = k;
+    }
+}
+\end{lstlisting}
+
+\section{Cara Menjalankan}\label{sec:jalankan}
+Perintah sisi 5A pada Tabel~\ref{tab:perintah} dijalankan di PowerShell dari folder proyek.
+
+\begin{table}[H]
+\centering
+\caption[Perintah utama]{Perintah utama. Panduan lengkap: \berkas{dok/cara_menjalankan.tex} (5A) dan README repositori 5C.}
+\label{tab:perintah}
+\small
+\begin{tabularx}{\textwidth}{L{4.8cm}Y}
+\toprule
+Keperluan & Perintah \\
+\midrule
+Melatih dan menilai model & \texttt{.venv\textbackslash Scripts\textbackslash python src\textbackslash latih.py} \\
+Menampilkan skor per lipatan & \texttt{.venv\textbackslash Scripts\textbackslash python tools\textbackslash tampilkan\_lipatan.py} \\
+Mengisi firmware ke papan & \texttt{.\textbackslash pasang} \\
+Merekam telemetri & \texttt{.\textbackslash telemetri} \\
+Merekam uji OTA & \texttt{.\textbackslash ota} \\
+Laporan otomatis (5C) & \texttt{laporan\_otomatis/jalankan.sh} [awal] [akhir] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Laporan Otomatis Platform 5C, 21 Desember 2026}\label{sec:laporanota}
+Lampiran ini memuat keenam halaman laporan yang dibangkitkan platform 5C pada 21 Desember 2026 pukul 15.12 WIB, tanpa
+perubahan isi. Jam di dalamnya adalah UTC (WIB dikurangi 7 jam), serta nomor bab, tabel, dan gambarnya mengikuti dokumen
+asli. Diagram sebaran label di halaman 3 memang terpotong pada dokumen asli; angkanya lengkap pada Tabel 3 dokumen itu.
+
+\begin{center}
+\fbox{\includegraphics[page=1,height=0.72\textheight]{gbr/laporan_OTA_20261221.pdf}}
+\end{center}
+
+\includepdf[pages=2-6,scale=0.8,frame,pagecommand={\thispagestyle{fancy}}]{gbr/laporan_OTA_20261221.pdf}
+
+\end{document}

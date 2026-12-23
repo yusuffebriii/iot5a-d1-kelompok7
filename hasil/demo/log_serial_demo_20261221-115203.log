@@ -1,0 +1,1019 @@
+2026-12-21 11:52:03.744 ## Uji demo papan g07-b01 mulai, rencana 60 menit, zona waktu 07:00:00
+2026-12-21 11:52:05.087 ## COM4 dibuka
+2026-12-21 11:52:05.260 OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:05.260 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:05.260 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:05.260 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:05.260 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:05.260 I (102) boot: End of partition table
+2026-12-21 11:52:05.260 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:05.260 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:05.260 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:05.260 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:05.419 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:05.531 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:05.531 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:05.531 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:05.531 I (446) cpu_start: Multicore app
+2026-12-21 11:52:05.531 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:05.531 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:05.531 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:05.531 I (457) app_init: Application information:
+2026-12-21 11:52:05.531 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:05.531 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:05.531 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:05.531 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:05.531 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:05.531 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:05.531 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:05.531 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:05.531 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:05.531 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:05.531 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:05.531 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:05.531 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:05.641 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:05.641 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:05.641 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:05.641 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:05.641 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:05.641 I (551) main_task: Started on CPU0
+2026-12-21 11:52:05.641 I (571) main_task: Calling app_main()
+2026-12-21 11:52:05.641 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:05.641 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2641
+2026-12-21 11:52:05.641 ===MULAI_REPLAY===
+2026-12-21 11:52:05.641 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:05.641 167,day-4-afternoon,ace-0.3,ace-0.3,1,1446,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:05.641 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:05.753 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:05.753 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:05.753 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,784,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:05.753 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:05.753 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:05.753 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:05.753 ===SELESAI_REPLAY===
+2026-12-21 11:52:05.753 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:05.753 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:05.753 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:05.753 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:05.864 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002641-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:28Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:05.864 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:05.864 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:05.864 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:05.864 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:05.864 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:05.864 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:05.864 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:05.864 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:05.864 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:05.864 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:05.864 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:05.864 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:05.864 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:05.864 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:05.864 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:05.864 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:05.977 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:05.977 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:05.977 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:05.977 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:05.977 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:05.977 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:05.977 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:05.977 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:05.977 I (951) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:05.977 I (951) wifi:enable tsf
+2026-12-21 11:52:05.977 I (951) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:05.977 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:05.977 E BOD: Brownout detector was triggered
+2026-12-21 11:52:06.088 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:06.088 Build:Mar 27 2021
+2026-12-21 11:52:06.088 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:06.088 Saved PC:0x40376ab5
+2026-12-21 11:52:06.088 SPIWP:0xee
+2026-12-21 11:52:06.088 mode:DIO, clock div:2
+2026-12-21 11:52:06.088 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:06.088 load:0x403c8700,len:0xd24
+2026-12-21 11:52:06.088 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:06.088 entry 0x403c8924
+2026-12-21 11:52:06.088 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:06.088 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:06.088 I (31) boot: Multicore bootloader
+2026-12-21 11:52:06.088 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:06.088 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:06.088 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:06.088 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:06.088 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:06.088 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:06.088 I (54) boot: Partition Table:
+2026-12-21 11:52:06.088 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:06.088 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:06.088 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:06.088 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:06.088 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:06.088 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:06.215 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:06.215 I (102) boot: End of partition table
+2026-12-21 11:52:06.215 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:06.215 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:06.215 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:06.215 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:06.439 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:06.439 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:06.439 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:06.439 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:06.439 I (446) cpu_start: Multicore app
+2026-12-21 11:52:06.550 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:06.550 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:06.550 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:06.550 I (457) app_init: Application information:
+2026-12-21 11:52:06.550 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:06.550 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:06.550 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:06.550 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:06.550 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:06.550 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:06.550 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:06.550 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:06.550 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:06.550 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:06.550 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:06.550 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:06.550 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:06.550 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:06.550 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:06.550 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:06.550 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:06.550 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:06.550 I (551) main_task: Started on CPU0
+2026-12-21 11:52:06.550 I (571) main_task: Calling app_main()
+2026-12-21 11:52:06.661 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:06.661 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2642
+2026-12-21 11:52:06.661 ===MULAI_REPLAY===
+2026-12-21 11:52:06.661 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:06.661 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:06.661 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:06.661 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,785,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:06.661 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:06.773 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,784,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:06.773 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:06.773 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:06.773 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:06.773 ===SELESAI_REPLAY===
+2026-12-21 11:52:06.773 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:06.773 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:06.773 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:06.773 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:06.886 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002642-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:29Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:06.886 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:06.886 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:06.886 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:06.886 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:06.886 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:06.886 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:06.886 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:06.886 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:06.886 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:06.886 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:06.886 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:06.886 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:06.886 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:06.886 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:06.886 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:06.886 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:06.886 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:06.886 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:06.886 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:06.886 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:06.886 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:06.886 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:06.886 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:06.886 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:06.997 I (951) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:06.997 I (951) wifi:enable tsf
+2026-12-21 11:52:06.997 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:06.997 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:06.997 E BOD: Brownout detector was triggered
+2026-12-21 11:52:06.997 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:06.997 Build:Mar 27 2021
+2026-12-21 11:52:06.997 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:06.997 Saved PC:0x40376ab5
+2026-12-21 11:52:06.997 SPIWP:0xee
+2026-12-21 11:52:06.997 mode:DIO, clock div:2
+2026-12-21 11:52:06.997 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:06.997 load:0x403c8700,len:0xd24
+2026-12-21 11:52:06.997 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:06.997 entry 0x403c8924
+2026-12-21 11:52:06.997 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:06.997 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:06.997 I (31) boot: Multicore bootloader
+2026-12-21 11:52:06.997 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:06.997 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:06.997 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:07.109 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:07.109 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:07.109 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:07.109 I (54) boot: Partition Table:
+2026-12-21 11:52:07.109 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:07.109 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:07.109 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:07.109 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:07.109 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:07.109 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:07.109 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:07.109 I (102) boot: End of partition table
+2026-12-21 11:52:07.109 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:07.222 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:07.222 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:07.222 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:07.446 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:07.446 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:07.446 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:07.446 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:07.446 I (446) cpu_start: Multicore app
+2026-12-21 11:52:07.446 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:07.446 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:07.446 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:07.446 I (457) app_init: Application information:
+2026-12-21 11:52:07.446 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:07.446 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:07.446 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:07.446 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:07.446 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:07.446 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:07.558 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:07.558 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:07.558 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:07.558 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:07.558 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:07.558 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:07.558 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:07.558 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:07.558 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:07.558 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:07.558 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:07.558 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:07.558 I (551) main_task: Started on CPU0
+2026-12-21 11:52:07.558 I (571) main_task: Calling app_main()
+2026-12-21 11:52:07.558 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:07.558 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2643
+2026-12-21 11:52:07.558 ===MULAI_REPLAY===
+2026-12-21 11:52:07.669 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:07.669 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:07.669 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:07.669 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,785,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:07.669 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:07.669 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,784,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:07.669 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:07.669 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:07.780 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:07.780 ===SELESAI_REPLAY===
+2026-12-21 11:52:07.780 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:07.780 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:07.780 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:07.780 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:07.780 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002643-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:30Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:07.780 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:07.780 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:07.780 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:07.780 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:07.780 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:07.780 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:07.780 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:07.893 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:07.893 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:07.893 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:07.893 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:07.893 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:07.893 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:07.893 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:07.893 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:07.893 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:07.893 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:07.893 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:07.893 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:07.893 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:07.893 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:07.893 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:07.893 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:07.893 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:08.005 I (951) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:08.005 I (951) wifi:enable tsf
+2026-12-21 11:52:08.005 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:08.005 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:08.005 E BOD: Brownout detector was triggered
+2026-12-21 11:52:08.005 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:08.005 Build:Mar 27 2021
+2026-12-21 11:52:08.005 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:08.005 Saved PC:0x40376ab5
+2026-12-21 11:52:08.005 SPIWP:0xee
+2026-12-21 11:52:08.005 mode:DIO, clock div:2
+2026-12-21 11:52:08.005 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:08.005 load:0x403c8700,len:0xd24
+2026-12-21 11:52:08.005 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:08.005 entry 0x403c8924
+2026-12-21 11:52:08.005 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:08.005 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:08.005 I (31) boot: Multicore bootloader
+2026-12-21 11:52:08.005 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:08.005 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:08.005 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:08.005 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:08.005 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:08.005 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:08.005 I (54) boot: Partition Table:
+2026-12-21 11:52:08.005 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:08.005 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:08.117 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:08.117 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:08.117 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:08.117 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:08.117 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:08.117 I (102) boot: End of partition table
+2026-12-21 11:52:08.117 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:08.117 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:08.117 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:08.117 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:08.340 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:08.452 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:08.452 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:08.452 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:08.452 I (446) cpu_start: Multicore app
+2026-12-21 11:52:08.452 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:08.452 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:08.452 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:08.452 I (457) app_init: Application information:
+2026-12-21 11:52:08.452 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:08.452 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:08.452 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:08.452 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:08.452 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:08.452 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:08.452 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:08.452 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:08.452 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:08.452 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:08.452 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:08.452 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:08.452 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:08.452 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:08.563 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:08.563 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:08.563 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:08.563 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:08.563 I (551) main_task: Started on CPU0
+2026-12-21 11:52:08.563 I (571) main_task: Calling app_main()
+2026-12-21 11:52:08.563 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:08.563 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2644
+2026-12-21 11:52:08.563 ===MULAI_REPLAY===
+2026-12-21 11:52:08.563 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:08.563 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:08.563 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:08.673 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:08.673 171,day-4-afternoon,ace-0.1,ace-0.1,1,787,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:08.673 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:08.673 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:08.673 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:08.673 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:08.673 ===SELESAI_REPLAY===
+2026-12-21 11:52:08.673 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:08.673 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:08.673 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:08.673 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:08.784 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002644-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:31Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:08.784 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:08.784 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:08.784 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:08.784 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:08.784 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:08.784 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:08.784 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:08.784 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:08.784 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:08.784 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:08.784 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:08.784 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:08.784 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:08.784 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:08.784 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:08.784 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:08.896 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:08.896 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:08.896 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:08.896 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:08.896 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:08.896 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:08.896 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:08.896 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:08.896 I (951) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:08.896 I (951) wifi:enable tsf
+2026-12-21 11:52:08.896 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:08.896 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:08.896 E BOD: Brownout detector was triggered
+2026-12-21 11:52:08.896 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:08.896 Build:Mar 27 2021
+2026-12-21 11:52:09.007 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:09.007 Saved PC:0x40376ab5
+2026-12-21 11:52:09.007 SPIWP:0xee
+2026-12-21 11:52:09.007 mode:DIO, clock div:2
+2026-12-21 11:52:09.007 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:09.007 load:0x403c8700,len:0xd24
+2026-12-21 11:52:09.007 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:09.007 entry 0x403c8924
+2026-12-21 11:52:09.007 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:09.007 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:09.007 I (31) boot: Multicore bootloader
+2026-12-21 11:52:09.007 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:09.007 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:09.007 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:09.007 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:09.007 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:09.007 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:09.007 I (54) boot: Partition Table:
+2026-12-21 11:52:09.007 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:09.007 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:09.007 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:09.007 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:09.007 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:09.007 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:09.007 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:09.007 I (102) boot: End of partition table
+2026-12-21 11:52:09.119 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:09.119 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:09.119 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:09.119 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:09.343 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:09.343 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:09.343 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:09.343 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:09.343 I (446) cpu_start: Multicore app
+2026-12-21 11:52:09.456 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:09.456 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:09.456 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:09.456 I (457) app_init: Application information:
+2026-12-21 11:52:09.456 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:09.456 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:09.456 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:09.456 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:09.456 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:09.456 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:09.456 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:09.456 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:09.456 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:09.456 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:09.456 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:09.456 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:09.456 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:09.456 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:09.456 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:09.456 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:09.456 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:09.456 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:09.456 I (551) main_task: Started on CPU0
+2026-12-21 11:52:09.567 I (571) main_task: Calling app_main()
+2026-12-21 11:52:09.567 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:09.567 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2645
+2026-12-21 11:52:09.567 ===MULAI_REPLAY===
+2026-12-21 11:52:09.567 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:09.567 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:09.567 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:09.567 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,785,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:09.567 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:09.679 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:09.679 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:09.679 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:09.679 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:09.679 ===SELESAI_REPLAY===
+2026-12-21 11:52:09.679 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:09.679 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:09.679 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:09.679 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:09.790 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":762,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002645-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:32Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:09.790 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:09.790 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:09.790 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:09.790 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:09.790 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:09.790 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:09.790 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:09.790 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:09.790 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:09.790 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:09.790 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:09.790 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:09.790 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:09.790 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:09.790 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:09.790 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:09.790 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:09.790 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:09.790 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:09.790 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:09.790 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:09.790 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:09.790 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:09.790 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:09.902 I (961) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:09.902 I (961) wifi:enable tsf
+2026-12-21 11:52:09.902 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:09.902 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:09.902 E BOD: Brownout detector was triggered
+2026-12-21 11:52:09.902 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:09.902 Build:Mar 27 2021
+2026-12-21 11:52:09.902 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:09.902 Saved PC:0x40376ab5
+2026-12-21 11:52:09.902 SPIWP:0xee
+2026-12-21 11:52:09.902 mode:DIO, clock div:2
+2026-12-21 11:52:09.902 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:09.902 load:0x403c8700,len:0xd24
+2026-12-21 11:52:09.902 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:09.902 entry 0x403c8924
+2026-12-21 11:52:09.902 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:10.014 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:10.014 I (31) boot: Multicore bootloader
+2026-12-21 11:52:10.014 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:10.014 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:10.014 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:10.014 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:10.014 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:10.014 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:10.014 I (54) boot: Partition Table:
+2026-12-21 11:52:10.014 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:10.014 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:10.014 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:10.014 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:10.014 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:10.014 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:10.014 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:10.014 I (102) boot: End of partition table
+2026-12-21 11:52:10.014 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:10.127 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:10.127 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:10.127 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:10.350 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:10.350 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:10.350 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:10.350 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:10.350 I (446) cpu_start: Multicore app
+2026-12-21 11:52:10.350 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:10.350 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:10.350 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:10.350 I (457) app_init: Application information:
+2026-12-21 11:52:10.350 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:10.350 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:10.350 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:10.461 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:10.461 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:10.461 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:10.461 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:10.461 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:10.461 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:10.461 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:10.461 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:10.461 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:10.461 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:10.461 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:10.461 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:10.461 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:10.461 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:10.461 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:10.461 I (551) main_task: Started on CPU0
+2026-12-21 11:52:10.461 I (571) main_task: Calling app_main()
+2026-12-21 11:52:10.573 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:10.573 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2646
+2026-12-21 11:52:10.573 ===MULAI_REPLAY===
+2026-12-21 11:52:10.573 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:10.573 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:10.573 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:10.573 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:10.573 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:10.573 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:10.573 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:10.685 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:10.685 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:10.685 ===SELESAI_REPLAY===
+2026-12-21 11:52:10.685 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:10.685 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:10.685 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:10.685 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:10.685 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002646-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:33Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:10.685 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:10.685 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:10.685 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:10.796 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:10.796 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:10.796 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:10.796 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:10.796 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:10.796 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:10.796 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:10.796 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:10.796 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:10.796 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:10.796 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:10.796 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:10.796 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:10.796 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:10.796 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:10.796 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:10.796 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:10.796 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:10.796 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:10.796 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:10.796 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:10.907 I (951) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:10.907 I (951) wifi:enable tsf
+2026-12-21 11:52:10.907 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:10.907 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:10.907 E BOD: Brownout detector was triggered
+2026-12-21 11:52:10.907 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:10.907 Build:Mar 27 2021
+2026-12-21 11:52:10.907 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:10.907 Saved PC:0x40376ab5
+2026-12-21 11:52:10.907 SPIWP:0xee
+2026-12-21 11:52:10.907 mode:DIO, clock div:2
+2026-12-21 11:52:10.907 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:10.907 load:0x403c8700,len:0xd24
+2026-12-21 11:52:10.907 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:10.907 entry 0x403c8924
+2026-12-21 11:52:10.907 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:10.907 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:10.907 I (31) boot: Multicore bootloader
+2026-12-21 11:52:10.907 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:10.907 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:10.907 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:10.907 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:10.907 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:10.907 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:10.907 I (54) boot: Partition Table:
+2026-12-21 11:52:10.907 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:11.019 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:11.019 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:11.019 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:11.019 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:11.019 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:11.019 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:11.019 I (102) boot: End of partition table
+2026-12-21 11:52:11.019 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:11.019 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:11.019 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:11.131 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:11.354 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:11.354 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:11.354 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:11.354 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:11.354 I (446) cpu_start: Multicore app
+2026-12-21 11:52:11.354 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:11.354 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:11.354 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:11.354 I (457) app_init: Application information:
+2026-12-21 11:52:11.354 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:11.354 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:11.354 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:11.354 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:11.354 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:11.354 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:11.354 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:11.354 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:11.354 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:11.354 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:11.466 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:11.466 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:11.466 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:11.466 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:11.466 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:11.466 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:11.466 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:11.466 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:11.466 I (551) main_task: Started on CPU0
+2026-12-21 11:52:11.466 I (571) main_task: Calling app_main()
+2026-12-21 11:52:11.466 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:11.466 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2647
+2026-12-21 11:52:11.466 ===MULAI_REPLAY===
+2026-12-21 11:52:11.466 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:11.466 167,day-4-afternoon,ace-0.3,ace-0.3,1,1446,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:11.578 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:11.578 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:11.578 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:11.578 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:11.578 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:11.578 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:11.578 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:11.578 ===SELESAI_REPLAY===
+2026-12-21 11:52:11.578 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:11.690 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:11.690 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:11.690 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:11.690 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002647-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:34Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:11.690 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:11.690 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:11.690 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:11.690 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:11.690 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:11.690 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:11.690 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:11.690 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:11.690 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:11.690 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:11.690 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:11.801 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:11.801 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:11.801 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:11.801 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:11.801 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:11.801 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:11.801 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:11.801 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:11.801 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:11.801 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:11.801 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:11.801 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:11.801 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:11.801 I (951) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:11.801 I (951) wifi:enable tsf
+2026-12-21 11:52:11.801 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:11.913 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:11.913 E BOD: Brownout detector was triggered
+2026-12-21 11:52:11.913 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:11.913 Build:Mar 27 2021
+2026-12-21 11:52:11.913 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:11.913 Saved PC:0x40376ab5
+2026-12-21 11:52:11.913 SPIWP:0xee
+2026-12-21 11:52:11.913 mode:DIO, clock div:2
+2026-12-21 11:52:11.913 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:11.913 load:0x403c8700,len:0xd24
+2026-12-21 11:52:11.913 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:11.913 entry 0x403c8924
+2026-12-21 11:52:11.913 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:11.913 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:11.913 I (31) boot: Multicore bootloader
+2026-12-21 11:52:11.913 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:11.913 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:11.913 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:11.913 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:11.913 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:11.913 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:11.913 I (54) boot: Partition Table:
+2026-12-21 11:52:11.913 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:11.913 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:11.913 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:11.913 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:11.913 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:12.026 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:12.026 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:12.026 I (102) boot: End of partition table
+2026-12-21 11:52:12.026 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:12.026 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:12.026 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:12.026 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:12.250 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:12.250 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:12.250 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:12.362 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:12.362 I (446) cpu_start: Multicore app
+2026-12-21 11:52:12.362 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:12.362 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:12.362 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:12.362 I (457) app_init: Application information:
+2026-12-21 11:52:12.362 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:12.362 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:12.362 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:12.362 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:12.362 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:12.362 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:12.362 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:12.362 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:12.362 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:12.362 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:12.362 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:12.362 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:12.362 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:12.362 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:12.362 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:12.362 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:12.474 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:12.474 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:12.474 I (551) main_task: Started on CPU0
+2026-12-21 11:52:12.474 I (571) main_task: Calling app_main()
+2026-12-21 11:52:12.474 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:12.474 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2648
+2026-12-21 11:52:12.474 ===MULAI_REPLAY===
+2026-12-21 11:52:12.474 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:12.474 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:12.474 168,day-4-afternoon,eth-0.1,eth-0.1,1,787,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:12.474 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,785,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:12.586 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:12.586 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:12.586 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:12.586 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:12.586 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:12.586 ===SELESAI_REPLAY===
+2026-12-21 11:52:12.586 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:12.586 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:12.586 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:12.586 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:12.698 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002648-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:35Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:12.698 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:12.698 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:12.698 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:12.698 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:12.698 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:12.698 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:12.698 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:12.698 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:12.698 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:12.698 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:12.698 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:12.698 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:12.698 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:12.698 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:12.698 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:12.698 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:12.698 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:12.698 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:12.698 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:12.698 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:12.698 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:12.698 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:12.698 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:12.809 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:12.809 I (941) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:12.809 I (941) wifi:enable tsf
+2026-12-21 11:52:12.809 I (951) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:12.809 I (951) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:12.809 E BOD: Brownout detector was triggered
+2026-12-21 11:52:12.809 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:12.809 Build:Mar 27 2021
+2026-12-21 11:52:12.809 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:12.809 Saved PC:0x40376ab5
+2026-12-21 11:52:12.809 SPIWP:0xee
+2026-12-21 11:52:12.809 mode:DIO, clock div:2
+2026-12-21 11:52:12.809 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:12.809 load:0x403c8700,len:0xd24
+2026-12-21 11:52:12.809 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:12.809 entry 0x403c8924
+2026-12-21 11:52:12.809 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:12.921 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:12.921 I (31) boot: Multicore bootloader
+2026-12-21 11:52:12.921 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:12.921 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:12.921 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:12.921 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:12.921 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:12.921 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:12.921 I (54) boot: Partition Table:
+2026-12-21 11:52:12.921 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:12.921 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:12.921 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:12.921 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:12.921 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:12.921 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:12.921 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:12.921 I (102) boot: End of partition table
+2026-12-21 11:52:12.921 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:13.033 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:13.033 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:13.033 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:13.257 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:13.257 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:13.257 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:13.257 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:13.257 I (446) cpu_start: Multicore app
+2026-12-21 11:52:13.257 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:13.257 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:13.257 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:13.257 I (457) app_init: Application information:
+2026-12-21 11:52:13.257 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:13.257 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:13.257 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:13.369 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:13.369 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:13.369 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:13.369 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:13.369 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:13.369 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:13.369 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:13.369 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:13.369 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:13.369 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:13.369 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:13.369 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:13.369 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:13.369 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:13.369 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:13.369 I (551) main_task: Started on CPU0
+2026-12-21 11:52:13.369 I (571) main_task: Calling app_main()
+2026-12-21 11:52:13.481 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:13.481 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2649
+2026-12-21 11:52:13.481 ===MULAI_REPLAY===
+2026-12-21 11:52:13.481 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:13.481 167,day-4-afternoon,ace-0.3,ace-0.3,1,1444,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:13.481 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-21 11:52:13.481 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-21 11:52:13.481 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-21 11:52:13.481 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-21 11:52:13.481 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,787,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-21 11:52:13.593 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-21 11:52:13.593 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-21 11:52:13.593 ===SELESAI_REPLAY===
+2026-12-21 11:52:13.593 I (731) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:13.593 I (731) pp: pp rom version: e7ae62f
+2026-12-21 11:52:13.593 I (731) net80211: net80211 rom version: e7ae62f
+2026-12-21 11:52:13.593 I (741) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:13.593 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.2.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-002649-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"2026-12-21T04:52:36Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-21 11:52:13.593 I (751) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-21 11:52:13.593 I (801) wifi:wifi firmware version: b9f67df
+2026-12-21 11:52:13.593 I (801) wifi:wifi certification version: v7.0
+2026-12-21 11:52:13.593 I (811) wifi:config NVS flash: disabled
+2026-12-21 11:52:13.705 I (811) wifi:config nano formatting: disabled
+2026-12-21 11:52:13.705 I (811) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-21 11:52:13.705 I (821) wifi:Init static rx mgmt buffer num: 5
+2026-12-21 11:52:13.705 I (821) wifi:Init management short buffer num: 32
+2026-12-21 11:52:13.705 I (831) wifi:Init dynamic tx buffer num: 32
+2026-12-21 11:52:13.705 I (831) wifi:Init static tx FG buffer num: 2
+2026-12-21 11:52:13.705 I (841) wifi:Init static rx buffer size: 1600
+2026-12-21 11:52:13.705 I (841) wifi:Init static rx buffer num: 10
+2026-12-21 11:52:13.705 I (841) wifi:Init dynamic rx buffer num: 32
+2026-12-21 11:52:13.705 I (851) wifi_init: rx ba win: 6
+2026-12-21 11:52:13.705 I (851) wifi_init: accept mbox: 6
+2026-12-21 11:52:13.705 I (851) wifi_init: tcpip mbox: 32
+2026-12-21 11:52:13.705 I (861) wifi_init: udp mbox: 6
+2026-12-21 11:52:13.705 I (861) wifi_init: tcp mbox: 6
+2026-12-21 11:52:13.705 I (861) wifi_init: tcp tx win: 5760
+2026-12-21 11:52:13.705 I (871) wifi_init: tcp rx win: 5760
+2026-12-21 11:52:13.705 I (871) wifi_init: tcp mss: 1440
+2026-12-21 11:52:13.705 I (871) wifi_init: WiFi IRAM OP enabled
+2026-12-21 11:52:13.705 I (871) wifi_init: WiFi RX IRAM OP enabled
+2026-12-21 11:52:13.705 I (881) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-21 11:52:13.817 I (961) wifi:mode : sta (7c:4f:ad:21:3e:84)
+2026-12-21 11:52:13.817 I (961) wifi:enable tsf
+2026-12-21 11:52:13.817 I (961) esp_idf_svc::sntp: Initializing
+2026-12-21 11:52:13.817 I (961) esp_idf_svc::sntp: Initialization complete
+2026-12-21 11:52:13.817 E BOD: Brownout detector was triggered
+2026-12-21 11:52:13.817 ESP-ROM:esp32s3-20210327
+2026-12-21 11:52:13.817 Build:Mar 27 2021
+2026-12-21 11:52:13.817 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-21 11:52:13.817 Saved PC:0x40376ab5
+2026-12-21 11:52:13.817 SPIWP:0xee
+2026-12-21 11:52:13.817 mode:DIO, clock div:2
+2026-12-21 11:52:13.817 load:0x3fce2820,len:0x14f0
+2026-12-21 11:52:13.817 load:0x403c8700,len:0xd24
+2026-12-21 11:52:13.817 load:0x403cb700,len:0x2f44
+2026-12-21 11:52:13.817 entry 0x403c8924
+2026-12-21 11:52:13.817 I (31) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-21 11:52:13.817 I (31) boot: compile time Dec 12 2026 01:15:19
+2026-12-21 11:52:13.817 I (31) boot: Multicore bootloader
+2026-12-21 11:52:13.817 I (32) boot: chip revision: v0.2
+2026-12-21 11:52:13.817 I (34) boot: efuse block revision: v1.4
+2026-12-21 11:52:13.817 I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-21 11:52:13.817 I (42) boot.esp32s3: SPI Mode       : DIO
+2026-12-21 11:52:13.817 I (46) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-21 11:52:13.817 I (49) boot: Enabling RNG early entropy source...
+2026-12-21 11:52:13.817 I (54) boot: Partition Table:
+2026-12-21 11:52:13.928 I (57) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-21 11:52:13.928 I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-21 11:52:13.928 I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-21 11:52:13.928 I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-21 11:52:13.928 I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-21 11:52:13.928 I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-21 11:52:13.928 I (95) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-21 11:52:13.928 I (102) boot: End of partition table
+2026-12-21 11:52:13.928 I (106) esp_image: segment 0: paddr=00420020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-21 11:52:13.928 I (165) esp_image: segment 1: paddr=00452f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-21 11:52:13.928 I (172) esp_image: segment 2: paddr=00458328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-21 11:52:14.041 I (182) esp_image: segment 3: paddr=00460020 vaddr=42000020 size=de284h (909956) map
+2026-12-21 11:52:14.267 I (411) esp_image: segment 4: paddr=0053e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-21 11:52:14.267 I (427) esp_image: segment 5: paddr=0054b15c vaddr=50000000 size=00020h (    32) load
+2026-12-21 11:52:14.267 I (435) boot: Loaded app from partition at offset 0x420000
+2026-12-21 11:52:14.267 I (436) boot: Disabling RNG early entropy source...
+2026-12-21 11:52:14.267 I (446) cpu_start: Multicore app
+2026-12-21 11:52:14.267 I (454) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-21 11:52:14.267 I (455) cpu_start: Pro cpu start user code
+2026-12-21 11:52:14.267 I (455) cpu_start: cpu freq: 160000000 Hz
+2026-12-21 11:52:14.267 I (457) app_init: Application information:
+2026-12-21 11:52:14.267 I (461) app_init: Project name:     libespidf
+2026-12-21 11:52:14.267 I (465) app_init: App version:      dd1f612-dirty
+2026-12-21 11:52:14.267 I (469) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-21 11:52:14.267 I (474) app_init: ELF file SHA256:  6f8622cfa...
+2026-12-21 11:52:14.267 I (478) app_init: ESP-IDF:          v5.5.5
+2026-12-21 11:52:14.267 I (482) efuse_init: Min chip rev:     v0.0
+2026-12-21 11:52:14.267 I (486) efuse_init: Max chip rev:     v0.99
+2026-12-21 11:52:14.267 I (490) efuse_init: Chip rev:         v0.2
+2026-12-21 11:52:14.267 I (494) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-21 11:52:14.267 I (500) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-21 11:52:14.378 I (505) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-21 11:52:14.378 I (510) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-21 11:52:14.378 I (516) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-21 11:52:14.378 I (523) spi_flash: detected chip: generic
+2026-12-21 11:52:14.378 I (525) spi_flash: flash io: dio
+2026-12-21 11:52:14.378 W (528) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-21 11:52:14.378 I (538) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-21 11:52:14.378 I (544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-21 11:52:14.378 I (551) main_task: Started on CPU0
+2026-12-21 11:52:14.378 I (571) main_task: Calling app_main()
+2026-12-21 11:52:14.378 I (601) esp_idf_svc::nvs: EspNvs dropped
+2026-12-21 11:52:14.378 I (601) simpul_p1: g07-b01 fw 1.2.1 slot B boot ke-2650
+2026-12-21 11:52:14.378 ===MULAI_REPLAY===
+2026-12-21 11:52:14.378 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-21 11:52:14.378 167,day-4-afternoon,ace-0.3,ace-0.3,1,1445,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-21 11:52:14.441 ## Perekaman selesai
